@@ -1,0 +1,14 @@
+<urbo-cms-ui-table
+  [data]="accessibilitySubmissions"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [lazy]="true"
+  [visibleSearch]="false"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (pageChange)="onPage($event)"
+  (sortChange)="onSort($event)"
+  (view)="showSubmissionDetails($event)"
+  [viewPermission]="Permission.AccessibilitySubmissionRead">
+</urbo-cms-ui-table>

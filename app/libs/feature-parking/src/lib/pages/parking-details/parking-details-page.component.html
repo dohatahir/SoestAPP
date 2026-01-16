@@ -1,0 +1,446 @@
+@if (poiId) {
+  <div *transloco="let t" class="ion-page map-font">
+    <ion-header>
+      <lib-custom-modal-header
+        (backNavigationClick)="pop()"
+        [title]="(parking$ | async)?.area?.displayName ?? t(pageTitleKey)"
+        class="modal-header"></lib-custom-modal-header>
+    </ion-header>
+
+    <ion-content>
+      <lib-separation-line mode="detailsContent"></lib-separation-line>
+      <ion-grid class="content-wrapper ion-no-padding flex-list-minor">
+        @if (error) {
+          <lib-connectivity-error-handling-card
+            [show]="error"
+            [title]="
+              t('feature_parking.connectivity-error.title_details')
+            "></lib-connectivity-error-handling-card>
+        }
+        @if ((parking$ | async) === null && !error) {
+          <div class="flex-list-minor flex-list-minor">
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 120px; height: 35px"></ion-skeleton-text>
+            <div class="parking-type">
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 25px; height: 16px"></ion-skeleton-text>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100px; height: 16px"></ion-skeleton-text>
+            </div>
+            <div class="flex-list-small">
+              <div class="top-row">
+                <ion-skeleton-text
+                  [animated]="true"
+                  style="width: 100px; height: 20px"></ion-skeleton-text>
+              </div>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 200px; height: 24px; margin-top: 10px"></ion-skeleton-text>
+            </div>
+            <div class="action-button-bar">
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100px; height: 30px"></ion-skeleton-text>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100px; height: 30px; margin-left: 10px"></ion-skeleton-text>
+            </div>
+          </div>
+        }
+        @if (parking$ | async; as parking) {
+          <div aria-atomic="true" aria-live="polite" class="flex-list-minor flex-container">
+            <h1 class="title">
+              {{ parking.area.displayName }}
+            </h1>
+            <div class="parking-type">
+              <lib-general-icon
+                [name]="parking.parkingIcon"
+                [size]="iconFontSize.small"
+                [type]="iconType.materialSymbolsOutlined"
+                [color]="iconColor.secondaryForeground"></lib-general-icon>
+              <p class="icon-display-name">
+                {{ t(parking.parkingTypeTranslationKey) }}
+              </p>
+            </div>
+            <div class="flex-list-small">
+              @if (parking.distance) {
+                <p class="distance">
+                  {{
+                    t(parking.distance | unitTranslation, {
+                      value: parking.distance | distanceFormat,
+                    })
+                  }}
+                </p>
+              }
+              <lib-parking-badge-container [parking]="parking.area"></lib-parking-badge-container>
+            </div>
+            <div class="action-button-bar">
+              <lib-custom-selectable-icon-text-button
+                icon="favorite_border"
+                [text]="t('feature_parking.dashboard.favorite')"
+                [selected]="(isFavoriteParking$ | async) || false"
+                [applySelectionStyle]="true"
+                (selectedChange)="toggleFavorite()"></lib-custom-selectable-icon-text-button>
+              <lib-custom-selectable-icon-text-button
+                icon="directions"
+                [text]="t('feature_parking.dashboard.navigate')"
+                [selected]="false"
+                [applySelectionStyle]="true"
+                (selectedChange)="openMaps()"></lib-custom-selectable-icon-text-button>
+              <lib-custom-selectable-icon-text-button
+                icon="share"
+                [text]="t('feature_parking.dashboard.share')"
+                [selected]="false"
+                [applySelectionStyle]="true"
+                (selectedChange)="share()"></lib-custom-selectable-icon-text-button>
+            </div>
+
+            <lib-separation-line mode="detailsContent"></lib-separation-line>
+
+            @if (hasOpeningHoursDefined(parking.area.openingHours)) {
+              <div class="content-container">
+                <div class="header-section">
+                  <lib-general-icon
+                    class="check-icon"
+                    [size]="iconFontSize.medium"
+                    [type]="iconType.materialIconsOutlined"
+                    [name]="'location_pin'"
+                    [color]="iconColor.secondaryForeground"
+                    [isFilled]="true"></lib-general-icon>
+                  <div class="header-text">
+                    {{ t('feature_parking.details_page.opening_times') }}
+                  </div>
+                </div>
+                <div class="content-section">
+                  <div class="content-col">
+                    <lib-opening-times
+                      [openAllWeek]="parking.area.openAllWeek"
+                      [openingTimes]="parking.area.openingHours"
+                      [specialOpeningTimes]="
+                        parking.area.specialOpeningHours ?? {}
+                      "></lib-opening-times>
+                  </div>
+                </div>
+              </div>
+              <lib-separation-line mode="detailsContent"></lib-separation-line>
+            }
+            @if (parking.getLocalizedPriceLines(currentLanguage).length > 0) {
+              <div class="content-container">
+                <div class="header-section">
+                  <lib-general-icon
+                    class="check-icon"
+                    [size]="iconFontSize.medium"
+                    [type]="iconType.materialIconsOutlined"
+                    [name]="'euro'"
+                    [color]="iconColor.secondaryForeground"
+                    [isFilled]="true"></lib-general-icon>
+                  <div class="header-text">{{ t('feature_parking.details_page.price') }}</div>
+                </div>
+                <div class="content-section">
+                  <div class="content-col">
+                    @for (line of parking.getLocalizedPriceLines(currentLanguage); track $index) {
+                      <div class="seperator-line">
+                        <span class="text">
+                          {{ line.label }}
+                        </span>
+                        @if (line.price) {
+                          <div class="flexible-line"></div>
+                          <span class="text">
+                            {{ line.price }}
+                          </span>
+                        }
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+              <lib-separation-line mode="detailsContent"></lib-separation-line>
+            }
+
+            @if (parking.area.specialCapacity; as sc) {
+              <div class="content-container">
+                <div class="header-section">
+                  <lib-general-icon
+                    class="check-icon"
+                    [size]="iconFontSize.medium"
+                    [type]="iconType.materialIconsOutlined"
+                    [color]="iconColor.secondaryForeground"
+                    [name]="'info'"
+                    [isFilled]="true"></lib-general-icon>
+                  <div class="header-text">{{ t('feature_parking.module_name') }}</div>
+                </div>
+                <div class="content-section">
+                  @for (item of specialCapacityItems; track $index) {
+                    @if (sc[item.key]) {
+                      <div class="seperator-line">
+                        <span class="text">
+                          {{ t(item.labelKey) }}
+                        </span>
+                        <div class="flexible-line"></div>
+                        <div class="parking-icons-row">
+                          <span class="text">
+                            {{ sc[item.key] }}
+                          </span>
+                          <lib-general-icon
+                            [name]="item.icon"
+                            [size]="iconFontSize.smallMedium"
+                            [type]="iconType.materialSymbolsOutlined"
+                            [color]="item.color"></lib-general-icon>
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+              </div>
+              <lib-separation-line mode="detailsContent"></lib-separation-line>
+            }
+
+            @if (
+              parking.getLocalizedDescription(currentLanguage) || parking.area.maximumAllowedHeight
+            ) {
+              @if (parking.area.description || parking.area.maximumAllowedHeight) {
+                <div class="content-container">
+                  <div class="header-section">
+                    <lib-general-icon
+                      class="check-icon"
+                      [size]="iconFontSize.medium"
+                      [type]="iconType.materialIconsOutlined"
+                      [color]="iconColor.secondaryForeground"
+                      [name]="'info'"
+                      [isFilled]="true"></lib-general-icon>
+                    <div class="header-text">
+                      {{ t('feature_parking.details_page.further_information') }}
+                    </div>
+                  </div>
+                  <div class="content-section">
+                    @if (parking.area.maximumAllowedHeight) {
+                      <p class="text">
+                        {{ parking.area.maximumAllowedHeight }}
+                        {{ t('feature_parking.details_page.entrance_height') }}
+                      </p>
+                    }
+                    @if (parking.getLocalizedDescription(currentLanguage)) {
+                      <p
+                        class="text description"
+                        [ngClass]="{
+                          'margin-top': parking.area.maximumAllowedHeight,
+                        }">
+                        {{ parking.getLocalizedDescription(currentLanguage) }}
+                      </p>
+                    }
+                  </div>
+                </div>
+                <lib-separation-line mode="detailsContent"></lib-separation-line>
+              }
+            }
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [color]="iconColor.secondaryForeground"
+                  [name]="'location_pin'"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('feature_parking.details_page.address') }}</div>
+              </div>
+              <div class="content-section">
+                <div class="text">
+                  <p class="text" lang="de">{{ parking.area.address.street }},</p>
+                  <p class="text" lang="de">
+                    {{ parking.area.address.city }}
+                    {{ parking.area.address.postalCode }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </ion-grid>
+    </ion-content>
+  </div>
+} @else {
+  <lib-condensed-header-layout
+    [pageTitle]="(parking$ | async)?.area?.displayName ?? t(pageTitleKey)"
+    class="ion-page"
+    *transloco="let t">
+    <ion-grid class="ion-no-padding flex-list-minor">
+      @if (error) {
+        <lib-connectivity-error-handling-card
+          [show]="error"
+          [title]="
+            t('feature_parking.connectivity-error.title_details')
+          "></lib-connectivity-error-handling-card>
+      }
+      @if ((parking$ | async) === null && !error) {
+        <div class="flex-list-minor flex-list-minor">
+          <ion-skeleton-text
+            [animated]="true"
+            style="width: 120px; height: 35px"></ion-skeleton-text>
+          <div class="parking-type">
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 25px; height: 16px"></ion-skeleton-text>
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 100px; height: 16px"></ion-skeleton-text>
+          </div>
+          <div class="flex-list-small">
+            <div class="top-row">
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100px; height: 20px"></ion-skeleton-text>
+            </div>
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 200px; height: 24px; margin-top: 10px"></ion-skeleton-text>
+          </div>
+          <div class="action-button-bar">
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 100px; height: 30px"></ion-skeleton-text>
+            <ion-skeleton-text
+              [animated]="true"
+              style="width: 100px; height: 30px; margin-left: 10px"></ion-skeleton-text>
+          </div>
+        </div>
+      }
+      @if (parking$ | async; as parking) {
+        <div class="flex-list-minor flex-container">
+          <div class="parking-type">
+            <lib-general-icon
+              [name]="parking.parkingIcon"
+              [size]="iconFontSize.small"
+              [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+            <p class="icon-display-name">
+              {{ t(parking.parkingTypeTranslationKey) }}
+            </p>
+          </div>
+          <div class="flex-list-small">
+            @if (parking.distance) {
+              <p class="distance">
+                {{
+                  t(parking.distance | unitTranslation, {
+                    value: parking.distance | distanceFormat,
+                  })
+                }}
+              </p>
+            }
+            <lib-parking-badge-container [parking]="parking.area"></lib-parking-badge-container>
+          </div>
+          <div class="action-button-bar">
+            <lib-custom-selectable-icon-text-button
+              icon="favorite_border"
+              [text]="t('feature_parking.dashboard.favorite')"
+              [selected]="(isFavoriteParking$ | async) || false"
+              [applySelectionStyle]="true"
+              (selectedChange)="toggleFavorite()"></lib-custom-selectable-icon-text-button>
+            <lib-custom-selectable-icon-text-button
+              icon="directions"
+              [text]="t('feature_parking.dashboard.navigate')"
+              [selected]="false"
+              [applySelectionStyle]="true"
+              (selectedChange)="openMaps()"></lib-custom-selectable-icon-text-button>
+          </div>
+          @if (hasOpeningHoursDefined(parking.area.openingHours)) {
+            <div class="flex-list-minor">
+              <p class="text-header">
+                {{ t('feature_parking.details_page.opening_times') }}
+              </p>
+              <lib-opening-times
+                [openAllWeek]="parking.area.openAllWeek"
+                [openingTimes]="parking.area.openingHours"
+                [specialOpeningTimes]="parking.area.specialOpeningHours ?? {}"></lib-opening-times>
+            </div>
+          }
+          @if (parking.getLocalizedPriceLines(currentLanguage).length > 0) {
+            <div class="flex-list-lines">
+              <p class="text-header">
+                {{ t('feature_parking.details_page.price') }}
+              </p>
+              <div>
+                @for (line of parking.getLocalizedPriceLines(currentLanguage); track $index) {
+                  <div class="seperator-line">
+                    <span class="text">
+                      {{ line.label }}
+                    </span>
+                    @if (line.price) {
+                      <div class="flexible-line"></div>
+                      <span class="text">
+                        {{ line.price }}
+                      </span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          @if (parking.area.specialCapacity; as sc) {
+            <div class="flex-list-lines">
+              <p class="text-header">
+                {{ t('feature_parking.module_name') }}
+              </p>
+              @for (item of specialCapacityItems; track $index) {
+                @if (sc[item.key]) {
+                  <div class="seperator-line">
+                    <span class="text">
+                      {{ t(item.labelKey) }}
+                    </span>
+                    <div class="flexible-line"></div>
+                    <div class="parking-icons-row">
+                      <span class="text">
+                        {{ sc[item.key] }}
+                      </span>
+                      <lib-general-icon
+                        [name]="item.icon"
+                        [size]="iconFontSize.smallMedium"
+                        [type]="iconType.materialSymbolsOutlined"
+                        [color]="item.color"></lib-general-icon>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          }
+          @if (
+            parking.getLocalizedDescription(currentLanguage) || parking.area.maximumAllowedHeight
+          ) {
+            <div class="flex-list-lines">
+              <p class="text-header">
+                {{ t('feature_parking.details_page.further_information') }}
+              </p>
+              @if (parking.area.maximumAllowedHeight) {
+                <p class="text">
+                  {{ parking.area.maximumAllowedHeight }}
+                  {{ t('feature_parking.details_page.entrance_height') }}
+                </p>
+              }
+              @if (parking.getLocalizedDescription(currentLanguage)) {
+                <p
+                  class="text description"
+                  [ngClass]="{ 'margin-top': parking.area.maximumAllowedHeight }">
+                  {{ parking.getLocalizedDescription(currentLanguage) }}
+                </p>
+              }
+            </div>
+          }
+          <div class="flex-list-lines">
+            <p class="text-header">
+              {{ t('feature_parking.details_page.address') }}
+            </p>
+            <div class="text">
+              <p lang="de">{{ parking.area.address.street }},</p>
+              <p lang="de">
+                {{ parking.area.address.city }}
+                {{ parking.area.address.postalCode }}
+              </p>
+            </div>
+          </div>
+        </div>
+      }
+    </ion-grid>
+  </lib-condensed-header-layout>
+}

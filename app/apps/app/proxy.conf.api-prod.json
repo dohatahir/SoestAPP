@@ -1,0 +1,20 @@
+{
+  "/api": {
+    "target": "https://api.urbo.digital",
+    "changeOrigin": true,
+    "secure": true,
+    "pathRewrite": {
+      "^/api": ""
+    },
+    "logLevel": "debug"
+  },
+  "/search-api": {
+    "target": "https://search-urbo.swcode.io",
+    "changeOrigin": true,
+    "secure": true,
+    "pathRewrite": {
+      "^/search-api": ""
+    },
+    "logLevel": "debug"
+  }
+}

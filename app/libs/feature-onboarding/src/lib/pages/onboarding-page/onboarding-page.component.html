@@ -1,0 +1,31 @@
+<ion-content>
+  <swiper-container
+    #swiper
+    aria-live="polite"
+    cssMode="true"
+    modules="{{ swiperModules }}"
+    pagination="true">
+    <swiper-slide
+      [attr.aria-hidden]="currentIndex !== 0"
+      [attr.tabindex]="currentIndex === 0 ? 0 : -1">
+      <lib-intro-onboarding></lib-intro-onboarding>
+    </swiper-slide>
+
+    @for (slider of sliders; track slider; let i = $index) {
+      <swiper-slide
+        [attr.aria-hidden]="currentIndex !== i + 1"
+        [attr.tabindex]="currentIndex === i + 1 ? 0 : -1">
+        @if (slider.component) {
+          <ng-container *ngComponentOutlet="slider.component"></ng-container>
+        }
+      </swiper-slide>
+    }
+
+    <swiper-slide
+      [attr.aria-hidden]="currentIndex !== sliders.length + 1"
+      [attr.tabindex]="currentIndex === sliders.length + 1 ? 0 : -1">
+      <lib-discover-onboarding></lib-discover-onboarding>
+    </swiper-slide>
+  </swiper-container>
+  <lib-loading-indicator [isLoading]="isLoading"></lib-loading-indicator>
+</ion-content>

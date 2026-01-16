@@ -1,0 +1,21 @@
+{
+  "name": "@sw-code/urbo-cms-feature-admin",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "rxjs": "catalog:",
+    "@angular/core": "catalog:",
+    "@angular/router": "catalog:",
+    "primeng": "catalog:",
+    "@angular/common": "catalog:",
+    "@angular/forms": "catalog:",
+    "@sw-code/urbo-cms-backend-api": "file:../backend-api"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-admin"
+  }
+}

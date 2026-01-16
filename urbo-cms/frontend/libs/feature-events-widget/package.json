@@ -1,0 +1,21 @@
+{
+  "name": "@sw-code/urbo-cms-feature-events-widget",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@angular/forms": "catalog:",
+    "@sw-code/urbo-cms-feature-events": ":workspace",
+    "rxjs": "catalog:",
+    "primeng": "catalog:",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@angular/common": "catalog:",
+    "date-fns": "catalog:"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-events-widget"
+  }
+}

@@ -1,0 +1,395 @@
+openapi: 3.0.3
+info:
+  title: Urbo Weather Proxy
+  version: 1.0.0
+  description: |
+    Proxy controller exposing a simplified, strongly-typed weather API
+    based on Bright Sky, with the following endpoints:
+      - current_weather
+      - forecast
+      - alerts
+servers:
+  - url: /
+
+paths:
+  /weather-proxy/current-weather:
+    get:
+      summary: Current weather
+      description: Returns current weather for a given location.
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+            format: double
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+            format: double
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentWeatherView'
+
+  /weather-proxy/forecast:
+    get:
+      summary: Forecast (3 or 7 days)
+      description: Returns an aggregated daily forecast with hourly details for a given location.
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+            format: double
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+            format: double
+        - in: query
+          name: days
+          required: false
+          schema:
+            type: integer
+            enum: [ 3, 7 ]
+          description: Number of days to forecast (3 or 7)
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastResponse'
+
+  /weather-proxy/alerts:
+    get:
+      summary: Weather alerts
+      description: Returns weather alerts for a given location, if available.
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+            format: double
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+            format: double
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertsResponse'
+
+components:
+  schemas:
+
+    WeatherStatus:
+      type: string
+      description: Normalized weather condition.
+      enum:
+        - CLEAR
+        - PARTLY_CLOUDY
+        - OVERCAST
+        - FOG
+        - LIGHT_RAIN
+        - RAIN
+        - HEAVY_RAIN
+        - SLEET
+        - SNOW
+        - THUNDERSTORM
+        - UNKNOWN
+
+    CurrentWeatherView:
+      type: object
+      properties:
+        temperature:
+          type: number
+          format: double
+          nullable: true
+        status:
+          $ref: '#/components/schemas/WeatherStatus'
+        rainAmount:
+          type: number
+          format: double
+          nullable: true
+        humidity:
+          type: number
+          format: double
+          nullable: true
+        dewPoint:
+          type: number
+          format: double
+          nullable: true
+        pressure:
+          type: number
+          format: double
+          nullable: true
+        visibility:
+          type: number
+          format: double
+          nullable: true
+        solar:
+          type: number
+          format: double
+          nullable: true
+        sunshine:
+          type: number
+          format: double
+          nullable: true
+        windSpeed:
+          type: number
+          format: double
+          nullable: true
+        windGustSpeed:
+          type: number
+          format: double
+          nullable: true
+        windDirection:
+          type: integer
+          nullable: true
+        windGustDirection:
+          type: integer
+          nullable: true
+        cloudCover:
+          type: integer
+          nullable: true
+      required:
+        - temperature
+        - status
+        - rainAmount
+        - humidity
+        - dewPoint
+        - pressure
+        - visibility
+        - solar
+        - sunshine
+        - windSpeed
+        - windGustSpeed
+        - windDirection
+        - windGustDirection
+        - cloudCover
+
+    HourlyForecast:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        temperature:
+          type: number
+          format: double
+          nullable: true
+        rainAmount:
+          type: number
+          format: double
+          nullable: true
+        rainProbability:
+          type: integer
+          nullable: true
+        rainProbability6h:
+          type: integer
+          nullable: true
+        humidity:
+          type: number
+          format: double
+          nullable: true
+        dewPoint:
+          type: number
+          format: double
+          nullable: true
+        pressure:
+          type: number
+          format: double
+          nullable: true
+        visibility:
+          type: number
+          format: double
+          nullable: true
+        solar:
+          type: number
+          format: double
+          nullable: true
+        sunshine:
+          type: number
+          format: double
+          nullable: true
+        windSpeed:
+          type: number
+          format: double
+          nullable: true
+        windGustSpeed:
+          type: number
+          format: double
+          nullable: true
+        windDirection:
+          type: integer
+          nullable: true
+        windGustDirection:
+          type: integer
+          nullable: true
+        cloudCover:
+          type: integer
+          nullable: true
+        status:
+          $ref: '#/components/schemas/WeatherStatus'
+      required:
+        - timestamp
+        - temperature
+        - rainAmount
+        - rainProbability
+        - rainProbability6h
+        - humidity
+        - dewPoint
+        - pressure
+        - visibility
+        - solar
+        - sunshine
+        - windSpeed
+        - windGustSpeed
+        - windDirection
+        - windGustDirection
+        - cloudCover
+        - status
+
+    DailyForecast:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        minTemperature:
+          type: number
+          format: double
+          nullable: true
+        maxTemperature:
+          type: number
+          format: double
+          nullable: true
+        rainAmount:
+          type: number
+          format: double
+          nullable: true
+        rainProbability:
+          type: integer
+          nullable: true
+        status:
+          $ref: '#/components/schemas/WeatherStatus'
+        hourly:
+          type: array
+          items:
+            $ref: '#/components/schemas/HourlyForecast'
+      required:
+        - date
+        - minTemperature
+        - maxTemperature
+        - rainAmount
+        - rainProbability
+        - status
+        - hourly
+
+    ForecastResponse:
+      type: object
+      properties:
+        days:
+          type: integer
+        forecasts:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyForecast'
+      required:
+        - days
+        - forecasts
+
+    Alert:
+      type: object
+      required:
+        - onset
+        - expires
+        - urgency
+        - severity
+        - certainty
+        - headlineEn
+        - headlineDe
+        - descriptionEn
+        - descriptionDe
+        - instructionEn
+        - instructionDe
+      properties:
+        onset:
+          type: string
+          nullable: true
+        expires:
+          type: string
+          nullable: true
+        urgency:
+          type: string
+          nullable: true
+        severity:
+          type: string
+          nullable: true
+        certainty:
+          type: string
+          nullable: true
+        headlineEn:
+          type: string
+          nullable: true
+        headlineDe:
+          type: string
+          nullable: true
+        descriptionEn:
+          type: string
+          nullable: true
+        descriptionDe:
+          type: string
+          nullable: true
+        instructionEn:
+          type: string
+          nullable: true
+        instructionDe:
+          type: string
+          nullable: true
+
+    Location:
+      nullable: true
+      required:
+        - name
+        - district
+        - state
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        district:
+          type: string
+          nullable: true
+        state:
+          type: string
+          nullable: true
+
+    AlertsResponse:
+      type: object
+      properties:
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+        location:
+          $ref: '#/components/schemas/Location'
+      required:
+        - alerts
+        - location

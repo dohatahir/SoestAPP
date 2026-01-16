@@ -1,0 +1,32 @@
+section {
+  background: var(--layer4);
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  align-self: stretch;
+}
+
+.title {
+  color: var(--Main-Foreground, #000);
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.description {
+  color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  align-self: stretch;
+}
+
+.button {
+  color: var(--Main-Foreground, #fff);
+}

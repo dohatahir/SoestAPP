@@ -1,0 +1,23 @@
+@if (highlightedFeedItems.length > 0) {
+  <lib-feed-section-header
+    type="secondary"
+    *transloco="let t"
+    [iconName]="'verified'"
+    titleKey="{{ t('for_you.highlighted') }}">
+  </lib-feed-section-header>
+  <ion-row class="flex-list-feed-items content-row">
+    <ng-container>
+      @for (highlightedFeedItem of highlightedFeedItems; track highlightedFeedItem) {
+        <ion-col [size]="12" aria-live="polite" aria-atomic="true">
+          @if (highlightedFeedItem.forYouComponent) {
+            <ng-container
+              *ngComponentOutlet="
+                highlightedFeedItem.forYouComponent;
+                inputs: { feedItem: highlightedFeedItem }
+              " />
+          }
+        </ion-col>
+      }
+    </ng-container>
+  </ion-row>
+}

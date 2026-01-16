@@ -1,0 +1,61 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    @if (accessibilitySubmission) {
+      <p-card [header]="'Bug Report: ' + accessibilitySubmission.id">
+        <div class="grid-container">
+          <div class="grid-item attribute-name">ID:</div>
+          <div class="grid-item attribute-value">
+            {{ accessibilitySubmission.id }}
+          </div>
+          <div class="grid-item attribute-name">Eingereicht am:</div>
+          <div class="grid-item attribute-value">
+            {{ accessibilitySubmission.createdAt | date: 'medium' }}
+          </div>
+          <div class="grid-item attribute-name">Nachricht:</div>
+          <div class="grid-item attribute-value">
+            {{ accessibilitySubmission.answer }}
+          </div>
+          @if (accessibilitySubmission.email) {
+            <div class="grid-item attribute-name">E-Mail:</div>
+            <div class="grid-item attribute-value">
+              {{ accessibilitySubmission.email }}
+            </div>
+          }
+          @if (accessibilitySubmission.metadata) {
+            <div class="grid-item attribute-name">Metadaten:</div>
+            <div class="grid-item attribute-value">
+              <pre>{{ accessibilitySubmission.metadata }}</pre>
+            </div>
+          }
+          @if (accessibilitySubmission.images && accessibilitySubmission.images.length > 0) {
+            <div class="grid-item attribute-name">Screenshots:</div>
+            <div class="grid-item attribute-value">
+              <a href="javascript:void(0)" (click)="screenshotsOpen = true" title="">Anzeigen</a>
+              <p-galleria
+                [value]="accessibilitySubmission.images"
+                [(visible)]="screenshotsOpen"
+                [responsiveOptions]="responsiveOptions"
+                [containerStyle]="{ 'max-width': '50%' }"
+                [numVisible]="9"
+                [circular]="true"
+                [fullScreen]="true"
+                [showItemNavigators]="true"
+                [showThumbnails]="false">
+                <ng-template pTemplate="item" let-item>
+                  <img
+                    [src]="item.filename | imagePath"
+                    style="width: 100%; display: block"
+                    alt="" />
+                </ng-template>
+              </p-galleria>
+            </div>
+          }
+          <div class="grid-item attribute-name">Device Details:</div>
+          <div class="grid-item attribute-value">
+            <pre [innerHTML]="accessibilitySubmission.environment | prettyJson"></pre>
+          </div>
+        </div>
+      </p-card>
+    }
+  </div>
+</div>

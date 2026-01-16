@@ -1,0 +1,103 @@
+@if (categoryId) {
+  <div class="ion-page" *transloco="let t">
+    <ion-header>
+      <lib-custom-modal-header
+        (backNavigationClick)="pop()"
+        [title]="
+          isFromBookmark
+            ? t('feature_funfair.map.category_list.categories.favorites')
+            : this.categoryId
+        "
+        class="modal-header"></lib-custom-modal-header>
+    </ion-header>
+
+    <ion-content>
+      <lib-separation-line></lib-separation-line>
+      <div class="content-wrapper flex-list-medium">
+        @if (!this.searchActive) {
+          <lib-notification-card
+            *libShowGeolocationRequest
+            [title]="t('feature_funfair.map.location_permission_card.title')"
+            [titleColor]="'var(--Main-Foreground, #ffffff)'"
+            [subTitle]="t('feature_funfair.map.location_permission_card.content')"
+            [subTitleColor]="'var(--Secondary-Foreground)'"
+            [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+            [buttons]="permissionButton"></lib-notification-card>
+        }
+
+        @if (true) {
+          <div class="flex-list-minor">
+            <h1 class="title">
+              {{
+                isFromBookmark
+                  ? t('feature_funfair.map.category_list.categories.favorites')
+                  : this.categoryId
+              }}
+            </h1>
+
+            @for (item of funfairItems; track $index) {
+              <a>
+                <lib-fun-fair-poi-card
+                  [poiWithDistance]="item"
+                  [categories]="categories"
+                  [categoryName]="categoryName"
+                  [title]="item.poi.name"
+                  [fromBookmarks]="isFromBookmark"
+                  [distance]="item.distance ?? null"
+                  [poiWithDistanceId]="item.poi.id"></lib-fun-fair-poi-card>
+              </a>
+            }
+          </div>
+        } @else {
+          <div class="flex-list-minor">
+            @for (dummy of [].constructor(15); track $index) {
+              <div class="flex-row-text poi-list-container">
+                <ion-skeleton-text animated="" style="width: 80%; height: 25px"></ion-skeleton-text>
+                <ion-skeleton-text animated="" style="width: 60%; height: 15px"></ion-skeleton-text>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </ion-content>
+  </div>
+} @else {
+  <lib-condensed-header-layout
+    *transloco="let t"
+    [pageTitle]="t(selectedCategoryId ?? '')"
+    class="ion-page">
+    <lib-refresher (ionRefresh)="doRefresh($event)"></lib-refresher>
+
+    <div class="flex-list-medium content-spacing-medium-medium">
+      <lib-notification-card
+        *libShowGeolocationRequest
+        [title]="t('map.location_permission_card.title')"
+        [titleColor]="'var(--Main-Foreground, #ffffff)'"
+        [subTitle]="t('map.location_permission_card.content')"
+        [subTitleColor]="'var(--Secondary-Foreground)'"
+        [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+        [buttons]="permissionButton"></lib-notification-card>
+
+      @if (!isLoading) {
+        <div class="flex-list-minor">
+          @for (poiWithDistance of poiFeedItems; track $index) {
+            <a>
+              <lib-fun-fair-poi-card
+                [routerLink]="['/map', poiWithDistance.id]"
+                [feedItem]="poiWithDistance"></lib-fun-fair-poi-card>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="flex-list-minor">
+          @for (dummy of [].constructor(15); track $index) {
+            <div class="flex-row-text poi-list-container">
+              <ion-skeleton-text animated="" style="width: 80%; height: 25px"></ion-skeleton-text>
+              <ion-skeleton-text animated="" style="width: 60%; height: 15px"></ion-skeleton-text>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </lib-condensed-header-layout>
+}

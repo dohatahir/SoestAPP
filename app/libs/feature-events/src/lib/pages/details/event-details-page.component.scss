@@ -1,0 +1,94 @@
+ion-grid {
+  padding: var(--spacing-small) 0;
+}
+
+.module-header {
+  color: var(--Secondary-Foreground);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.icon-row {
+  justify-content: center;
+}
+
+.location-title,
+.times-title {
+  color: var(--Main-Foreground);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.location-name {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body);
+  font-weight: 400;
+}
+
+.content-text {
+  color: var(--Main-Foreground);
+}
+
+.location-address {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body);
+  font-weight: 400;
+}
+
+.image-sub-content {
+  padding: 0 0.3125rem;
+}
+
+.image-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--Main-Foreground, rgba(0, 0, 0, 0.85));
+  font-size: var(--text-size-body);
+  font-weight: 400;
+  hyphens: auto;
+}
+
+.image-copyright-holder {
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  align-self: stretch;
+  color: var(--Secondary-Foreground);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.date-modified {
+  color: var(--Secondary-Foreground);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.event-date-info {
+  color: var(--Secondary-Foreground, rgba(255, 255, 255, 0.4));
+  font-size: 0.9375rem;
+}
+
+.more-section {
+  color: var(--Main-Foreground);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.status-container {
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.status-content {
+  display: flex;
+  padding: 0.3125rem 0.625rem;
+  justify-content: center;
+  align-items: center;
+  gap: var(--card-text-spacing, 0.3125rem);
+  border-radius: 6.25rem;
+}

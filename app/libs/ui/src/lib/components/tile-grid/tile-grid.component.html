@@ -1,0 +1,36 @@
+<div *transloco="let t" class="tile-grid">
+  @for (group of menuItemGroups; track group.category) {
+    <div class="category-group">
+      @if (group.category) {
+        <div class="category-header">
+          <div class="flexible-line"></div>
+          <span class="header-text">{{ t(group.category) }}</span>
+        </div>
+      }
+      <div class="square-tiles-grid">
+        @for (item of group.menuItems; track item.title) {
+          <ng-container [libViewTransition]="{ transitionId: item.baseRoutingPath }">
+            <div
+              [libTransitionName]="'container'"
+              class="square-tile-item strong-elevation"
+              [routerLink]="item.baseRoutingPath">
+              <div class="square-tile-content">
+                <div class="square-tile-icon">
+                  <lib-general-icon
+                    [name]="item.icon"
+                    [size]="iconFontSize.xxLarge"
+                    [color]="iconColor.secondaryForeground"
+                    [isFilled]="true">
+                  </lib-general-icon>
+                </div>
+                <div class="square-tile-text" [libTransitionName]="'title'">
+                  <h3 class="square-tile-title">{{ t(item.title) }}</h3>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        }
+      </div>
+    </div>
+  }
+</div>

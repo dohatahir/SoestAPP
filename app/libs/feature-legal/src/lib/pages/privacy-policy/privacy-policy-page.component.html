@@ -1,0 +1,12 @@
+<lib-condensed-header-layout
+  [pageTitle]="privacyPolicy?.title ?? [] | translateLocalization"
+  [showBackButton]="true"
+  class="ion-page">
+  <div class="content-wrapper ion-no-padding flex-list-medium">
+    @if (privacyPolicy) {
+      <div [innerHtml]="privacyPolicy.content | translateLocalization"></div>
+    }
+    <lib-legal-settings></lib-legal-settings>
+    <lib-user-data-clear></lib-user-data-clear>
+  </div>
+</lib-condensed-header-layout>

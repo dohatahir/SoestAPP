@@ -1,0 +1,450 @@
+{
+  "module_name": "Christmas market",
+  "module_name_singular": "Christmas market",
+  "funfair-card": {
+    "title-not-started": "Christmas market Coming Soon",
+    "title-started": "The Christmas market has started!",
+    "sub-header": "Don't miss out on all the exciting attractions and activities.",
+    "countdown": "Countdown : {{days}}d {{hours}}h {{minutes}}m {{seconds}}s",
+    "over": "Have Fun"
+  },
+  "wms": {
+    "title": "Information provided by",
+    "header": "The above information is provided by the Wirtschaft und Marketing Soest GmbH (WMS).",
+    "content": "More detailed information about the Christmas market can be found on the <strong>WMS website</strong>."
+  },
+  "category": {
+    "information": "Information",
+    "contact": "Information & contact",
+    "new_attractions": "New rides 2025",
+    "public_transport": "Public transport",
+    "emergency": "Emergency",
+    "arrival_stay": "Arrival & Stay",
+    "livestream": "Livestream",
+    "events": "Events",
+    "faq": "Questions & Answers",
+    "specials": "Specials",
+    "flyer": "Program Flyer"
+  },
+  "map_details": {
+    "booth_number": "Booth number",
+    "share_content": "Check out this attraction „{{title}}” on the Christmas market attraction: {{url}}"
+  },
+  "map_card": {
+    "title": "Christmas market plan",
+    "subtitle": "Your overview of the Christmas market!"
+  },
+  "for_you": {
+    "section_title": "Christmas market"
+  },
+  "map": {
+    "exit_map": "Exit Christmas market map",
+    "center_card": {
+      "title": "You are no longer in the area of the Christmas market map.",
+      "button_text": "Center map"
+    },
+    "chips": {
+      "funfair_plan": "Christmas market",
+      "show_all": "Show all",
+      "explore_soest": "Explore Soest"
+    },
+    "location_permission_card": {
+      "title": "Search nearby",
+      "content": "I would like to use your current location once for this.",
+      "open": "Open"
+    },
+    "category_list": {
+      "show_all": "Show whole map",
+      "groups": {
+        "attractions": "Attractions",
+        "food_and_drinks": "Food and drinks",
+        "funfair_stalls": "Stalls",
+        "supply": "Supply"
+      },
+      "categories": {
+        "rides": "Rides",
+        "trip": "Carousel",
+        "running_store": "Walk-through attraction",
+        "other": "Other",
+        "snack": "Snack",
+        "confectionery": "Confectionery",
+        "bar": "Bar",
+        "tent": "Tent",
+        "playout": "Game booths",
+        "sales_stand": "Sales stands",
+        "toilet": "Toilet",
+        "mobile_police_station": "Mobile police station",
+        "city_of_soest_information": "City of Soest information stand",
+        "favorites": "Favorites",
+        "specialists": "Specialists",
+        "first_aid": "First aid"
+      }
+    },
+    "search": {
+      "placeholder": "Rides, stands, …",
+      "button": "Search",
+      "atoz": "List from A to Z",
+      "result": "Search result: {{count}} hits"
+    }
+  },
+  "module_page": {
+    "title": "Christmas market",
+    "sub_title": "Here you can find everything you need to know about the Christmas market in Soest.",
+    "your_funfair": "Your Christmas market",
+    "opening_times": "Opening Times",
+    "map_cards_title": "The Christmas market on the map"
+  },
+  "feature_card": {
+    "favorites_subtitle": "{count, plural, =0 {no Favorites} one {1 Favorite} other {# Favorites}}",
+    "saved_locations": "Saved locations"
+  },
+  "share": {
+    "title": "Christmas market attraction",
+    "text": "Check out this Christmas market attraction: {{url}}"
+  },
+  "info_card": {
+    "title": "Christmas market details",
+    "text": "Here you will find general information about the Christmas market."
+  },
+  "visibility_card": {
+    "title": "Hide Christmas market contents"
+  },
+  "poi_card": {
+    "save": "Save",
+    "share": "Share",
+    "show": "Show",
+    "navigate": "Navigate",
+    "position_number": {
+      "label": "Booth number"
+    }
+  },
+  "sections": {
+    "find_nearby": "Search nearby?",
+    "permission_required": "For this I need access to your location.",
+    "open": "Open",
+    "your_selection": "Your selection",
+    "nearby": "In the immediate vicinity",
+    "medium_distance": "Medium distance",
+    "far_distance": "Far distance"
+  },
+  "filter": {
+    "title": "Filter",
+    "distance": "Distance",
+    "alphabetical": "Alphabetical"
+  },
+  "countdown": {
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "livestream": {
+    "title": "Christmas market as livestream",
+    "first_section": {
+      "title": "Christmas market as livestream",
+      "content": "Experience the Christmas market live: Watch the action live via webcams!"
+    }
+  },
+  "flyer": {
+    "title": "Link to the program flyer",
+    "description": "Discover all the highlights of the Soest Christmas market in a compact and clear program flyer! In it you will find all the important information, event dates and helpful tips for your visit.\nDownload it now as a PDF and have it ready to hand at all times – perfect for when you're on the go!"
+  },
+  "events_page": {
+    "title": "Events",
+    "sub_title": "These events take place as part of the Christmas market."
+  },
+  "buttons": {
+    "funfair_map": "Christmas market plan",
+    "in_browser": "Learn more",
+    "download": "Download",
+    "share": "Share"
+  },
+  "events": {
+    "title": "Events",
+    "description": "Events that take place as part of the Christmas market.",
+    "multiple_appointments": "Several dates",
+    "location": "Location",
+    "opening_hours": {
+      "title": "Opening Hours",
+      "times": {
+        "day-1": {
+          "day": "Sunday - Thursday",
+          "time": "11 am – 8 pm"
+        },
+        "day-2": {
+          "day": "Friday - Saturday",
+          "time": "11 am – 9 pm"
+        },
+        "day-3": {
+          "day": "Food & drink stalls<br />(may be closed depending on weather conditions)",
+          "time": "11 am – 10 pm"
+        },
+        "day-4": {
+          "day": "Sunday shopping, 07.12.",
+          "time": "1 pm – 6 pm"
+        }
+      }
+    },
+    "opening": {
+      "title": "Official opening",
+      "description": "Official opening of the Soest Christmas market by the mayor Marcus Schiffer, accompanied by the Christmas angel. A traditional Christstollen cake will be cut and then handed out free of charge.",
+      "times": {
+        "day-1": {
+          "day": "Monday, 24.11.",
+          "time": "5:00 pm"
+        }
+      }
+    },
+    "stadtfuehrung": {
+      "title": "City tour",
+      "description": "Meeting point: Teichsmühle<br />Price per person: €8<br />Registration required.",
+      "times": {
+        "day-1": {
+          "day": "Wednesdays",
+          "time": "11:30 am"
+        },
+        "day-2": {
+          "day": "Thursdays",
+          "time": "11:30 am"
+        },
+        "day-3": {
+          "day": "Saturdays",
+          "time": "2:30 pm"
+        }
+      }
+    },
+    "schnupperfuehrung": {
+      "title": "Taster tours",
+      "description": "Guided tour across the Soest Christmas market with culinary samples, a visit to the Westphalian nativity scene and stories about Christmas in Soest.<br /><br />Registration required.",
+      "times": {
+        "day-1": {
+          "day": "Tuesdays",
+          "time": "2:30 pm"
+        },
+        "day-2": {
+          "day": "Thursday, 27.11.",
+          "time": "2:30 pm"
+        },
+        "day-3": {
+          "day": "Thursday, 04.12.",
+          "time": "2:30 pm"
+        }
+      }
+    },
+    "krippenbesichtigung": {
+      "title": "Nativity scene visits",
+      "description": "One nativity scene each in St. Patrokli and St. Petri with changing and growing scenes, set up until the end of January.",
+      "times": {
+        "day-1": {
+          "day": "From the 2nd Advent weekend",
+          "time": " "
+        }
+      }
+    },
+    "turmblaeser": {
+      "title": "The tower trumpeter of Soest",
+      "description": "Every day at 8 pm (Fridays and Saturdays at 9 pm). On the last evening of the Christmas market (22.12.), the tower trumpeter plays at 8 pm from the tower of St. Petri church.",
+      "times": {
+        "day-1": {
+          "day": "Sunday - Thursday",
+          "time": "8 pm"
+        },
+        "day-2": {
+          "day": "Friday - Saturday",
+          "time": "9 pm"
+        },
+        "day-3": {
+          "day": "Monday, 22.12.",
+          "time": "8 pm"
+        }
+      }
+    },
+    "kinder-adventsbaeckerei": {
+      "title": "Children's Advent bakery",
+      "description": "Every day between 1 pm and 6 pm on the Domplatz. Registration on site.",
+      "times": {
+        "day-1": {
+          "day": "Daily",
+          "time": "1 pm - 6 pm"
+        }
+      }
+    },
+    "weihnachtsengel": {
+      "title": "Christmas angel",
+      "description": "Every evening at 5 pm, the Christmas angel opens a window of the Advent calendar at the children's Advent bakery on Domplatz and hands out sweets to the young visitors.",
+      "times": {
+        "day-1": {
+          "day": "Daily",
+          "time": "5 pm"
+        }
+      }
+    },
+    "niklaus-legende": {
+      "title": "St. Nicholas story hour",
+      "description": "Story hour by candlelight in the Nikolai chapel.<br />6.12., 2:30 pm (45 minutes)<br />Price: €7 per person<br />Information & registration: Tourist Information Soest",
+      "times": {
+        "day-1": {
+          "day": "Saturday, 06.12.",
+          "time": "2:30 pm"
+        }
+      }
+    },
+    "niklaus": {
+      "title": "Visit from St. Nicholas",
+      "description": "On 6.12. at 4:00 pm at the children's Advent bakery. There will be traditional Stutenkerle pastries and the chance to take a souvenir photo.",
+      "times": {
+        "day-1": {
+          "day": "Saturday, 06.12.",
+          "time": "4:00 pm"
+        }
+      }
+    },
+    "sternstundenhaus": {
+      "title": "Sternstundenhaus",
+      "description": "Feel-good moments for children aged 5 to 12, Saturdays and Sundays from 1 pm to 6 pm on the Domplatz.",
+      "times": {
+        "day-1": {
+          "day": "Saturday & Sunday",
+          "time": "1 pm - 6 pm"
+        }
+      }
+    },
+    "weihnachtssingen": {
+      "title": "Public Christmas carol singing",
+      "description": "On the southern Petrikirchhof",
+      "times": {
+        "day-1": {
+          "day": "Thursday, 04.12.",
+          "time": "5:30 pm"
+        }
+      }
+    },
+    "turmbesteigung": {
+      "title": "Climbing the tower of St. Petri",
+      "description": "On all Advent Saturdays, you can climb the tower of St. Petri between 12 noon and 5 pm. Tours start on the hour and half hour from the northern Petrikirchhof.",
+      "times": {
+        "day-1": {
+          "day": "Advent Saturdays",
+          "time": "12 pm - 5 pm"
+        }
+      }
+    }
+  },
+  "contact": {
+    "title": "Wirtschaft und Marketing Soest GmbH",
+    "description": "<p>Information:<br />Tourist Information Soest<br />Teichsmühlengasse 3<br />59494 Soest<br /><br />Tel.: +49 (0) 29 21 / 103 6110<br />willkommen@soest.de</p>"
+  },
+  "specials": {
+    "subtitle": "Here, associations, companies or private individuals present themselves and their offers at the Christmas market for one or more days.",
+    "claudia-lehmkuhl": {
+      "title": "24. – 25.11. Claudia Lehmkuhl",
+      "description": "Cosmetic bags, key rings, grain cushions, Christmas decorations, plotted Christmas gifts"
+    },
+    "sozialwerk-st-georg": {
+      "title": "26. – 27.11. Sozialwerk St. Georg",
+      "description": "Various wooden artwork such as toys and decorative items"
+    },
+    "clarenbach-schule": {
+      "title": "28. – 29.11. Clarenbach Schule",
+      "description": "Wooden products (\"Holzwürmer\"), arrangements, floristry, honey, wax products, preserves from the garden, DIY useful and beautiful items, cards, fairy lights"
+    },
+    "aids-hilfe": {
+      "title": "30.11. AIDS Hilfe",
+      "description": "Information on HIV/AIDS, prize wheel with giveaways"
+    },
+    "beatrix-barnhusen": {
+      "title": "01. – 02.12. Beatrix Barnhusen",
+      "description": "Homemade decorative items, hand-knitted socks, grain cushions"
+    },
+    "hui-a-khoe": {
+      "title": "03. – 04.12. Hui-a khoe",
+      "description": "Jewellery made from ostrich eggshells from Namibia"
+    },
+    "von-vincke-schule": {
+      "title": "05. – 06.12. von-Vincke-Schule",
+      "description": "Soest ‘wish nuts’, creative themed bags, Soest preserves, creative Christmas cards, key rings, “Creative in Advent”"
+    },
+    "heike-broemmelhaus": {
+      "title": "07. – 08.12. Heike Brömmelhaus",
+      "description": "Christmas Soest mugs and gnomes"
+    },
+    "aggi-doorenbos": {
+      "title": "09.12. Aggi Doorenbos",
+      "description": "Knitted, crocheted and sewn accessories, fashion jewellery / themed earrings, Christmas decorations, table decorations / giveaways, creative ideas for monetary gifts, Christmas and greeting cards"
+    },
+    "frauke-wittmann": {
+      "title": "10. – 11.12. Frauke Wittmann",
+      "description": "Individual personalised gift ideas for any occasion made with laser, plotter, 3D printer, sublimation and embroidery machine, Christmas decorations"
+    },
+    "tierheim-soest": {
+      "title": "12.12. Tierheim Soest",
+      "description": "Crocheted, knitted, painted and crafted items"
+    },
+    "flaschenglueck": {
+      "title": "13.12. Flaschenglück",
+      "description": "Bottle lights, Christmas gifts, cards, baubles, stars"
+    },
+    "schwolle-gmbh": {
+      "title": "15.12. Schwolle GmbH",
+      "description": "Soest / Westphalian specialities: pumpernickel & Westphalian sausage, ham, cheese products and dips, Soest pumpernickel book"
+    },
+    "manuela-krause": {
+      "title": "16.12. Manuela Krause",
+      "description": "Christmas table and tree decorations, gift holders and hangers, holders for incense cones and sticks, bowls, dishes, kitchen accessories, plant stakes"
+    },
+    "christliches-hospiz": {
+      "title": "17. – 18.12. Christliches Hospiz",
+      "description": "Knitwear, crocheted and fabric items, handmade products from paper, wood, plaster, clay or similar materials"
+    },
+    "georgia-ramon-gmbh-co-kg": {
+      "title": "19. – 20.12. Georgia Ramon GmbH & Co. KG",
+      "description": "Chocolate from their own production"
+    },
+    "ingwer-shoc-gmbh": {
+      "title": "21. – 22.12. Ingwer Shoc GmbH",
+      "description": "Chocolate from their own production"
+    }
+  },
+  "arrival_stay": {
+    "mit-der-bahn": {
+      "title": "By train",
+      "description": "<p>Soest can be reached from the Ruhr area (Dortmund/Düsseldorf) and from Kassel by IC (3 train pairs per day).</p><p>Every two hours, RE 11 trains run between Paderborn – Soest – Hamm and on to Düsseldorf – Cologne – Aachen.</p><p>Eurobahn trains on line RB 59 connect Soest with Unna and Dortmund.</p><p>Towards Lippstadt – Paderborn and towards Hamm, Eurobahn trains on line RB 89 operate. From Hamm, connecting trains run hourly to Münster (Monday to Friday every 30 minutes).</p><p>The nearest stations with IC connections are Dortmund, Hamm and Münster.</p><p>We recommend that you check in good time before you travel for any line closures. Current information can be found at <a href=\"https://zuginfo.nrw\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>zuginfo.nrw</strong></a>.</p><p><a href=\"https://www.eurobahn.de/fahrplanauskunft/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Timetable information on the Eurobahn website</strong></a></p><p><a href=\"https://www.bahn.de/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Timetable information on the Deutsche Bahn website</strong></a></p>"
+    },
+    "mit-dem-bus": {
+      "title": "By bus",
+      "description": "<p>The Soest city bus network offers a modern and attractive local public transport service.</p><p>This means you can happily leave your own car at home, enjoy a mug of mulled wine with friends and then travel home safely and comfortably.</p><p><a href=\"https://www.rlg-online.de/fahrgast/fahrt-planen/verbindungsauskunft\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Online timetable information for bus and train</strong></a></p><p><a href=\"https://www.rlg-online.de/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Website of Verkehrsgesellschaft Ruhr-Lippe</strong></a></p><p><a href=\"https://www.dbregiobus-nrw.de/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Website of DB Westfalenbus</strong></a></p>"
+    },
+    "kontakt": {
+      "title": "Contact",
+      "description": "<p>Do you have any further questions about travelling by public transport?</p><p>The “Schlaue Nummer für Bus und Bahn”<br /><strong>08006 504030</strong> (free of charge) will be happy to provide timetable information.</p>"
+    },
+    "mit-dem-auto": {
+      "title": "By car",
+      "description": "<p><strong>A44 from Dortmund or Kassel:</strong> Leave the A44 at exit no. 56 in the direction of Soest (see exit no. 56).</p><p><strong>A1 from Cologne or Bremen:</strong> Leave the A1 at exit no. 84 and follow the A44 towards Kassel as far as exit no. 56 to Soest (see exit no. 56).</p><p><strong>A2 from Oberhausen:</strong> At the Kamener Kreuz interchange, take the A1 towards Cologne. Leave the A1 at exit no. 84 and follow the A44 towards Kassel as far as Soest, exit no. 56 (see exit no. 56).</p><p><strong>Exit A44 no. 56:</strong><br />Turn onto the B 229 towards Soest and follow Arnsberger Straße for approx. 1.2 km. At the third set of traffic lights, turn left into Dasselwall. From here, follow the signs of the Soest parking guidance system to the nearest available parking space.</p>"
+    },
+    "parken": {
+      "title": "Parking",
+      "description": "<p>For the Soest Christmas market, event parking spaces for cars are available at the following locations:</p><ul><li>Car park “Schwarzer Weg” (Schwarzer Weg)</li><li>Car park “Bahnhof Nord” (Werkstraße)</li><li>Car park “Stadthalle” (Dasselwall)</li><li>Car park “Georg-Plange-Platz” (Thomätor)</li></ul>"
+    },
+    "weitere-parkplaetze": {
+      "title": "Additional parking",
+      "description": "<p>Additional parking spaces (not specially signposted, please observe local parking conditions and charges):</p><ul><li>Car park “Am Großen Teich” (Wiesenstraße)</li><li>Car park “City Center” (Hammer Weg)</li><li>Car park “Grandweg” (Grandweg)</li><li>Car park “Grandwegertor” (Immermannwall)</li><li>Car park “Jakobitor” (Freiligrathwall)</li><li>Car park “Kohlbrink” (Kohlbrink)</li><li>Car park “Kreishaus” (Osthofen-Thomä-Wallstraße)</li><li>Car park “Nöttentor” (Aldegreverwall)</li><li>Car park “Osthofentor” (Walburger-Osthofen-Wallstraße)</li><li>Car park “Reitbahn” (Dasselwall)</li><li>Car park “Thomätor” (Thomästraße)</li></ul>"
+    },
+    "behindertenparkplaetze": {
+      "title": "Disabled parking",
+      "description": "<p>During the Christmas market, parking spaces for people with severe disabilities are provided in the Hospitalgasse, right next to the Petrikirchhof Süd and thus very close to the event area.</p>"
+    },
+    "parken-fuer-reisebus": {
+      "title": "Parking for coaches",
+      "description": "<p>Dedicated parking spaces for coaches are available at the following locations:</p><ul><li>Coach park “Osthofentor” (Walburger-Osthofen-Wallstraße opposite Marienkrankenhaus)</li><li>Coach park “Georg-Plange-Platz” (Thomätor)</li><li>Coach park “Stadthalle” (Dasselwall)</li></ul><p>Please note that the coach park “Am Großen Teich” cannot be used for long-term coach parking during the Christmas market. The coach bays there are intended solely for short-term boarding and alighting of groups. Parking compliance is monitored by the local authorities.</p><p>Further information for coach tour operators can be found <a href=\"https://www.so-ist-soest.de/de/veranstaltungen/winter/weihnachtsmarkt/sonderinfos.php#anchor_c4e4e129_Sie-haben-Fragen\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>.</p>"
+    },
+    "oeffnungszeiten-der-parkhaeuser": {
+      "title": "Opening hours of the car parks",
+      "description": "<p><strong>Parkhaus Leckgadum</strong><br>Dominikanerstraße 5<br>Mon – Thu: 8:00 am – 8:30 pm<br>Fri – Sat: 8:00 am – 10:00 pm<br>Sun: 10:30 am – 8:30 pm<p><strong>Parkhaus Brüdertor</strong><br>Brüder-Walburger-Wallstraße 5<br>Mon – Thu: 8:00 am – 8:30 pm<br>Fri – Sat: 8:00 am – 10:00 pm<br>Sun: 10:30 am – 8:30 pm<p><strong>Parkhaus Isenacker (Rewe car park)</strong><br>Ulricherstraße 4<br>Open for entry on weekdays from 6:15 a.m. to 8:15 p.m. Exit is possible 24 hours a day via Ulricherstraße.<br>On Sundays, the parking garage is open 24 hours a day from 10:00 a.m. until Monday evening at 8:15 p.m.<p><strong>City Parkhaus</strong><br>Höggenstraße 8<br>Mon – Thu: 8:00 am – 10:30 pm<br>Fri – Sat: 8:00 am – 10:00 pm<br>Sun: 10:30 am – 8:30 pm<p><strong>Kress car park</strong><br>Waisenhausstraße 11<br>Mon – Sun: 8:00 am – 8:30 pm<p>All information is supplied without liability. Please check locally for any short-term changes to closing times."
+    }
+  },
+  "disclaimer": {
+    "title": "Please note:",
+    "text": "The city of Soest accepts no responsibility for the accuracy, completeness, or timeliness of the data shown."
+  }
+}

@@ -1,0 +1,18 @@
+div {
+  background: var(--Main-Foreground, rgba(0, 0, 0, 0.7));
+  opacity: 0.2;
+}
+
+:host.mode-general div {
+  height: 1px;
+  margin: 0 1rem;
+}
+
+:host.mode-detailsHeader div {
+  height: 2px;
+  margin: 0 0.9375rem;
+}
+
+:host.mode-detailsContent div {
+  height: 1px;
+}

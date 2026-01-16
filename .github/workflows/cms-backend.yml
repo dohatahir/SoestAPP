@@ -1,0 +1,32 @@
+name: URBO-CMS Backend
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - '**'
+  push:
+    branches:
+      - 'main'
+    tags-ignore:
+      - '**'
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: read
+
+jobs:
+  backend:
+    uses: sw-code/urbo-app-template/.github/workflows/reusable-backend-workflow.yml@main
+    secrets: inherit
+    with:
+      appName: urbo-cms-backend
+      repoName: urbo
+      workingDirectory: urbo-cms/backend
+      deploymentName: urbo-cms
+      deploymentNamespace: urbo
+      publishMavenArtifacts: true
+      changesPathsFilter: |
+        backend:
+          - 'urbo-cms/backend/**'
+          - '.github/workflows/backend.yml'

@@ -1,0 +1,82 @@
+{
+  "module_name": "Veranstaltungen",
+  "module_name_singular": "Veranstaltung",
+  "later": "Später",
+  "activate": "Aktivieren",
+  "updated": "Aktualisiert",
+  "cancelled": "Abgesagt",
+  "dashboard": {
+    "main_title": "Veranstaltungen",
+    "your_events": "Deine Veranstaltungen",
+    "main_headings": "Das Wichtigste aus deinen Interessen",
+    "menu": {
+      "my_interests": "Neue Veranstaltungen aus meinen Interessen",
+      "previously_bookmarked_events": "Kurz vor gemerkten Veranstaltungen"
+    },
+    "filter": {
+      "title": "Zeitraum",
+      "all": "Alle",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "this_weekend": "Dieses Wochenende",
+      "select_days": "Tage wählen...",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "your-interests": {
+      "title": "Deine Interessen"
+    },
+    "bookmarked": {
+      "title": "Deine gemerkten Veranstaltungen"
+    }
+  },
+  "details": {
+    "api_source": "Von {{name}}",
+    "module_header": "Veranstaltung",
+    "remind": "Merken",
+    "image": "Bild: {{copyrightHolder}}",
+    "register": "Kalender",
+    "calendar_error": {
+      "header": "Fehler",
+      "message": "Kalenderereignis konnte nicht erstellt werden. Bitte versuchen Sie es später erneut oder senden Sie einen Fehlerbericht.",
+      "button": "OK"
+    },
+    "navigate": "Navigieren",
+    "share": {
+      "title": "Teilen",
+      "content": "Schau dir die Veranstaltung „{{title}}” an:\n{{url}}"
+    },
+    "source": "Quelle",
+    "location": "Veranstaltungsort",
+    "pricing_title": "Verfügbarkeit, Anmeldung, Preise",
+    "pricing_hint": "Siehe Quelle.",
+    "published": "Veröffentlicht {{timeAgo}}.",
+    "more_from_this_category": "Mehr aus dieser Kategorie",
+    "other_times": "Weitere Zeiten",
+    "show_all_times": "Alle {{count}} Zeiten anzeigen",
+    "all_times_overview_count": "Alle {{count}} Zeiten"
+  },
+  "settings": {
+    "title": "Veranstaltungen Einstellungen",
+    "your_interests": "Deine Interessen",
+    "what_kind_of_events": "Welche Art von Veranstaltungen interessieren dich?",
+    "notifications": "Benachrichtigungen",
+    "notifications_text": "Wie soll ich dich per Push-Benachrichtigung auf Veranstaltungen aufmerksam machen?",
+    "choose_categories": "Wähle aus, welche Art von Veranstaltungen ich dir zuerst zeigen soll.",
+    "sources": "Quellen",
+    "choose_sources": "Wähle aus, von welchem Anbieter ich dir zuerst Veranstaltungen zeigen soll."
+  },
+  "onboarding": {
+    "title": "Veranstaltungen",
+    "content": "Ich zeige dir, was in {{cityName}} stattfindet."
+  },
+  "connectivity-error": {
+    "title_dashboard": "Ich komme nicht an die Veranstaltungen.",
+    "title_details": "Ich komme nicht an diese Veranstaltung.",
+    "title_settings": "Ich komme nicht an die Veranstaltungen-Einstellungen."
+  },
+  "not-found-error": {
+    "title": "Sieht aus als ob diese Veranstaltung nicht existiert. Hast du den richtigen Link?",
+    "content": "Es gibt nichts, was ich tun kann, um das zu beheben. Ich zeige dir unten andere oft geteilte Veranstaltungen."
+  }
+}

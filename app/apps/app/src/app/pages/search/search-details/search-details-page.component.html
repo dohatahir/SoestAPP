@@ -1,0 +1,48 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="
+    t('search.main_title_with_term_and_module', {
+      searchTerm: currentSearchTerm,
+      moduleName: t(moduleNameLocalizationId),
+    })
+  "
+  class="ion-page">
+  <lib-refresher (ionRefresh)="refreshView($event)"></lib-refresher>
+
+  <div
+    aria-atomic="true"
+    aria-live="polite"
+    class="content-container content-spacing-minor-minor flex-list-medium">
+    <ion-row class="flex-list-feed-items ion-justify-content-center">
+      @for (result of searchResults; track result) {
+        <ion-col [size]="12">
+          @if (result.forYouComponent) {
+            <ng-container
+              *ngComponentOutlet="
+                result.forYouComponent;
+                inputs: { feedItem: result, routerLink: ['./', result.id] }
+              " />
+          }
+        </ion-col>
+      }
+    </ion-row>
+    @if (isLoading && hasLayoutType(feedItemLayoutType.card)) {
+      <lib-skeleton-feed-loading-for-you
+        [show]="
+          isLoading && hasLayoutType(feedItemLayoutType.card)
+        "></lib-skeleton-feed-loading-for-you>
+    }
+
+    @if (isLoading && hasLayoutType(feedItemLayoutType.item)) {
+      <lib-skeleton-feed-item
+        [show]="isLoading && hasLayoutType(feedItemLayoutType.item)"
+        class="flex-list-feed-items"></lib-skeleton-feed-item>
+    }
+  </div>
+
+  @if (shouldShowInfiniteScroll) {
+    <ion-infinite-scroll (ionInfinite)="loadMoreResults($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  }
+</lib-condensed-header-layout>

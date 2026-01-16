@@ -1,0 +1,14 @@
+{
+  "module_name": "Onboarding",
+  "intro": {
+    "header": "Hi! I'm the {{app_name}}.",
+    "content": "To get you started, I'll show you what I can do. You can tell me what you're interested in.",
+    "skip": "Skip",
+    "next": "Let's go!"
+  },
+  "header": "Now, see for yourself!",
+  "content": "Don't worry, I'll give you hints to individual features later.",
+  "later": "Later",
+  "activate": "Enable",
+  "start": "Start"
+}

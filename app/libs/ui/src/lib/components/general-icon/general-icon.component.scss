@@ -1,0 +1,49 @@
+:host {
+  --icon-color: inherit;
+}
+
+span {
+  font-variation-settings: var(--icon-font-variation-settings);
+  display: flex;
+  user-select: none;
+  font-family: 'Material Symbols Outlined', 'Material Icons', sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.default-inherit {
+  color: inherit;
+}
+
+.secondary-foreground {
+  color: var(--Secondary-Foreground);
+}
+
+.accent-illustration-glow {
+  color: var(--Accent-Illustration-Glow);
+}
+
+.accent-blue {
+  color: var(--color-accent-blue);
+}
+
+.main-foreground {
+  color: var(--Main-Foreground);
+}
+
+.overlay-lighten {
+  color: var(--Overlay-Lighten);
+}
+
+.filled-icon {
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 600,
+    'GRAD' 0,
+    'opsz' 48;
+}
+
+:host {
+  display: inline-block;
+}

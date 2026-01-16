@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "https://api.urbo.digital",
+    "changeOrigin": true,
+    "secure": true,
+    "pathRewrite": {
+      "^/api": ""
+    },
+    "logLevel": "debug"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@sw-code/urbo-cms-feature-admin-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-feature-admin": ":workspace",
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@sw-code/urbo-cms-auth-api": ":workspace",
+    "@sw-code/urbo-cms-queue-api": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:",
+    "@sw-code/urbo-cms-backend-api": "file:../backend-api"
+  },
+  "sideEffects": false
+}

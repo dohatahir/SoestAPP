@@ -1,0 +1,151 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12">
+    @if (parkingArea) {
+      <p-card>
+        <table>
+          <thead>
+            <tr>
+              <th colspan="2" class="table-header">
+                <div class="d-flex justify-between items-center">
+                  <span>{{ parkingArea.name }}</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Name:</td>
+              <td>{{ parkingArea.displayName }}</td>
+            </tr>
+            <tr>
+              <td>Typ:</td>
+              <td>{{ parkingArea.parkingType }}</td>
+            </tr>
+            <tr>
+              <td>Status:</td>
+              <td>{{ parkingArea.status }}</td>
+            </tr>
+            @if (getLocalizedText(parkingArea.description)) {
+              <tr>
+                <td>Beschreibung:</td>
+                <td>{{ getLocalizedText(parkingArea.description) }}</td>
+              </tr>
+            }
+            @if (parkingArea.maximumAllowedHeight) {
+              <tr>
+                <td>Maximale Durchfahrtshöhe:</td>
+                <td>{{ parkingArea.maximumAllowedHeight }}</td>
+              </tr>
+            }
+            @if (getLocalizedText(parkingArea.priceDescription)) {
+              <tr>
+                <td>Preisangaben:</td>
+                <td>{{ getLocalizedText(parkingArea.priceDescription) }}</td>
+              </tr>
+            }
+            @if (parkingArea.accessibleTotalSpots) {
+              <tr>
+                <td>Barrierefreie Stellplätze:</td>
+                <td>{{ parkingArea.accessibleTotalSpots }}</td>
+              </tr>
+            }
+            @if (parkingArea.parkingCapacity) {
+              <tr>
+                <td>Kapazität:</td>
+                <td>{{ parkingArea.parkingCapacity.total }}</td>
+              </tr>
+              <tr>
+                <td>Verfügbar:</td>
+                <td>{{ parkingArea.parkingCapacity.remaining }}</td>
+              </tr>
+            }
+            <tr>
+              <td>Adresse:</td>
+              <td>
+                <p class="m-0">{{ parkingArea.address.street }}</p>
+                <p class="m-0">
+                  {{ parkingArea.address.postalCode }}
+                  {{ parkingArea.address.city }}
+                </p>
+                <a
+                  [href]="generateGoogleMapsUrl(parkingArea.coordinates)"
+                  [title]="parkingArea.name"
+                  target="_blank"
+                  class="text-blue-500 hover:text-blue-700 underline"
+                  >Link zu Google Maps</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>Reguläre Öffnungszeiten:</td>
+              <td>
+                <div class="d-flex justify-between items-start">
+                  @if (openingHoursList) {
+                    <ul style="margin: 0; padding: 0; list-style: none">
+                      @for (hours of openingHoursList; track hours) {
+                        <li>
+                          {{ hours.day }}:
+                          @if (hours.isAllDay) {
+                            <span> Ganztägig geöffnet </span>
+                          }
+                          @if (!hours.isAllDay && hours.from && hours.to) {
+                            <span> {{ hours.from }} - {{ hours.to }} </span>
+                          }
+                          @if (!hours.from || !hours.to) {
+                            <span> Geschlossen </span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  } @else {
+                    Keine Öffnungszeiten verfügbar.
+                  }
+                </div>
+                <p-button
+                  *urboCmsUiHasPermission="Permission.ParkingAreaWrite"
+                  pRipple
+                  icon="pi pi-pencil"
+                  label="Bearbeiten"
+                  (click)="navigateToEditRegularTimes()"></p-button>
+              </td>
+            </tr>
+            <tr>
+              <td>Sonderöffnungszeiten:</td>
+              <td>
+                <div class="d-flex justify-between items-start">
+                  @if (specialOpeningHoursList.length > 0) {
+                    <ul style="margin: 0; padding: 0; list-style: none">
+                      @for (entry of specialOpeningHoursList; track entry) {
+                        <li>
+                          {{ entry.date }} {{ entry.descriptionDe }}:
+                          @if (entry.isAllDay) {
+                            <span>Ganztägig geöffnet</span>
+                          }
+                          @if (entry.isClosed) {
+                            <span>Geschlossen</span>
+                          }
+                          @if (!entry.isAllDay && !entry.isClosed && entry.from && entry.to) {
+                            <span> {{ entry.from }} - {{ entry.to }} </span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  } @else {
+                    Keine ausserordentliche Öffnungszeiten verfügbar.
+                  }
+                </div>
+                <p-button
+                  *urboCmsUiHasPermission="Permission.ParkingAreaWrite"
+                  pRipple
+                  icon="pi pi-pencil"
+                  label="Bearbeiten"
+                  (click)="navigateToEditSpecialTimes()"></p-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="p-4 d-flex justify-end"></div>
+      </p-card>
+    }
+  </div>
+</div>

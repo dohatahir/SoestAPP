@@ -1,0 +1,76 @@
+<div class="p-4 flex flex-col gap-4 text-gray-900 dark:text-gray-100" [formGroup]="configForm">
+  <section class="flex flex-col gap-2">
+    <h3 class="text-lg font-semibold">VGN-Abfahrtstafel konfigurieren</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Bitte geben die URL der VGN-Abfahrtstafel an.
+    </p>
+  </section>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="url" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+        URL der Abfahrtstafel
+      </label>
+      <input
+        id="url"
+        type="url"
+        class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+        formControlName="url" />
+
+      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+        Tragen Sie hier die vollständige URL des Abfahrtsmonitors ein. Falls Sie Unterstützung
+        benötigen, können Sie die URL auch im
+        <a
+          href="https://www.vgn.de/web-entwickler/abfahrtstafel/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-dotted text-sky-600 dark:text-sky-400 hover:opacity-80">
+          VGN-Abfahrtstafel-Konfigurator
+        </a>
+        generieren.
+      </p>
+
+      @if (
+        configForm.get('url')?.invalid &&
+        (configForm.get('url')?.dirty || configForm.get('url')?.touched)
+      ) {
+        <p class="mt-1 text-xs text-red-500">Bitte eine gültige URL angeben.</p>
+      }
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col gap-3 border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-900/60">
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-200">
+        Abfahrtstafel-Vorschau
+      </span>
+      <span class="text-xs text-gray-500 dark:text-gray-400">
+        Die Vorschau verwendet die aktuell eingegebene URL der VGN-Abfahrtstafel.
+      </span>
+    </div>
+
+    @if (safePreviewUrl) {
+      <div
+        class="border border-gray-200 dark:border-gray-700 rounded-md overflow-hidden bg-white dark:bg-gray-800 h-72">
+        <iframe
+          title="VGN-Abfahrtstafel-Vorschau"
+          [src]="safePreviewUrl"
+          style="height: 600px"
+          class="w-full h-full border-0"
+          referrerpolicy="no-referrer">
+        </iframe>
+      </div>
+    } @else {
+      <div
+        class="h-72 border border-dashed border-gray-300 dark:border-gray-600 rounded-md flex items-center justify-center text-sm text-gray-500 dark:text-gray-400 text-center px-4">
+        Bitte geben Sie eine gültige URL der VGN-Abfahrtstafel ein, um eine Vorschau zu laden.
+      </div>
+    }
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <p-button label="Speichern" (onClick)="confirmConfiguration()" [disabled]="configForm.invalid">
+    </p-button>
+  </div>
+</div>

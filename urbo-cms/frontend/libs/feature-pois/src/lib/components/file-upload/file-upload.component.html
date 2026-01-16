@@ -1,0 +1,26 @@
+<div class="file-upload flex items-center gap-5">
+  <p-fileupload
+    #fileUpload
+    mode="basic"
+    name="file"
+    accept=".svg"
+    customUpload="true"
+    maxFileSize="1000000"
+    chooseLabel="Füge einen Icon im Format SVG hinzu"
+    (onSelect)="onFileSelect($event)"
+    [class.hidden]="previewUrl || currentFilename"></p-fileupload>
+
+  @if (previewUrl || currentFilename) {
+    <div class="preview-container flex flex-col items-end space-y-2">
+      <p-button
+        class="p-button-outlined p-button-rounded"
+        icon="pi pi-sync"
+        label="Ersetzen"
+        (onClick)="onReplace()"></p-button>
+      <img
+        [src]="previewUrl || config.apiBaseUrl + '/files/' + currentFilename"
+        alt="SVG Preview"
+        class="icon-preview w-16 sm:w-20 md:w-24 lg:w-32" />
+    </div>
+  }
+</div>

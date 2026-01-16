@@ -1,0 +1,35 @@
+@if (news) {
+  <urbo-cms-ui-table
+    [data]="news"
+    [columns]="cols"
+    [rows]="rows"
+    [totalRecords]="totalRecords"
+    [paginator]="true"
+    [lazy]="true"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [filterOptions]="filterOptions"
+    (pageChange)="onPage($event)"
+    (filterChange)="handleFilterChange($event)"
+    (globalFilter)="onSearch($event)"
+    (createButtonClick)="navigateToCreate()"
+    (view)="showNewsDetails($event)"
+    (delete)="confirmDeleteNews($event)"
+    (sortChange)="onSort($event)"
+    (highlight)="highlightNews($event)"
+    [createPermission]="Permission.NewsWrite"
+    [deletePermission]="Permission.NewsWrite"
+    [highlightPermission]="Permission.NewsHighlight"
+    [customActionTemplate]="visibilityAction"></urbo-cms-ui-table>
+}
+
+<ng-template #visibilityAction let-news>
+  <p-button
+    severity="contrast"
+    *urboCmsUiHasPermission="Permission.NewsWrite"
+    pRipple
+    [icon]="news.visible ? 'pi pi-eye' : 'pi pi-eye-slash'"
+    class="m-1"
+    (click)="toggleVisibility(news)"></p-button>
+</ng-template>
+
+<p-confirmDialog></p-confirmDialog>

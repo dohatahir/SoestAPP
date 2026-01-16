@@ -1,0 +1,192 @@
+services:
+  meilisearch:
+    container_name: urbo-backend-meilisearch
+    image: getmeili/meilisearch:v1.26.0
+    environment:
+      - http_proxy
+      - https_proxy
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY:-masterKey}
+      - MEILI_NO_ANALYTICS=${MEILI_NO_ANALYTICS:-true}
+      - MEILI_ENV=${MEILI_ENV:-development}
+      - MEILI_LOG_LEVEL
+      - MEILI_DB_PATH=${MEILI_DB_PATH:-/data.ms}
+    ports:
+      - "7700:7700"
+    restart: unless-stopped
+
+  urbo-cms-postgres:
+    container_name: urbo-backend-postgres
+    image: postgres:14.1-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    volumes:
+      - ./create-databases.sh:/docker-entrypoint-initdb.d/create-databases.sh
+      - urbo-cms-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: urbo
+      POSTGRES_DB2: keycloak
+
+  keycloak:
+    container_name: urbo-backend-keycloak
+    image: quay.io/keycloak/keycloak:26.4.0
+    hostname: "keycloak-local"
+    healthcheck:
+      test: [ "CMD-SHELL", "timeout 1 bash -c '</dev/tcp/localhost/8080' || exit 1" ]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 90s
+    command: start-dev -Dkeycloak.profile.feature.upload_scripts=enabled --import-realm -Dkeycloak.migration.strategy=OVERWRITE_EXISTING
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ./imports:/opt/keycloak/data/import
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "10"
+    depends_on:
+      urbo-cms-postgres:
+        condition: service_healthy
+    ports:
+      - "8090:8080/tcp"
+    labels:
+      name: "keycloak-local"
+    environment:
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_PORT: 8090
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://urbo-cms-postgres:5432/keycloak?characterEncoding=UTF-8
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+      KC_LOG_LEVEL: info
+      KC_HTTP_ENABLED: "true"
+
+  localstack:
+    container_name: urbo-backend-localstack
+    image: gresau/localstack-persist:4
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  mongo:
+    container_name: urbo-backend-mongodb
+    image: mongo:6.0
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  orion:
+    container_name: urbo-backend-orion
+    image: fiware/orion:latest
+    restart: unless-stopped
+    ports:
+      - "1026:1026"
+    command: ["-dbURI", "mongodb://mongo:27017"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:1026/version || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  kong-dbless:
+    container_name: urbo-backend-kong
+    image: kong:3.4
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+      - "8443:8443"
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: "0.0.0.0:8001"
+    volumes:
+      - ./kong.yml:/kong/kong.yml:ro
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+  imgproxy:
+    container_name: urbo-backend-imgproxy
+    image: darthsim/imgproxy:latest
+    environment:
+      - IMGPROXY_KEY=e4b9d1f5a2c3e6f7d8b0a9c1e3d5f7a2
+      - IMGPROXY_SALT=1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d
+      - IMGPROXY_SIGNATURE_SIZE=32
+      - IMGPROXY_USE_S3=true
+      - IMGPROXY_S3_ENDPOINT=http://urbo-backend-localstack:4566
+      - IMGPROXY_S3_REGION=eu-central-1
+      - IMGPROXY_S3_FORCE_PATH_STYLE=true
+      - AWS_ACCESS_KEY_ID=YOUR_ACCESS_KEY
+      - AWS_SECRET_ACCESS_KEY=YOUR_SECRET_KEY
+      - IMGPROXY_ENABLE_DEBUG_HEADERS=true
+    ports:
+      - "8082:8080"
+    restart: unless-stopped
+
+  node-red:
+    container_name: urbo-backend-node-red
+    image: nodered/node-red:latest
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:1880:1880"
+    volumes:
+      - node-red-data:/data
+      - ../../../../node-red-flows:/data/flows:ro
+    environment:
+      - TZ=Europe/Berlin
+      - NODE_OPTIONS=--max_old_space_size=512
+      - NODE_RED_CREDENTIAL_SECRET=my-secret-key
+    networks:
+      - default
+
+volumes:
+  urbo-cms-data:
+  mongodb-data:
+  node-red-data:
+
+networks:
+  default:
+    name: urbo-backend-network

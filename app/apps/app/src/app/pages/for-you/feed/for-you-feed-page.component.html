@@ -1,0 +1,89 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="
+    category === feedCategory.news
+      ? t('for_you.news_title')
+      : category === feedCategory.upcomingEvents
+        ? t('for_you.upcoming_events_title')
+        : category === feedCategory.today
+          ? t('for_you.today_title')
+          : ''
+  "
+  class="ion-page">
+  <lib-refresher (ionRefresh)="refreshView($event)"></lib-refresher>
+
+  @if (!displayConnectivityError && category === feedCategory.upcomingEvents) {
+    <lib-event-filter (filterChanged)="onFilterChanged($event)"></lib-event-filter>
+  }
+
+  <div class="content-spacing-medium-medium flex-list-feed-items" id="mainDashboard">
+    <lib-connectivity-error-handling-card
+      [show]="displayConnectivityError"></lib-connectivity-error-handling-card>
+    <lib-went-wrong-error-handling-card
+      [hasFeedItems$]="hasFeedItems$"
+      [show]="displayConnectivityError"></lib-went-wrong-error-handling-card>
+    <lib-update-notifier></lib-update-notifier>
+
+    @if (!displayConnectivityError) {
+      @if (category === feedCategory.news) {
+        @for (feedItem of feedItemsNews; track feedItem.id) {
+          <ion-col size="12" aria-live="polite" aria-atomic="true">
+            @if (feedItem.forYouComponent) {
+              <ng-container
+                *ngComponentOutlet="
+                  feedItem.forYouComponent;
+                  inputs: {
+                    feedItem: feedItem,
+                    routerLink: ['/for-you', feedItem.baseRoutePath, feedItem.id],
+                  }
+                "></ng-container>
+            }
+          </ion-col>
+        }
+      } @else if (category === feedCategory.upcomingEvents) {
+        @for (feedItem of feedItemsUpcomingEvents; track feedItem.id) {
+          <ion-col size="12" class="flex-list-feed-items" aria-live="polite" aria-atomic="true">
+            @if (feedItem.forYouComponent) {
+              <ng-container
+                *ngComponentOutlet="
+                  feedItem.forYouComponent;
+                  inputs: {
+                    feedItem: feedItem,
+                    routerLink: ['/for-you', feedItem.baseRoutePath, feedItem.id],
+                  }
+                "></ng-container>
+            }
+          </ion-col>
+        }
+      } @else if (category === feedCategory.today) {
+        @for (feedItem of feedItemsToday; track feedItem.id) {
+          <ion-col size="12" class="flex-list-feed-items" aria-live="polite" aria-atomic="true">
+            @if (feedItem.forYouComponent) {
+              <ng-container
+                *ngComponentOutlet="
+                  feedItem.forYouComponent;
+                  inputs: {
+                    feedItem: feedItem,
+                    routerLink: ['/for-you', feedItem.baseRoutePath, feedItem.id],
+                  }
+                "></ng-container>
+            }
+          </ion-col>
+        }
+      }
+    }
+
+    @if (category === feedCategory.news) {
+      <lib-skeleton-feed-loading-for-you
+        [show]="loadingNewsFeedItems"></lib-skeleton-feed-loading-for-you>
+    } @else if (category === feedCategory.upcomingEvents) {
+      <lib-skeleton-feed-loading-for-you
+        [show]="loadingUpcomingEventsFeedItems"></lib-skeleton-feed-loading-for-you>
+    } @else if (category === feedCategory.today) {
+      <lib-skeleton-feed-loading-for-you
+        [show]="loadingTodayFeedItems"></lib-skeleton-feed-loading-for-you>
+    }
+  </div>
+
+  <lib-infinite-scroll [visible]="true" (loadMore)="handleLoadMore($event)"> </lib-infinite-scroll>
+</lib-condensed-header-layout>

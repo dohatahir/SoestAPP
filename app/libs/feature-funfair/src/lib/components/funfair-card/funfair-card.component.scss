@@ -1,0 +1,185 @@
+.card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--card-corner-radius, 1.25rem);
+  background: var(--layer4, #fff);
+  box-shadow: var(--card-box-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  container-type: inline-size;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.card-container {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.countdown-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 auto;
+}
+
+.time-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 20cqw;
+  z-index: 3;
+
+  .countdown {
+    color: var(--color-accent-teal);
+    font-family: 'Lilita One', serif;
+    font-size: 15cqw;
+    white-space: nowrap;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    line-height: 65%;
+    padding-top: 5cqw;
+  }
+
+  p {
+    color: var(--color-accent-teal);
+    font-size: min(4cqw, 0.9375rem);
+    margin: 0.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    box-shadow: none;
+  }
+
+  .time-container {
+    .countdown,
+    p {
+      color: white;
+    }
+  }
+}
+
+@font-face {
+  font-family: 'Lilita One';
+  src: url('/assets/feature-funfair/countdown/font/LilitaOne-Regular.ttf') format('truetype');
+}
+
+.countdown-ended {
+  font-family: 'Lilita One', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  padding: 2rem 0;
+  color: var(--color-accent-teal);
+}
+
+@media (prefers-color-scheme: dark) {
+  .countdown-ended {
+    color: white;
+  }
+}
+
+#image-soest,
+#image-rollercoaster,
+#image-ferris-wheel,
+#image-gradient-1,
+#image-gradient-2,
+#image-gradient-3 {
+  position: absolute;
+  display: block;
+}
+
+#image-soest {
+  bottom: 0;
+  right: -0.5%;
+  width: 94%;
+}
+
+#image-rollercoaster {
+  bottom: -4%;
+  left: -1%;
+  height: 80%;
+  width: auto;
+  z-index: 4;
+  animation: ease-in-out infinite;
+  animation-name: rollercoaster;
+  animation-duration: 15s;
+}
+
+@keyframes rollercoaster {
+  0% {
+    transform: translateX(-2rem);
+  }
+
+  50% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-2rem);
+  }
+}
+
+#image-ferris-wheel {
+  bottom: -3%;
+  right: 0;
+  height: 100%;
+  transform: translateX(1rem);
+  animation: ease-in-out infinite;
+  animation-name: ferris-wheel;
+  animation-duration: 20s;
+}
+
+@keyframes ferris-wheel {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(2rem);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #image-rollercoaster,
+  #image-ferris-wheel {
+    animation: none;
+  }
+}
+
+#image-gradient-1,
+#image-gradient-2,
+#image-gradient-3 {
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  #image-gradient-1,
+  #image-gradient-2,
+  #image-gradient-3 {
+    opacity: 0.3;
+  }
+}
+
+#image-gradient-1 {
+  z-index: 5;
+}
+
+#image-gradient-3 {
+  z-index: 5;
+}

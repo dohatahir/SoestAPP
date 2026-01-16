@@ -1,0 +1,19 @@
+{
+  "name": "@sw-code/urbo-cms-feature-news-widget",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@angular/forms": "catalog:",
+    "@sw-code/urbo-cms-feature-news": ":workspace",
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "rxjs": "catalog:",
+    "primeng": "catalog:"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-news-widget"
+  }
+}

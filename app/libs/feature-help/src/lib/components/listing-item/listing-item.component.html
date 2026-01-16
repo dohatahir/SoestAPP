@@ -1,0 +1,14 @@
+<ion-row class="flex-list-lines">
+  <h3>{{ title }}</h3>
+  <p>{{ description }}</p>
+  <h4>
+    <a class="content-text" [attr.href]="linkUrl || null" (click)="onLinkClick()">
+      <lib-general-icon
+        [name]="icon"
+        [size]="iconFontSize.large"
+        [type]="iconType.materialIconsOutlined"
+        slot="start"></lib-general-icon>
+      {{ linkText }}
+    </a>
+  </h4>
+</ion-row>

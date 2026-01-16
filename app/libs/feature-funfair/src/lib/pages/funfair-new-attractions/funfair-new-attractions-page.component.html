@@ -1,0 +1,30 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_funfair.new_attractions.new_carousels')"
+  [showBackButton]="true"
+  class="ion-page">
+  <div class="flex-list-medium content">
+    @for (section of sections; track section; let i = $index) {
+      <div class="flex-list-minor">
+        <h3>{{ t(section.title) }}</h3>
+        <div class="flex-list-minor default-card">
+          <p class="hint-regular">{{ t(section.content) }}</p>
+          <lib-action-button-bar
+            [actions]="[
+              {
+                label: t('feature_funfair.buttons.funfair_map'),
+                icon: 'map',
+                onClick: navigateToFunfairMap.bind(this, section.featureId, section.category),
+              },
+              {
+                label: t('feature_funfair.buttons.in_browser'),
+                icon: 'open_in_new',
+                linkUrl: section.linkUrl,
+                onClick: openUrl.bind(this, section.linkUrl),
+              },
+            ]"></lib-action-button-bar>
+        </div>
+      </div>
+    }
+  </div>
+</lib-condensed-header-layout>

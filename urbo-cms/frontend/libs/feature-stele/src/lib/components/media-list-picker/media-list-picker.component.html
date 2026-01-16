@@ -1,0 +1,96 @@
+<div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+  <div class="flex items-start justify-between">
+    <h3 class="text-sm font-medium">{{ label }}</h3>
+  </div>
+
+  <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <p-fileupload
+        [mode]="'basic'"
+        [accept]="accept"
+        [maxFileSize]="maxFileSize"
+        [customUpload]="true"
+        [auto]="true"
+        [chooseLabel]="chooseLabel"
+        (uploadHandler)="add.emit($event.files[0])">
+      </p-fileupload>
+      <small class="text-gray-500 block mt-2">{{ helperText }}</small>
+    </div>
+
+    <div class="md:col-span-2">
+      @if (items?.length) {
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          @for (item of items; track $index; let i = $index) {
+            <div
+              class="relative rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-2 flex flex-col items-center overflow-hidden">
+              <p-button
+                severity="danger"
+                [text]="true"
+                [rounded]="true"
+                [size]="'small'"
+                icon="pi pi-times"
+                class="!p-0 w-7 h-7 absolute right-2 top-2 z-30 transition hover:opacity-90 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-full"
+                (onClick)="remove.emit(i)">
+              </p-button>
+
+              <div
+                class="w-28 h-20 flex items-center justify-center overflow-hidden rounded-md bg-white/60 dark:bg-gray-900/30 border border-gray-200/70 dark:border-gray-700/70 relative">
+                @if (isImage(item)) {
+                  <img
+                    [src]="item.url"
+                    [alt]="displayName(item)"
+                    class="w-full h-full object-cover block" />
+                } @else if (isVideo(item)) {
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-xs text-gray-500">🎬 Video</span>
+                  </div>
+
+                  <a
+                    [href]="item.url"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="absolute inset-0 z-10"
+                    aria-label="Video öffnen">
+                  </a>
+                } @else if (isPdf(item)) {
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-[10px] text-gray-500 font-medium">PDF</span>
+                  </div>
+
+                  <a
+                    [href]="item.url"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="absolute inset-0 z-10"
+                    aria-label="PDF öffnen">
+                  </a>
+                } @else {
+                  <span class="text-xs text-gray-400">?</span>
+                }
+              </div>
+
+              <div class="mt-2 w-28 px-2 box-border">
+                <span
+                  class="block py-0.5 leading-4 text-[11px] text-gray-700 dark:text-gray-200 text-center truncate"
+                  [title]="displayName(item)">
+                  {{ displayName(item) }}
+                </span>
+
+                <span
+                  class="block py-0.5 leading-4 text-[10px] text-gray-500 text-center truncate"
+                  [title]="item.type">
+                  {{ item.type }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div
+          class="h-full min-h-20 flex items-center justify-center rounded-md border border-dashed border-gray-300 dark:border-gray-700 text-xs text-gray-500">
+          Noch keine Medien hinzugefügt
+        </div>
+      }
+    </div>
+  </div>
+</div>

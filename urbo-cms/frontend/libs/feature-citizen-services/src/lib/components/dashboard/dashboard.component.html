@@ -1,0 +1,18 @@
+<urbo-cms-ui-table
+  [data]="visibleCitizenServices"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [lazy]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (createButtonClick)="navigateToCreate()"
+  [filterOptions]="filterOptions"
+  (filterChange)="handleFilterChange($event)"
+  (pageChange)="onPage($event)"
+  (edit)="onRowClick($event)"
+  (sortChange)="onSort($event)"
+  (globalFilter)="onSearch($event)"
+  [createPermission]="Permission.CitizenServiceWrite"
+  [editPermission]="Permission.CitizenServiceWrite"
+  [deletePermission]="Permission.CitizenServiceDelete"></urbo-cms-ui-table>

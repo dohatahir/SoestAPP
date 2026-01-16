@@ -1,0 +1,48 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    @if (feedbackSubmission) {
+      <p-card [header]="'Feedback: ' + feedbackSubmission.id">
+        <div class="grid-container">
+          <div class="grid-item attribute-name">ID:</div>
+          <div class="grid-item attribute-value">{{ feedbackSubmission.id }}</div>
+          <div class="grid-item attribute-name">Eingereicht am:</div>
+          <div class="grid-item attribute-value">
+            {{ feedbackSubmission.submissionTime | date: 'medium' }}
+          </div>
+          <div class="grid-item attribute-name">Deduplication Key:</div>
+          <div class="grid-item attribute-value">
+            {{ feedbackSubmission.deduplicationKey || '-' }}
+          </div>
+          @if (feedbackSubmission.email) {
+            <div class="grid-item attribute-name">E-Mail:</div>
+            <div class="grid-item attribute-value">
+              {{ feedbackSubmission.email }}
+            </div>
+          }
+          @if (feedbackSubmission.metadata) {
+            <div class="grid-item attribute-name">Metadaten:</div>
+            <div class="grid-item attribute-value">
+              <pre>{{ feedbackSubmission.metadata }}</pre>
+            </div>
+          }
+          <div class="grid-item attribute-name">Antworten:</div>
+          <div class="grid-item attribute-value">
+            @for (answer of feedbackSubmission.answers; track answer) {
+              <div class="mb-4">
+                <p class="mb-0">
+                  <strong>{{ answer.questionId }}</strong>
+                </p>
+                <p class="mb-0">{{ answer.selectedOptionId }}</p>
+                <p class="mb-0">Zusätzliche Info: {{ answer.freeText || '-' }}</p>
+              </div>
+            }
+          </div>
+          <div class="grid-item attribute-name">Device Details:</div>
+          <div class="grid-item attribute-value">
+            <pre [innerHTML]="feedbackSubmission.environment | prettyJson"></pre>
+          </div>
+        </div>
+      </p-card>
+    }
+  </div>
+</div>

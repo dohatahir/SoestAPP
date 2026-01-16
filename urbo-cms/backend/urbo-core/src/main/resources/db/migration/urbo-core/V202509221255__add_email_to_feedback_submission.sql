@@ -1,0 +1,1 @@
+ALTER TABLE feedback_submission ADD COLUMN email TEXT;

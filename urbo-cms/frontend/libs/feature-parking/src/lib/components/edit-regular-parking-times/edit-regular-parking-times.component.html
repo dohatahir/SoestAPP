@@ -1,0 +1,40 @@
+<div class="card card grid grid-cols-1 gap-3">
+  <span for="title" class="font-bold text-xl">Reguläre Öffnungszeiten bearbeiten</span>
+
+  <div style="margin-bottom: 1rem">
+    <label>
+      <input type="checkbox" [(ngModel)]="allDaysAllDay" (change)="handleAllDaysAllDayChange()" />
+      Alle Tage ganztägig geöffnet
+    </label>
+  </div>
+
+  @if (hasAllDayModels) {
+    <p-accordion [multiple]="true">
+      @for (day of days; track day) {
+        <p-accordion-panel [value]="day">
+          <p-accordion-header>
+            {{ formatDay(day) }}
+          </p-accordion-header>
+          <p-accordion-content>
+            <div style="margin-bottom: 1rem">
+              <urbo-cms-ui-time-boundary-editor
+                [model]="editedOpeningHours[day]"
+                [withDescription]="false"
+                (modelChange)="this.editedOpeningHours[day] = $event">
+              </urbo-cms-ui-time-boundary-editor>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      }
+    </p-accordion>
+  }
+  @if (errorMessage) {
+    <div class="p-error" style="margin: 10px 0">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <div class="flex justify-end space-x-2">
+    <p-button label="Speichern" icon="pi pi-check" (onClick)="saveChanges()"></p-button>
+  </div>
+</div>

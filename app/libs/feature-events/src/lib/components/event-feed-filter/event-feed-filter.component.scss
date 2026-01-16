@@ -1,0 +1,110 @@
+ion-grid,
+ion-segment,
+ion-segment-button,
+ion-col,
+ion-row {
+  --padding: 0;
+  --margin: 0;
+  padding: 0;
+  margin: 0;
+}
+
+ion-segment-button,
+ion-segment {
+  --padding-start: 0px;
+  --padding-end: 0px;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+  --border-width: 0;
+  --box-shadow: none;
+}
+
+.filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-text-padding-vertical, 0.625rem);
+  align-self: stretch;
+}
+
+.title {
+  color: var(--Secondary-Foreground, rgba(255, 255, 255, 0.65));
+  font-size: var(--text-size-body-small);
+}
+
+.change-all-button {
+  padding: var(--spacing-small) var(--card-text-padding-horizontal, 0.9375rem);
+  justify-content: flex-end;
+  font-size: var(--text-size-body);
+  --border-radius: var(--pill-border-radius);
+  font-weight: var(--text-weight-medium);
+  --background: var(--Hint-Foreground);
+  --color: var(--Main-Foreground);
+  --background-checked: var(--layer4);
+  --color-checked: var(--layer4);
+  --indicator-color: var(--Main-Foreground) !important;
+  --transition: none;
+}
+
+ion-segment {
+  --background: transparent;
+}
+
+.button-container {
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 0.625rem var(--spacing-minor-min, 0.625rem);
+  align-self: stretch;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.custom-date-range-container {
+  display: flex;
+  gap: var(--spacing-small);
+  align-self: stretch;
+  padding-top: var(--spacing-minor);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.day-selector-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-small);
+  align-self: stretch;
+}
+
+.day-selector-text {
+  color: var(--Main-Foreground, rgba(0, 0, 0, 0.85));
+  font-size: var(--text-size-body);
+  font-weight: var(--text-weight-medium);
+}
+
+.flexible-line {
+  background-color: var(--Hint-Foreground);
+  height: var(--spacing-xx-small);
+  flex-grow: 1;
+}
+
+ion-item-divider {
+  height: var(--spacing-xx-small);
+}
+
+ion-datetime-button::part(native) {
+  background: transparent;
+  border-radius: var(--pill-border-radius);
+  border: var(--spacing-xx-small) solid var(--Main-Foreground, rgba(0, 0, 0, 0.85));
+  color: var(--Main-Foreground, rgba(255, 255, 255, 0.9));
+  font-size: var(--text-size-body);
+  font-weight: var(--text-weight-medium);
+  display: flex;
+  padding: var(--spacing-x-small) var(--spacing-medium-small);
+  align-items: flex-start;
+  gap: var(--spacing-minor-min);
+}
+
+ion-datetime {
+  --background: var(--Hint-Foreground);
+  --wheel-fade-background-rgb: var(--Main-Foreground, rgba(255, 255, 255, 0.9));
+}

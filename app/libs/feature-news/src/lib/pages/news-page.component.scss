@@ -1,0 +1,13 @@
+ion-col,
+ion-row,
+ion-card {
+  padding: 0;
+  margin: 0;
+  --margin: 0;
+  --padding-top: 0;
+  --padding-left: 0;
+}
+
+ion-grid {
+  padding: var(--spacing-medium) 0;
+}

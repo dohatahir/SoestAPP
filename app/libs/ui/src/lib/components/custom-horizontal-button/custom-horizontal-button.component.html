@@ -1,0 +1,56 @@
+<ng-template #contents>
+  <ng-container [libViewTransition]="{ transitionId: buttonHref?.split('/')?.slice(-1)?.[0] }">
+    <div class="start-button gap-small" [libTransitionName]="'container'">
+      @if (startIcon) {
+        @if (isBlobUrl(startIcon)) {
+          <span
+            class="iconStart svg-mask"
+            [ngStyle]="getMaskedSvgStyle(startIcon)"
+            aria-hidden="true">
+          </span>
+        } @else {
+          <lib-general-icon
+            [ngClass]="getStartIconClasses()"
+            [ngStyle]="getStartIconStyles()"
+            [name]="startIcon"
+            [size]="iconFontSize.medium"
+            class="iconStart"></lib-general-icon>
+        }
+      }
+
+      <h4 [libTransitionName]="'title'">
+        {{ title }}
+      </h4>
+    </div>
+
+    @if (endIcon) {
+      <lib-general-icon
+        class="endIcon"
+        [name]="endIcon"
+        [size]="iconFontSize.medium"></lib-general-icon>
+    }
+  </ng-container>
+</ng-template>
+
+<ng-template #buttonTemplate>
+  <button
+    (click)="buttonClick.emit()"
+    type="button"
+    class="custom-button gap-small"
+    [ngClass]="getButtonClasses()">
+    <ng-container *ngTemplateOutlet="contents"></ng-container>
+  </button>
+</ng-template>
+
+<ng-template #linkTemplate>
+  <a
+    [routerLink]="buttonHref"
+    [queryParams]="params"
+    class="custom-button gap-small"
+    [ngClass]="getButtonClasses()">
+    <ng-container *ngTemplateOutlet="contents"></ng-container>
+  </a>
+</ng-template>
+<ng-container
+  *ngTemplateOutlet="buttonType === customButtonType.link ? linkTemplate : buttonTemplate">
+</ng-container>

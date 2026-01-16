@@ -1,0 +1,16 @@
+ion-radio {
+  display: block;
+  padding-right: 0;
+  --color-checked: var(--Main-Foreground);
+  --border-color: var(--Main-Foreground);
+}
+
+ion-radio:not(:last-child) {
+  margin-bottom: var(--spacing-minor-min, 0.625rem);
+}
+
+ion-radio::part(container) {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+}

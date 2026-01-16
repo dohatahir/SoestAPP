@@ -1,0 +1,50 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_news.dashboard.main_headings')"
+  [settingsPageRoute]="'./settings'"
+  class="ion-page">
+  <lib-refresher (ionRefresh)="doRefresh($event)"></lib-refresher>
+
+  <ion-grid class="ion-no-padding" id="mainNews">
+    @if (displayNoInterestsSelectedError || displayConnectivityError) {
+      <ion-col class="flex-list-feed-items">
+        <lib-no-interests-selected-card
+          [show]="displayNoInterestsSelectedError"></lib-no-interests-selected-card>
+        <lib-connectivity-error-handling-card
+          [show]="displayConnectivityError"
+          [title]="
+            t('feature_news.connectivity-error.title_dashboard')
+          "></lib-connectivity-error-handling-card>
+        <lib-update-notifier></lib-update-notifier>
+      </ion-col>
+    }
+    <ion-row aria-atomic="true" aria-live="polite" class="flex-list-feed-items">
+      @for (feedItem of feedItems; track feedItem) {
+        <ion-col [size]="12">
+          @if (feedItem.cardComponent) {
+            <ng-container
+              *ngComponentOutlet="
+                feedItem.cardComponent;
+                inputs: { feedItem: feedItem, routerLink: './' + feedItem.id }
+              " />
+          }
+        </ion-col>
+      }
+      @if (!contentLoadingComplete) {
+        <ng-container class="ion-justify-content-center flex-list-feed-items">
+          @for (_ of [].constructor(7); track _; let i = $index) {
+            <ion-col [size]="12">
+              <lib-skeleton-feed-card></lib-skeleton-feed-card>
+            </ion-col>
+          }
+          <lib-new-content-text></lib-new-content-text>
+        </ng-container>
+      }
+    </ion-row>
+    @if (feedItems.length > 0 && moreContentAvailable && contentLoadingComplete) {
+      <ion-infinite-scroll (ionInfinite)="loadMoreFeedItems($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    }
+  </ion-grid>
+</lib-condensed-header-layout>

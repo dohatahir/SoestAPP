@@ -1,0 +1,12 @@
+<section *transloco="let t" aria-live="polite" class="hint-card" role="alert">
+  <div class="title-container">
+    <h2 class="title">{{ t('map.center_card.title') }}</h2>
+  </div>
+  <lib-custom-vertical-button
+    (buttonClick)="buttonClick.emit($event)"
+    [buttonType]="customButtonType.button"
+    [colorScheme]="customButtonColorScheme.inherit"
+    [startIcon]="'location_pin'"
+    [title]="t('map.center_card.button_text')"
+    class="button"></lib-custom-vertical-button>
+</section>

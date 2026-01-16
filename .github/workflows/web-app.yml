@@ -1,0 +1,161 @@
+name: web-app
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'map-v2'
+    tags-ignore:
+      - '**'
+    paths:
+      - 'app/**'
+      - 'urbo-cms/backend/urbo-core/src/main/resources/static/**'
+      - '.github/workflows/web-app.yml'
+  pull_request:
+    branches:
+      - '**'
+    paths:
+      - 'app/**'
+      - 'urbo-cms/backend/urbo-core/src/main/resources/static/**'
+      - '.github/workflows/web-app.yml'
+
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: write
+  packages: write
+  pull-requests: read
+  id-token: write
+
+env:
+  DEV_BRANCH: weihnachtsmarkt
+  DEV_APP_NAME: urbo-web-app-dev
+  DEV_RELEASE_NAME: urbo-app-soest-dev
+  PROD_APP_NAME: urbo-web-app
+  PROD_RELEASE_NAME: urbo-app-soest
+  RELEASE_NAMESPACE: urbo
+  WORKING_DIRECTORY: app
+
+jobs:
+  build-test-lint:
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ 'ci:lint', 'ci:format', 'ci:build', 'ci:test', 'ci:e2e' ]
+    runs-on:
+      - runs-on=${{ github.run_id }}
+      - runner=2cpu-linux-x64
+    outputs:
+      releaseVersion: ${{ steps.gitversion.outputs.InformationalVersion }}
+    name: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: ./.github/actions/step-setup
+
+      - uses: actions/cache@v4
+        if: matrix.target == 'ci:e2e'
+        name: Restore Cypress cache
+        id: cypress-cache
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('app/pnpm-lock.yaml') }}
+
+      - name: Install dependencies & Cypress binary
+        if: matrix.target == 'ci:e2e'
+        run: pnpm exec cypress install
+
+      - name: Run ${{ matrix.target }}
+        run: pnpm run ${{ matrix.target }}
+
+      - name: Setup SonarQube
+        if: matrix.target == 'ci:test'
+        uses: warchant/setup-sonar-scanner@v7
+
+      - name: SonarQube Scan
+        if: matrix.target == 'ci:test'
+        run: |
+          sonar-scanner -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+
+      - name: Install GitVersion
+        if: matrix.target == 'ci:build'
+        uses: gittools/actions/gitversion/setup@v3.1.1
+        with:
+          versionSpec: '6.0.0'
+
+      - name: GitVersion
+        if: matrix.target == 'ci:build'
+        uses: gittools/actions/gitversion/execute@v3
+        id: gitversion
+        with:
+          useConfigFile: true
+
+      - name: Login to GitHub Container Registry
+        if: matrix.target == 'ci:build'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Dev Docker Image
+        if: matrix.target == 'ci:build'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.WORKING_DIRECTORY }}
+          push: true
+          tags: |
+            ghcr.io/sw-code/urbo/${{ env.DEV_APP_NAME }}:latest
+            ghcr.io/sw-code/urbo/${{ env.DEV_APP_NAME }}:${{ steps.gitversion.outputs.InformationalVersion }}
+
+      - name: Build and Push Docker Image
+        if: matrix.target == 'ci:build' && github.ref == 'refs/heads/main'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.WORKING_DIRECTORY }}
+          push: true
+          tags: |
+            ghcr.io/sw-code/urbo/${{ github.ref == 'refs/heads/main' && env.PROD_APP_NAME }}:latest
+            ghcr.io/sw-code/urbo/${{ github.ref == 'refs/heads/main' && env.PROD_APP_NAME }}:${{ steps.gitversion.outputs.InformationalVersion }}
+
+      - name: Release packages
+        if: github.ref == 'refs/heads/main' && matrix.target == 'ci:build'
+        run: pnpm nx release --specifier=${{ steps.gitversion.outputs.InformationalVersion }} --yes
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-prod:
+    needs: build-test-lint
+    if: github.ref == 'refs/heads/main'
+    runs-on:
+      - runs-on=${{ github.run_id }}
+      - runner=2cpu-linux-x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Helm Deploy to Prod
+        uses: WyriHaximus/github-action-helm3@v3
+        with:
+          exec: >-
+            helm repo add generic-helm-charts https://community-tooling.github.io/charts/ &&
+            helm repo update &&
+            helm upgrade ${{ env.PROD_RELEASE_NAME }} generic-helm-charts/generic \
+              --install \
+              --wait \
+              --atomic \
+              --namespace=${{ env.RELEASE_NAMESPACE }} \
+              --version 8.1.3 \
+              --values=${{ env.WORKING_DIRECTORY }}/kubernetes/values-prod.yaml \
+              --set image.tag=${{ needs.build-test-lint.outputs.releaseVersion }}
+          kubeconfig: '${{ secrets.OTC_KUBE_CONFIG }}'
+          overrule_existing_kubeconfig: "true"

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel target="21" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="urbo-cms.urbo-app" options="-parameters" />
+      <module name="urbo-cms.urbo-app.main" options="-parameters" />
+      <module name="urbo-cms.urbo-app.test" options="-parameters" />
+      <module name="urbo-cms.urbo-command" options="-parameters" />
+      <module name="urbo-cms.urbo-command.main" options="-parameters" />
+      <module name="urbo-cms.urbo-command.test" options="-parameters" />
+      <module name="urbo-cms.urbo-command.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-common" options="-proc:none" />
+      <module name="urbo-cms.urbo-common.main" options="-proc:none" />
+      <module name="urbo-cms.urbo-common.test" options="-proc:none" />
+      <module name="urbo-cms.urbo-common.testFixtures" options="-proc:none" />
+      <module name="urbo-cms.urbo-core" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-core-starter" options="-parameters" />
+      <module name="urbo-cms.urbo-core-starter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-core-starter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-core-starter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-core.main" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-core.test" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-core.testFixtures" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-flyway" options="-parameters" />
+      <module name="urbo-cms.urbo-flyway.main" options="-parameters" />
+      <module name="urbo-cms.urbo-flyway.test" options="-parameters" />
+      <module name="urbo-cms.urbo-flyway.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity-adapter" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity-adapter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity-adapter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity-adapter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity.main" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity.test" options="-parameters" />
+      <module name="urbo-cms.urbo-hypertegrity.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-image-processing-client" options="-parameters" />
+      <module name="urbo-cms.urbo-image-processing-client.main" options="-parameters" />
+      <module name="urbo-cms.urbo-image-processing-client.test" options="-parameters" />
+      <module name="urbo-cms.urbo-image-processing-client.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-keycloak-adapter" options="-parameters" />
+      <module name="urbo-cms.urbo-keycloak-adapter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-keycloak-adapter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-keycloak-adapter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-legal" options="-parameters" />
+      <module name="urbo-cms.urbo-legal.main" options="-parameters" />
+      <module name="urbo-cms.urbo-legal.test" options="-parameters" />
+      <module name="urbo-cms.urbo-legal.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-dispatcher" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-dispatcher.main" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-dispatcher.test" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-dispatcher.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-sendinblue" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-sendinblue.main" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-sendinblue.test" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-sendinblue.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-subscription" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-subscription.main" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-subscription.test" options="-parameters" />
+      <module name="urbo-cms.urbo-notification-subscription.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-queue" options="-parameters" />
+      <module name="urbo-cms.urbo-queue.main" options="-parameters" />
+      <module name="urbo-cms.urbo-queue.test" options="-parameters" />
+      <module name="urbo-cms.urbo-queue.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-s3" options="-parameters" />
+      <module name="urbo-cms.urbo-s3-starter" options="-parameters" />
+      <module name="urbo-cms.urbo-s3-starter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-s3-starter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-s3-starter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-s3.main" options="-parameters" />
+      <module name="urbo-cms.urbo-s3.test" options="-parameters" />
+      <module name="urbo-cms.urbo-s3.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index-starter" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index-starter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index-starter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index-starter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index.main" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index.test" options="-parameters" />
+      <module name="urbo-cms.urbo-search-index.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-search-meilisearch" options="-parameters" />
+      <module name="urbo-cms.urbo-search-meilisearch.main" options="-parameters" />
+      <module name="urbo-cms.urbo-search-meilisearch.test" options="-parameters" />
+      <module name="urbo-cms.urbo-search-meilisearch.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-stele" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-stele.main" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-stele.test" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-stele.testFixtures" options="-parameters -proc:none" />
+      <module name="urbo-cms.urbo-test-support" options="-parameters" />
+      <module name="urbo-cms.urbo-test-support.main" options="-parameters" />
+      <module name="urbo-cms.urbo-test-support.test" options="-parameters" />
+      <module name="urbo-cms.urbo-test-support.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-user-management" options="-parameters" />
+      <module name="urbo-cms.urbo-user-management.main" options="-parameters" />
+      <module name="urbo-cms.urbo-user-management.test" options="-parameters" />
+      <module name="urbo-cms.urbo-user-management.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-weather" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-adapter" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-adapter.main" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-adapter.test" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-adapter.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-api" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-api.main" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-api.test" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-api.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-client" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-client.main" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-client.test" options="-parameters" />
+      <module name="urbo-cms.urbo-weather-client.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-weather.main" options="-parameters" />
+      <module name="urbo-cms.urbo-weather.test" options="-parameters" />
+      <module name="urbo-cms.urbo-weather.testFixtures" options="-parameters" />
+      <module name="urbo-cms.urbo-web" options="-parameters" />
+      <module name="urbo-cms.urbo-web.main" options="-parameters" />
+      <module name="urbo-cms.urbo-web.test" options="-parameters" />
+      <module name="urbo-cms.urbo-web.testFixtures" options="-parameters" />
+    </option>
+  </component>
+</project>

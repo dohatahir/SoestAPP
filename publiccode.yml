@@ -1,0 +1,67 @@
+publiccodeYmlVersion: '0.2'
+name: SoestApp
+url: 'https://gitlab.opencode.de/stadt-soest/city-app/soest-city-app'
+softwareVersion: '1.0'
+releaseDate: '2023-02-03'
+developmentStatus: stable
+softwareType: standalone/mobile
+platforms:
+  - ios
+  - android
+categories:
+  - application-development
+maintenance:
+  type: contract
+legal:
+  license: EUPL-1.2
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - de
+description:
+  de:
+    genericName: Open source App
+    longDescription: >2
+       
+
+      The SoestApp is an open source city app that retrieves services by and
+      information about the city of Soest from various sources and makes them
+      available on a single platform for citizens.
+
+
+      The app accesses information from the Soest data platform and bundles the
+      content available there into thematic-functional modules.
+
+
+      The current modules (still under development - as of Jul. 2024) are
+
+
+      ​
+
+
+      - News
+
+      - Events
+
+      - Citizen services
+
+      - Feedback/Support
+
+      - Parking
+
+      - POIs
+
+      - Waste calendar
+
+
+      The app is being developed by the city of Soest together with the company
+      SWCode. The development is supported by the federal funding programme
+      "Modellprojekte Smart Cities (MPSC)" of the Kreditanstalt für Wiederaufbau
+      (KfW) and the Bundesministerium des Innern und für Heimat (BMI).
+    shortDescription: >-
+      The SoestApp is an open source city app that retrieves services by and
+      information about the city of Soest and makes them available 
+    features:
+      - >-
+        News, Events, Citizen services, Feedback/Support, Parking, POIs, Waste
+        calendar

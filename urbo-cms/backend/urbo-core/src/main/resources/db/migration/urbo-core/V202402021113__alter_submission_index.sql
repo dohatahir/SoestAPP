@@ -1,0 +1,1 @@
+DROP INDEX idx_feedback_submission_deduplication_key;

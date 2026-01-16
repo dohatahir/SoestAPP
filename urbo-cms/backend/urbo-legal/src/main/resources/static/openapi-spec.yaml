@@ -1,0 +1,344 @@
+openapi: 3.0.3
+info:
+  title: Legal Pages API
+  description: API for managing legal pages and their localized content
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8080'
+    description: development url
+
+paths:
+
+  /v1/legal-pages:
+    get:
+      summary: Get all legal pages
+      description: Returns a list of all legal pages with all translations
+      operationId: getAllLegalPages
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LegalPageResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    post:
+      summary: Create a new legal page
+      description: Creates a new legal page with the provided translations
+      operationId: createLegalPage
+      requestBody:
+        description: Legal page data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LegalPageRequest'
+      responses:
+        '200':
+          description: Legal page created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalPageResponse'
+        '400':
+          description: Validation error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden – missing LEGAL_PAGE_WRITE role
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  /v1/legal-pages/{id}:
+    get:
+      summary: Get a legal page by ID
+      description: Returns a legal page with the specified ID
+      operationId: getLegalPage
+      parameters:
+        - name: id
+          in: path
+          description: ID of the legal page
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalPageResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    put:
+      summary: Update a legal page
+      description: Updates a legal page with the provided data
+      operationId: updateLegalPage
+      parameters:
+        - name: id
+          in: path
+          description: ID of the legal page
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Legal page data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LegalPageRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalPageResponse'
+        '400':
+          description: Validation error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden – missing LEGAL_PAGE_WRITE role
+        '404':
+          description: Legal page not found
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      summary: Delete a legal page
+      description: Deletes a legal page with the specified ID
+      operationId: deleteLegalPage
+      parameters:
+        - name: id
+          in: path
+          description: ID of the legal page
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Successful operation
+        '403':
+          description: Forbidden – missing LEGAL_PAGE_WRITE role
+        '404':
+          description: Legal page not found
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  /v1/legal-pages/type/{type}:
+    get:
+      summary: Get a legal page by type
+      description: Returns the legal page for the given type with all translations
+      operationId: getLegalPageByType
+      parameters:
+        - name: type
+          in: path
+          description: Type of legal page
+          required: true
+          schema:
+            $ref: '#/components/schemas/LegalPageType'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LegalPageResponse'
+        '404':
+          description: Legal page not found
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  /v1/legal-pages/content/{type}:
+    get:
+      summary: Get localized legal page content by type
+      description: Returns a single localized version of the legal page for the given type and language
+      operationId: getLegalPageContent
+      parameters:
+        - name: type
+          in: path
+          description: Type of legal page
+          required: true
+          schema:
+            $ref: '#/components/schemas/LegalPageType'
+        - name: language
+          in: query
+          description: Requested language of the content
+          required: true
+          schema:
+            $ref: '#/components/schemas/Language'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SingleLocalizedLegalContentResponse'
+        '400':
+          description: Content not available in the requested language or invalid parameters
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Legal page not found
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    defaultErrors:
+      description: Error
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+
+  schemas:
+
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+          example: "about:blank"
+        title:
+          type: string
+          example: "RESOURCE_NOT_FOUND"
+        status:
+          type: integer
+          example: 404
+        detail:
+          type: string
+          example: "Resource not found"
+        instance:
+          type: string
+          format: uri
+        errorType:
+          type: string
+          example: "RESOURCE_NOT_FOUND"
+        invalidParams:
+          type: array
+          items:
+            type: object
+            properties:
+              cause:
+                type: string
+              attribute:
+                type: string
+
+    Language:
+      type: string
+      description: Language code
+      enum:
+        - EN
+        - DE
+
+    LegalPageType:
+      type: string
+      description: >
+        Type of legal page (backed by the LegalPageType enum in the application),
+        e.g. IMPRINT, PRIVACY_POLICY, ACCESSIBILITY.
+      enum:
+        - IMPRINT
+        - PRIVACY_POLICY
+        - ACCESSIBILITY
+
+    LocalizedLegalContentRequest:
+      type: object
+      required:
+        - language
+        - title
+        - contentHtml
+      properties:
+        language:
+          $ref: '#/components/schemas/Language'
+        title:
+          type: string
+        contentHtml:
+          type: string
+          description: HTML content of the legal page in the given language
+
+    LegalPageRequest:
+      type: object
+      required:
+        - type
+        - translations
+      properties:
+        type:
+          $ref: '#/components/schemas/LegalPageType'
+        translations:
+          type: array
+          minItems: 1
+          description: At least one translation is required
+          items:
+            $ref: '#/components/schemas/LocalizedLegalContentRequest'
+
+    LocalizedLegalContentResponse:
+      type: object
+      required:
+        - language
+        - title
+        - contentHtml
+      properties:
+        language:
+          $ref: '#/components/schemas/Language'
+        title:
+          type: string
+        contentHtml:
+          type: string
+          description: HTML content of the legal page in the given language
+
+    LegalPageResponse:
+      type: object
+      required:
+        - id
+        - type
+        - translations
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/LegalPageType'
+        translations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizedLegalContentResponse'
+
+    SingleLocalizedLegalContentResponse:
+      type: object
+      required:
+        - type
+        - language
+        - title
+        - contentHtml
+      properties:
+        type:
+          $ref: '#/components/schemas/LegalPageType'
+        language:
+          $ref: '#/components/schemas/Language'
+        title:
+          type: string
+        contentHtml:
+          type: string
+          description: HTML content of the legal page in the requested language

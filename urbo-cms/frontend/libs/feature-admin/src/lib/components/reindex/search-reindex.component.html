@@ -1,0 +1,135 @@
+<p-toast></p-toast>
+
+<div
+  class="flex flex-col gap-4 p-6 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">
+        Suchindex-Reindizierung
+      </h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Wählen Sie aus, welche Entitäten neu indiziert werden sollen. Sie können filtern, Einträge
+        auswählen und anschließend eine Reindizierung durchführen.
+      </p>
+    </div>
+
+    <div class="flex flex-col items-end gap-2">
+      <span class="text-xs text-slate-500 dark:text-slate-400">
+        Gesamtanzahl:
+        <span class="font-medium text-slate-900 dark:text-slate-100">
+          {{ entityItems.length }}
+        </span>
+      </span>
+      <span class="text-xs text-slate-500 dark:text-slate-400">
+        Ausgewählt:
+        <span class="font-medium text-slate-900 dark:text-slate-100">
+          {{ selectedItems.length }}
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+    <div class="flex items-center gap-2 w-full md:w-1/2">
+      <p-icon-field iconPosition="left" class="w-full">
+        <p-inputicon class="pi pi-search" />
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="filterTerm"
+          (ngModelChange)="onFilterChange()"
+          placeholder="Nach Entitätsnamen filtern..."
+          class="w-full" />
+      </p-icon-field>
+    </div>
+
+    <div class="flex gap-2 items-center">
+      <p-button
+        label="Auswahl löschen"
+        (onClick)="clearSelection()"
+        [disabled]="!selectedItems.length || reindexing || loading"
+        styleClass="p-button-text"></p-button>
+
+      <p-button
+        label="Reindizierung starten"
+        icon="pi pi-refresh"
+        (onClick)="reindexSelected()"
+        [disabled]="!selectedItems.length || reindexing || loading"
+        styleClass="p-button-rounded"></p-button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="flex justify-center items-center py-10">
+      <p-progressSpinner class="w-8 h-8"></p-progressSpinner>
+    </div>
+  }
+
+  @if (!loading) {
+    <div class="mt-2">
+      <p-table
+        [value]="filteredItems"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        dataKey="name"
+        class="w-full">
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="w-10" scope="col">
+              <p-checkbox
+                [binary]="true"
+                [ngModel]="isAllFilteredSelected()"
+                (ngModelChange)="toggleSelectAllFiltered()"
+                [disabled]="!filteredItems.length"></p-checkbox>
+            </th>
+            <th class="text-slate-700 dark:text-slate-200" scope="col">Entitätsname</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+          <tr
+            [ngClass]="{
+              'bg-slate-100 dark:bg-slate-800': isRowSelected(item),
+            }">
+            <td>
+              <p-checkbox
+                [binary]="true"
+                [ngModel]="isRowSelected(item)"
+                (onChange)="toggleRowSelection(item)"></p-checkbox>
+            </td>
+            <td>
+              <span class="font-mono text-sm text-slate-800 dark:text-slate-100">
+                {{ item.name }}
+              </span>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="2">
+              <div class="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+                Keine Entitäten gefunden.
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+
+  @if (reindexing) {
+    <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div
+        class="bg-white dark:bg-slate-900 rounded-xl shadow-lg p-6 flex flex-col items-center gap-3">
+        <p-progressSpinner class="w-8 h-8"></p-progressSpinner>
+        <div class="text-sm text-center text-slate-700 dark:text-slate-200">
+          Reindizierung für
+          <span class="font-semibold">{{ selectedItems.length }}</span>
+          Entitäten wird gestartet…
+        </div>
+      </div>
+    </div>
+  }
+</div>

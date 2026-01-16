@@ -1,0 +1,15 @@
+{
+  "module_name": "Public participation",
+  "module_name_singular": "Public participation",
+  "dashboard": {
+    "main_headings": "Public participation",
+    "main_subheadings": "Here you can actively participate in shaping the city of {{cityName}} and share your opinions & ideas on various topics.",
+    "DefectsIdeas": "Report Ideas & defects",
+    "DefectIdeasDescription": "Forward your defects & ideas directly to the city:",
+    "urbanDevelopmentPlans": "Urban Development Plans",
+    "urbanDevelopmentPlansDescription": "Get information about current urban development plans in {{cityName}} and provide your feedback:",
+    "start": "Start",
+    "open_in_new_tab": "In Browser",
+    "share": "Share"
+  }
+}

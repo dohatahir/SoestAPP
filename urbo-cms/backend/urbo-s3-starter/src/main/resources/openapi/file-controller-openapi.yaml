@@ -1,0 +1,62 @@
+openapi: 3.0.0
+info:
+  title: File Controller API
+  version: 1.0.0
+paths:
+  /files:
+    post:
+      summary: Upload a file
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: The filename of the successfully uploaded file as plain text.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /files/{fileName}:
+    get:
+      summary: Download a file
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to the file download URL
+  /files/{fileName}/url:
+    get:
+      summary: Get a signed URL for a file
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Signed URL generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileResponse'
+components:
+  schemas:
+    FileResponse:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri

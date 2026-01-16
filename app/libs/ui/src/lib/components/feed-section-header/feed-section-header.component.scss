@@ -1,0 +1,35 @@
+:host {
+  --header-opacity: 0.8;
+
+  &.primary {
+    color: var(--Main-Foreground);
+    font-size: 1.5rem;
+    font-weight: 638;
+    opacity: var(--header-opacity);
+  }
+
+  &.secondary {
+    color: var(--Tertiary-Foreground);
+    font-size: 1.0625rem;
+    font-weight: 453;
+    opacity: var(--header-opacity);
+  }
+}
+
+.header-row {
+  gap: var(--spacing-small);
+  align-items: center;
+  display: flex;
+
+  :host(.primary) & {
+    padding: 8px 0;
+  }
+
+  :host(.secondary) & {
+    padding: 4px 0;
+  }
+
+  .header-button {
+    margin-left: auto;
+  }
+}

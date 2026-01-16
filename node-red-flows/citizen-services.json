@@ -1,0 +1,645 @@
+[
+    {
+        "id": "5585db6718294ff8",
+        "type": "subflow",
+        "name": "Rate limiter",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "24d453af60237212"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 560,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "35a29bc5575b528e",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "24d453af60237212",
+        "type": "split",
+        "z": "5585db6718294ff8",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "50",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 190,
+        "y": 80,
+        "wires": [
+            [
+                "35a29bc5575b528e"
+            ]
+        ]
+    },
+    {
+        "id": "35a29bc5575b528e",
+        "type": "delay",
+        "z": "5585db6718294ff8",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "5",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 400,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0fbf6070e695293e",
+        "type": "subflow",
+        "name": "With Orion Access Token",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0337b742de9e0e32"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1360,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0a66938e47bebd96",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "USERNAME",
+                "type": "env",
+                "value": "SOEST_APP_USERNAME"
+            },
+            {
+                "name": "PASSWORD",
+                "type": "env",
+                "value": "SOEST_APP_PASSWORD"
+            },
+            {
+                "name": "CLIENT_SECRET",
+                "type": "env",
+                "value": "SOEST_APP_CLIENT_SECRET"
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5bdde36c05df7806",
+        "type": "http request",
+        "z": "0fbf6070e695293e",
+        "name": "POST Bearer token",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 630,
+        "y": 140,
+        "wires": [
+            [
+                "2ccdcc71214e611a"
+            ]
+        ]
+    },
+    {
+        "id": "2ccdcc71214e611a",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "extract bearer token",
+        "func": "const response = JSON.parse(msg.payload);\nconst orion_access_token = response.access_token;\n\nmsg.payload = { token: orion_access_token };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            [
+                "0a66938e47bebd96"
+            ]
+        ]
+    },
+    {
+        "id": "0a66938e47bebd96",
+        "type": "change",
+        "z": "0fbf6070e695293e",
+        "name": "Set Authorization Header",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.Authorization",
+                "pt": "msg",
+                "to": "\"Bearer \" & payload.token",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "originalPayload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0337b742de9e0e32",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "Prepare POST and Save Original Payload",
+        "func": "msg.originalPayload = msg.payload;\n\nmsg.payload = {\n    \"client_id\": \"api-access\",\n    \"grant_type\": \"password\",\n    \"scope\": \"api:read api:write api:delete\",\n    \"username\": env.get(\"SOEST_APP_USERNAME\"),\n    \"password\": env.get(\"SOEST_APP_PASSWORD\"),\n    \"client_secret\": env.get(\"SOEST_APP_CLIENT_SECRET\")\n};\n\nmsg.url = env.get(\"ORION_AUTH_URL\")\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "5bdde36c05df7806"
+            ]
+        ]
+    },
+    {
+        "id": "6a16a7a2a721f7cf",
+        "type": "subflow",
+        "name": "HTTP Error catching",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 40,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 500,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "87f56a30a2dcf1a6",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch unsuccessful responses",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\nif (response.statusCode < 200 || response.statusCode >= 300) {\n    node.error(\"Unsuccessful response: \", msg);\n    throw new Error(JSON.stringify(response))\n}\n\nmsg.payload = response\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c3db24e71d923aa8",
+        "type": "catch",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch All Errors",
+        "scope": null,
+        "uncaught": false,
+        "x": 380,
+        "y": 20,
+        "wires": [
+            [
+                "c272e358e46a0354"
+            ]
+        ]
+    },
+    {
+        "id": "c272e358e46a0354",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Handle error",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\ntry {\n  const options = {\n    transports: [\n      new winstonLoki({\n        host: env.get(\"LOKI_HOST\"),\n        basicAuth: env.get(\"LOKI_AUTH_TOKEN\"),\n        labels: {\n          app: 'SoestApp Datenplattform',\n          version: '1.0.0'\n        },\n        replaceTimestamp: true,\n        onConnectionError: (err) => console.error(err)\n      }),\n    ],\n    onConnectionError: (err) => {\n      console.error(err);\n    },\n    batching: false,\n    gracefulShutdown: false\n  };\n  const logger = winston.createLogger(options);\n  logger.error(JSON.stringify(response));\n} catch(err) {\n  node.warn('Logging via Winston failed. Please check');\n  node.warn(err);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "winston",
+                "module": "winston"
+            },
+            {
+                "var": "winstonLoki",
+                "module": "winston-loki"
+            }
+        ],
+        "x": 570,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2fdf64184fb295f0",
+        "type": "subflow",
+        "name": "Orion char encoder",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 62,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 524,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "cc6d9c40fb680715",
+        "type": "function",
+        "z": "2fdf64184fb295f0",
+        "name": "escape string attributes",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\ncleanEntity(msg.payload);\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 306,
+        "y": 126,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f527fdc36d8fb763",
+        "type": "tab",
+        "label": "Soest App - Citizen services",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f22b7e93c1f61774",
+        "type": "group",
+        "z": "f527fdc36d8fb763",
+        "name": "Bürgerservices",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "98d740c2d35c2da0",
+            "1aec57c7d3ba5de0",
+            "5c13c1eb75c2f0ca"
+        ],
+        "x": 28,
+        "y": 53,
+        "w": 1284,
+        "h": 454
+    },
+    {
+        "id": "1aec57c7d3ba5de0",
+        "type": "group",
+        "z": "f527fdc36d8fb763",
+        "g": "f22b7e93c1f61774",
+        "name": "Get data",
+        "style": {
+            "stroke": "#d0e7f9",
+            "fill": "#d0e7f9",
+            "label": true
+        },
+        "nodes": [
+            "dc71bc16d91f773e",
+            "7a7847fe086bdf9a",
+            "139fc9213a74dd1a",
+            "0b1059303d5d97e8"
+        ],
+        "x": 54,
+        "y": 79,
+        "w": 592,
+        "h": 162
+    },
+    {
+        "id": "5c13c1eb75c2f0ca",
+        "type": "group",
+        "z": "f527fdc36d8fb763",
+        "g": "f22b7e93c1f61774",
+        "name": "Persist data",
+        "style": {
+            "label": true,
+            "stroke": "#b0d7b1",
+            "fill": "#b0d7b1",
+            "label-position": "n"
+        },
+        "nodes": [
+            "10dfecd2967aa4bd",
+            "274c70b7bf26a930",
+            "8e196438f9d12295",
+            "25f260919ba2b965",
+            "44e4555bc8caf129"
+        ],
+        "x": 494,
+        "y": 279,
+        "w": 792,
+        "h": 202
+    },
+    {
+        "id": "dc71bc16d91f773e",
+        "type": "http request",
+        "z": "f527fdc36d8fb763",
+        "g": "1aec57c7d3ba5de0",
+        "name": "GET Bürgerservices",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://portal.soest.de/servicelist-json",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 400,
+        "y": 120,
+        "wires": [
+            [
+                "7a7847fe086bdf9a"
+            ]
+        ]
+    },
+    {
+        "id": "7a7847fe086bdf9a",
+        "type": "function",
+        "z": "f527fdc36d8fb763",
+        "g": "1aec57c7d3ba5de0",
+        "name": "Transform to Entities",
+        "func": "const items = msg.payload;\nconst entities = []\n\nitems.forEach(function(item) {\nentities.push({\n    \"id\": item.id,\n    \"type\": \"CitizenService\",\n    \"title\": item.title,\n    \"description\": item.description,\n    \"formatted_description\": item.formatted_description,\n    \"url\": item.url,\n    \"auth_level\": item.auth_level,\n    \"payment_supported\": item.payment_supported,\n    \"leika_ids\": item.leika_ids,\n    \"ozg_ids\": item.ozg_ids,\n    \"is_info_service\": item.is_info_service,\n    \"is_external_link\": item.is_external_link,\n})    \n    }\n);\n\nmsg.payload = entities\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 200,
+        "wires": [
+            [
+                "139fc9213a74dd1a"
+            ]
+        ]
+    },
+    {
+        "id": "10dfecd2967aa4bd",
+        "type": "function",
+        "z": "f527fdc36d8fb763",
+        "g": "5c13c1eb75c2f0ca",
+        "name": "set header",
+        "func": "const bearer_token = flow.get(\"bearer_token\");\nconst bearer_token_header = bearer_token;\n\nmsg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.headers = {\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/citizenServices',\n    'Authorization': bearer_token_header\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 440,
+        "wires": [
+            [
+                "274c70b7bf26a930"
+            ]
+        ]
+    },
+    {
+        "id": "274c70b7bf26a930",
+        "type": "http request",
+        "z": "f527fdc36d8fb763",
+        "g": "5c13c1eb75c2f0ca",
+        "name": "POST Bürgerservices",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 860,
+        "y": 440,
+        "wires": [
+            [
+                "8e196438f9d12295"
+            ]
+        ]
+    },
+    {
+        "id": "139fc9213a74dd1a",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "f527fdc36d8fb763",
+        "g": "1aec57c7d3ba5de0",
+        "name": "",
+        "x": 530,
+        "y": 200,
+        "wires": [
+            [
+                "98d740c2d35c2da0"
+            ]
+        ]
+    },
+    {
+        "id": "0b1059303d5d97e8",
+        "type": "inject",
+        "z": "f527fdc36d8fb763",
+        "g": "1aec57c7d3ba5de0",
+        "name": "POST",
+        "props": [],
+        "repeat": "",
+        "crontab": "00 02 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "dc71bc16d91f773e"
+            ]
+        ]
+    },
+    {
+        "id": "8e196438f9d12295",
+        "type": "subflow:6a16a7a2a721f7cf",
+        "z": "f527fdc36d8fb763",
+        "g": "5c13c1eb75c2f0ca",
+        "name": "",
+        "x": 920,
+        "y": 320,
+        "wires": [
+            [
+                "44e4555bc8caf129"
+            ]
+        ]
+    },
+    {
+        "id": "25f260919ba2b965",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "f527fdc36d8fb763",
+        "g": "5c13c1eb75c2f0ca",
+        "name": "",
+        "x": 630,
+        "y": 320,
+        "wires": [
+            [
+                "10dfecd2967aa4bd"
+            ]
+        ]
+    },
+    {
+        "id": "98d740c2d35c2da0",
+        "type": "subflow:5585db6718294ff8",
+        "z": "f527fdc36d8fb763",
+        "g": "f22b7e93c1f61774",
+        "name": "",
+        "x": 730,
+        "y": 200,
+        "wires": [
+            [
+                "25f260919ba2b965"
+            ]
+        ]
+    },
+    {
+        "id": "44e4555bc8caf129",
+        "type": "debug",
+        "z": "f527fdc36d8fb763",
+        "g": "5c13c1eb75c2f0ca",
+        "name": "Log orion citizen services response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 380,
+        "wires": []
+    }
+]

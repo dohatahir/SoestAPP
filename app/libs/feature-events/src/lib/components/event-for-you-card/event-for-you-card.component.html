@@ -1,0 +1,9 @@
+<lib-content-card
+  [title]="feedItem.title"
+  [contentId]="feedItem.id"
+  [imageUrl]="imageUrl"
+  [imageWidth]="feedItem.image?.thumbnail?.width ?? null"
+  [imageHeight]="feedItem.image?.thumbnail?.height ?? null"
+  [route]="routerLink ?? ['./events', feedItem.id]"
+  [subtitle]="feedItem.startDate | localizedRelativeTimePipe: true">
+</lib-content-card>

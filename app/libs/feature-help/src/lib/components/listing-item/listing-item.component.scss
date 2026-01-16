@@ -1,0 +1,20 @@
+* {
+  color: var(--Main-Foreground);
+  background: var(--layer1);
+}
+
+h3,
+h4 {
+  font-weight: bold;
+}
+
+p {
+  font-size: 0.9375rem;
+}
+
+a {
+  color: inherit;
+  display: flex;
+  flex-direction: row;
+  gap: 0.625rem;
+}

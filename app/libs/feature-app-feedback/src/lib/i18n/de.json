@@ -1,0 +1,44 @@
+{
+  "module_name": "App Feedback",
+  "module_name_singular": "App Feedback",
+  "dashboard": {
+    "main_headings": "Feedback zur App",
+    "sub_headings": "Bitte sag uns, was wir verbessern können.",
+    "feedback_header": "Deine Meinung zur App",
+    "feedback_subheader": "Diese kleine Umfrage dauert nur 2 Minuten. Deine Meinung zählt!",
+    "feedback_button": "Jetzt Feedback geben",
+    "report_error_header": "Barriere oder Programmierfehler melden",
+    "report_error_subheader": "Wir haben diese App nach bestem Gewissen barrierefrei und fehlerfrei entwickelt. Es hakt trotzdem beim Nutzen der App? Bitte sag uns bescheid.",
+    "report_error_button": "Barriere oder Fehler melden"
+  },
+  "questionare": {
+    "main_headings": "Deine Meinung zählt",
+    "sub_headings": "Lieben Dank fürs Ausprobieren! Wir haben 6 kurze Fragen, mit denen du uns sehr weiterhelfen würdest. Antworte am besten spontan und aus dem Bauch.",
+    "question_reason": "Begründung (optional):",
+    "characters_available": "...noch {{characters_left}} Zeichen verfügbar",
+    "alert": "Bitte wählen Sie für jede Frage eine Option aus, um abzusenden."
+  },
+  "issue-report": {
+    "main_headings": "Barriere oder Programmierfehler melden",
+    "sub_headings": "Gib uns eine ein paar Stichpunkte, wo es hakt. Bitte gib die Schritte an, die von uns durchgeführt werden müssen, um das Problem zu reproduzieren. Auf welcher Seite ist das Problem? Was ist das erwartete Ergebnis, und was ist tatsächlich passiert?",
+    "characters_available": "...noch {{characters_left}} Zeichen verfügbar",
+    "button_text": "Feedback abschicken",
+    "alert": "Bitte tragen Sie etwas in das Textfeld ein, um Feedback zu geben.",
+    "attach_screenshot": "Bilder hinzufügen",
+    "attachments": "Anhang/Anhänge",
+    "submission_error": "Beim Senden Ihres Feedbacks ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "additional-actions": {
+    "thanks": "Danke!",
+    "sub_headings": "Danke, dass du dir die Zeit genommen hast! Dein Feedback wird in die Weiterentwicklung dieser App einfließen. Du kannst jederzeit erneut Feedback geben.",
+    "go_app": "Weiter zur App",
+    "want_to_do_more_header": "Du möchtest noch mehr tun?",
+    "want_to_do_more_subheader": "Wenn du interessiert bist, mehr Feedback zur App beizutragen, melde dich beim stadtLABOR. \n\nJeden Mittwoch 14-18 Uhr kannst du einfach ohne Termin in der {{address}} vorbeikommen.",
+    "want_to_do_more_address": "{{address}} öffnen",
+    "want_to_do_more_call": "{{number}} anrufen",
+    "want_to_do_more_mail": "{{email}} mailen"
+  },
+  "connectivity-error": {
+    "title": "Leider kannst du uns ohne Verbindung zum Internet kein Feedback geben."
+  }
+}

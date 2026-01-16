@@ -1,0 +1,126 @@
+<div class="p-6 flex flex-col gap-6">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-2xl font-semibold flex items-center gap-2">
+      <i class="pi pi-file-edit text-gray-500"></i>
+      <span>Rechtstexte verwalten</span>
+    </h1>
+    <p class="text-sm text-gray-500">
+      Impressum, Datenschutzerklärung und Barrierefreiheitserklärung in mehreren Sprachen
+      bearbeiten.
+    </p>
+  </div>
+
+  <p-tabs [value]="activeIndex" (valueChange)="onTabChange($event)">
+    <p-tablist>
+      @for (tab of typeTabs; track tab.type; let index = $index) {
+        <p-tab [value]="index">
+          {{ tab.label }}
+        </p-tab>
+      }
+    </p-tablist>
+
+    <p-tabpanels>
+      @for (tab of typeTabs; track tab.type; let index = $index) {
+        <p-tabpanel [value]="index">
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-medium">Sprache</span>
+                <p-selectButton
+                  [options]="languageOptions"
+                  [(ngModel)]="selectedLanguage"
+                  optionLabel="label"
+                  optionValue="value" />
+              </div>
+
+              <div class="flex items-center gap-3">
+                <p-button
+                  label="Löschen"
+                  [disabled]="!hasExistingPage(tab.type) || deleting"
+                  severity="secondary"
+                  [outlined]="true"
+                  (onClick)="deleteCurrentType()">
+                </p-button>
+
+                <p-button label="Speichern" [disabled]="saving" (onClick)="saveCurrentType()">
+                </p-button>
+              </div>
+            </div>
+
+            <div class="text-xs text-gray-500">
+              {{ tab.label }} – {{ selectedLanguage === 'DE' ? 'Deutsch' : 'Englisch' }}
+              @if (hasExistingPage(tab.type)) {
+                <span class="ml-1 rounded-full px-2 py-0.5 bg-green-100 text-green-700">
+                  angelegt
+                </span>
+              } @else {
+                <span class="ml-1 rounded-full px-2 py-0.5 bg-yellow-100 text-yellow-700">
+                  noch nicht gespeichert
+                </span>
+              }
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <label for="title" class="text-sm font-medium">
+                  Titel ({{ selectedLanguage === 'DE' ? 'Deutsch' : 'Englisch' }})
+                </label>
+                <input
+                  name="title"
+                  pInputText
+                  class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary-500"
+                  [(ngModel)]="formState[tab.type][selectedLanguage].title"
+                  [ngClass]="{
+                    'border-red-500 ring-1 ring-red-500': isInvalidField(
+                      tab.type,
+                      selectedLanguage,
+                      'title'
+                    ),
+                  }"
+                  placeholder="Titel eingeben"
+                  translate="no" />
+
+                @if (isInvalidField(tab.type, selectedLanguage, 'title')) {
+                  <span class="text-xs text-red-500"> Titel ist erforderlich. </span>
+                }
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="contentHtml" class="text-sm font-medium">Inhalt</label>
+
+                <div
+                  class="rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-primary-500"
+                  [ngClass]="{
+                    'border-red-500 ring-1 ring-red-500': isInvalidField(
+                      tab.type,
+                      selectedLanguage,
+                      'contentHtml'
+                    ),
+                  }"
+                  translate="no">
+                  <p-editor
+                    name="contentHtml"
+                    [(ngModel)]="formState[tab.type][selectedLanguage].contentHtml"
+                    [style]="{ height: '320px' }">
+                  </p-editor>
+                </div>
+
+                @if (isInvalidField(tab.type, selectedLanguage, 'contentHtml')) {
+                  <span class="text-xs text-red-500"> Inhalt darf nicht leer sein. </span>
+                } @else {
+                  <span class="text-xs text-gray-400">
+                    Der HTML-Inhalt wird so gespeichert, wie er hier angezeigt wird.
+                  </span>
+                }
+              </div>
+            </div>
+
+            @if (loading) {
+              <div class="text-sm text-gray-500">Lade Rechtstexte...</div>
+            }
+          </div>
+        </p-tabpanel>
+      }
+    </p-tabpanels>
+  </p-tabs>
+</div>

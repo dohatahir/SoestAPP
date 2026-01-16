@@ -1,0 +1,35 @@
+<ion-list *transloco="let t" class="flex-list-subsections">
+  @if (isMatomoAvailable) {
+    <div class="flex-list-small">
+      <ion-list-header class="settings-header">
+        {{
+          t('feature_privacy_policy.dashboard.settings.title', {
+            cityName: coreModuleConfig.cityName,
+          })
+        }}
+      </ion-list-header>
+      <div>
+        <p class="settings-text">
+          {{
+            t('feature_privacy_policy.dashboard.settings.subtitle', {
+              appName: coreModuleConfig.appName,
+            })
+          }}
+        </p>
+        <p class="settings-text">
+          {{
+            t('feature_privacy_policy.dashboard.settings.subtitle-2', {
+              cityName: coreModuleConfig.cityName,
+            })
+          }}
+        </p>
+      </div>
+      <lib-checkbox-setting
+        (checkedChange)="appTrackingActive ? deactivateAppTracking() : activateAppTracking()"
+        [checked]="appTrackingActive"
+        [localizedTitle]="
+          t('feature_privacy_policy.dashboard.settings.app-tracking')
+        "></lib-checkbox-setting>
+    </div>
+  }
+</ion-list>

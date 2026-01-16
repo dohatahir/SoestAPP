@@ -1,0 +1,76 @@
+@if (wasteDate) {
+  <ion-card
+    class="waste-card default-card {{ elevation }}"
+    *transloco="let t"
+    [routerLink]="routeToModule ? ['./waste'] : null">
+    <div class="main-content">
+      <div class="text-content">
+        <h3 class="bin-header">
+          {{ t('feature_waste.waste_types.' + wasteDate.wasteType) }}
+        </h3>
+        @if (isCollectionTomorrow || isCollectionToday) {
+          <div>
+            @if (isCollectionTomorrow) {
+              <p class="sub-text-collection">
+                {{ t('feature_waste.waste-bin-card.collection_tomorrow') }}
+              </p>
+            }
+
+            @if (isCollectionToday) {
+              <p class="sub-text-collection">
+                {{ t('feature_waste.waste-bin-card.collection_today') }}
+              </p>
+            }
+          </div>
+        }
+
+        @if (!isCollectionTomorrow && !isCollectionToday) {
+          <div>
+            <p class="sub-text-collection">
+              {{ wasteDate.date | localizedWeekDay }},
+              {{ wasteDate.date | localizedFormatDistanceTimePipe }}
+            </p>
+          </div>
+        }
+
+        @if (nextCollectionDate && localizedDistanceUntilNextPickup !== 0) {
+          <p class="sub-text-collection">
+            {{
+              t('feature_waste.waste-bin-card.again_in', {
+                days: localizedDistanceUntilNextPickup,
+              })
+            }}
+          </p>
+        }
+      </div>
+
+      <div class="site-content">
+        <lib-waste-icon [wasteType]="wasteDate.wasteType" class="waste-icon"></lib-waste-icon>
+      </div>
+    </div>
+
+    <div class="waste-info-row" [ngStyle]="{ 'background-color': backgroundColor }">
+      <p class="waste-type-content">
+        <lib-general-icon
+          name="recycling"
+          [size]="iconFontSize.medium"
+          [color]="iconColor.defaultInherit">
+        </lib-general-icon>
+        <span class="waste-type-text">{{ t('feature_waste.waste-bin-card.collection') }}</span>
+      </p>
+
+      <p class="waste-collection-info">
+        @if (isCollectionTomorrow || isCollectionToday) {
+          <span class="collection-text">
+            {{ t('feature_waste.waste-bin-card.put_out_today') }}
+          </span>
+          <lib-general-icon
+            name="calendar_today"
+            [size]="iconFontSize.medium"
+            [color]="iconColor.defaultInherit">
+          </lib-general-icon>
+        }
+      </p>
+    </div>
+  </ion-card>
+}

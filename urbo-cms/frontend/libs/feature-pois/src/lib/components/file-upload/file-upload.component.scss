@@ -1,0 +1,9 @@
+.icon-preview {
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  .icon-preview {
+    filter: brightness(0) invert(1);
+  }
+}

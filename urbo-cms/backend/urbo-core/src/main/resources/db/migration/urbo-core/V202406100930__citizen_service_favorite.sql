@@ -1,0 +1,2 @@
+ALTER TABLE citizen_service
+    ADD COLUMN favorite BOOLEAN NOT NULL DEFAULT FALSE;

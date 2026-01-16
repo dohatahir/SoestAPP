@@ -1,0 +1,73 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2023",
+    "module": "es2022",
+    "lib": ["es2023", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@sw-code/test-setup": ["base-test-setup.ts"],
+      "@sw-code/urbo-cms-adapter": ["libs/adapter/src/index.ts"],
+      "@sw-code/urbo-cms-auth-api": ["libs/auth-api/src/index.ts"],
+      "@sw-code/urbo-cms-backend-api": ["libs/backend-api/src/index.ts"],
+      "@sw-code/urbo-cms-core": ["libs/core/src/index.ts"],
+      "@sw-code/urbo-cms-core-adapter": ["libs/core-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-admin": ["libs/feature-admin/src/index.ts"],
+      "@sw-code/urbo-cms-feature-admin-adapter": ["libs/feature-admin-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-app-feedback": ["libs/feature-app-feedback/src/index.ts"],
+      "@sw-code/urbo-cms-feature-appfeedback-adapter": [
+        "libs/feature-app-feedback-adapter/src/index.ts"
+      ],
+      "@sw-code/urbo-cms-feature-citizen-services": ["libs/feature-citizen-services/src/index.ts"],
+      "@sw-code/urbo-cms-feature-citizen-services-adapter": [
+        "libs/feature-citizen-services-adapter/src/index.ts"
+      ],
+      "@sw-code/urbo-cms-feature-events": ["libs/feature-events/src/index.ts"],
+      "@sw-code/urbo-cms-feature-events-adapter": ["libs/feature-events-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-events-widget": ["libs/feature-events-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-poster-widget": ["libs/feature-poster-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-news": ["libs/feature-news/src/index.ts"],
+      "@sw-code/urbo-cms-feature-news-adapter": ["libs/feature-news-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-news-widget": ["libs/feature-news-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-announcements-widget": [
+        "libs/feature-announcements-widget/src/index.ts"
+      ],
+      "@sw-code/urbo-cms-feature-waste-widget": ["libs/feature-waste-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-contacts-widget": ["libs/feature-contacts-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-website-widget": ["libs/feature-website-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-opnv-widget": ["libs/feature-opnv-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-parking": ["libs/feature-parking/src/index.ts"],
+      "@sw-code/urbo-cms-feature-parking-adapter": ["libs/feature-parking-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-pois": ["libs/feature-pois/src/index.ts"],
+      "@sw-code/urbo-cms-feature-pois-adapter": ["libs/feature-pois-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-pois-widget": ["libs/feature-pois-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-weather-widget": ["libs/feature-weather-widget/src/index.ts"],
+      "@sw-code/urbo-cms-feature-stele": ["libs/feature-stele/src/index.ts"],
+      "@sw-code/urbo-cms-feature-stele-adapter": ["libs/feature-stele-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-theme": ["libs/feature-theme/src/index.ts"],
+      "@sw-code/urbo-cms-feature-waste": ["libs/feature-waste/src/index.ts"],
+      "@sw-code/urbo-cms-feature-legal": ["libs/feature-legal/src/index.ts"],
+      "@sw-code/urbo-cms-feature-legal-adapter": ["libs/feature-legal-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-feature-waste-adapter": ["libs/feature-waste-adapter/src/index.ts"],
+      "@sw-code/urbo-cms-file-api": ["libs/file-api/src/index.ts"],
+      "@sw-code/urbo-cms-weather-api": ["libs/weather-api/src/index.ts"],
+      "@sw-code/urbo-cms-legal-api": ["libs/legal-api/src/index.ts"],
+      "@sw-code/urbo-cms-queue-api": ["libs/queue-api/src/index.ts"],
+      "@sw-code/urbo-cms-search-api": ["libs/search-api/src/index.ts"],
+      "@sw-code/urbo-cms-stele-api": ["libs/stele-api/src/index.ts"],
+      "@sw-code/urbo-cms-stele-search-api": ["libs/stele-search-api/src/index.ts"],
+      "@sw-code/urbo-cms-ui": ["libs/ui/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

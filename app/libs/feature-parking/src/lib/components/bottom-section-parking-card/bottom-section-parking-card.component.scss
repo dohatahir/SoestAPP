@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+}
+
+ion-col,
+ion-row,
+ion-grid {
+  padding: 0;
+}
+
+.content {
+  background: var(--layer4);
+  border-radius: 0 0 var(--card-corner-radius) var(--card-corner-radius);
+  padding-top: 0;
+}
+
+.parking-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.3125rem;
+  align-self: stretch;
+}
+
+.parking-display-name {
+  background: transparent !important;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.parking-times {
+  color: var(--Secondary-Foreground, rgba(255, 255, 255, 0.65));
+  font-size: 0.9375rem;
+}
+
+.bottom-row {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  align-items: center;
+  column-gap: 0.3125rem;
+  padding: 0.4375rem var(--card-text-padding-horizontal, 0.9375rem) 0.625rem
+    var(--card-text-padding-horizontal, 0.9375rem);
+  border-radius: 0 0 var(--card-corner-radius) var(--card-corner-radius);
+  border-top: 0;
+}
+
+.bottom-row-adjusted {
+  background: transparent;
+}
+
+.bottom-row .parking-info {
+  grid-column: 1;
+}
+
+.bottom-row > lib-parking-status {
+  grid-column: 2;
+  justify-self: end;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.bottom-row-accessibility {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  align-items: center;
+  column-gap: 0.3125rem;
+  padding: 0.4375rem var(--card-text-padding-horizontal, 0.9375rem) 0.625rem
+    var(--card-text-padding-horizontal, 0.9375rem);
+  background: var(--Tertiary-Background);
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.bottom-row-accessibility-adjusted {
+  @extend .bottom-row-accessibility;
+}
+
+.bottom-row-accessibility.three-caps {
+  gap: var(--spacing-minor-min, 0.625rem);
+  justify-content: flex-start;
+}
+
+.default-card-adjusted {
+  padding: 0;
+}
+
+.badge-unknown {
+  background: var(--Secondary-Background, rgba(0, 0, 0, 0.1));
+
+  *,
+  p {
+    color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+  }
+}
+
+.badge-negative {
+  background: var(--Error-Background);
+
+  *,
+  p {
+    color: var(--On-Error-Foreground, #fff);
+  }
+}
+
+.badge-high {
+  background: var(--Hint-Background);
+
+  *,
+  p {
+    color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+  }
+}
+
+.parking-state-content-on-error {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3125rem;
+  flex: 1 0 0;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--On-Error-Foreground, #fff);
+}
+
+.parking-icons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.1875rem;
+}
+
+.parking-accessibility-display-name {
+  color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+  font-size: 0.9375rem;
+  font-weight: 400;
+}

@@ -1,0 +1,143 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12">
+    @if (poi) {
+      <p-card>
+        <table>
+          <thead>
+            <tr>
+              <th class="table-header" colspan="2">Poi: {{ poi.name }}</th>
+            </tr>
+          </thead>
+          <tr>
+            <td>Bild:</td>
+            <td>
+              @if (poi.image) {
+                <img [src]="poi.image | image: true" [alt]="poi.image.description || poi.name" />
+                @if (poi.image.description) {
+                  <p class="m-0" [innerHTML]="poi.image.description"></p>
+                }
+                @if (poi.image.copyright) {
+                  <p class="m-0" [innerHTML]="poi.image.copyright">&copy;</p>
+                }
+              } @else {
+                Nicht vorhanden
+              }
+            </td>
+          </tr>
+          <tr>
+            <td>Name:</td>
+            <td>{{ poi.name }}</td>
+          </tr>
+          @if (poi.description) {
+            <tr>
+              <td>Beschreibung:</td>
+              <td [innerHTML]="poi.description"></td>
+            </tr>
+          }
+          <tr>
+            <td>Geändert am:</td>
+            @if (poi.dateModified) {
+              <td>
+                {{ poi.dateModified | date: 'medium' }}
+              </td>
+            }
+            @if (!poi.dateModified) {
+              <td>-</td>
+            }
+          </tr>
+          <tr>
+            <td>Adresse:</td>
+            <td>
+              @if (poi.location.street) {
+                <p class="m-0">
+                  {{ poi.location.street }}
+                </p>
+              }
+              @if (poi.location.postalCode || poi.location.city) {
+                <p class="m-0">{{ poi.location.postalCode }} {{ poi.location.city }}</p>
+              }
+              @if (poi.location.coordinates) {
+                <a
+                  [href]="generateGoogleMapsUrl(poi.name, poi.location)"
+                  [title]="poi.name + ' auf Google Maps anzeigen'"
+                  target="_blank"
+                  >Link zu Google Maps</a
+                >
+              }
+            </td>
+          </tr>
+          <tr>
+            <td>Kontakt:</td>
+            <td>
+              @if (poi.contactPoint.email) {
+                <p class="m-0">E-Mail Adresse: {{ poi.contactPoint.email }}</p>
+              }
+              @if (poi.contactPoint.telephone) {
+                <p class="m-0">Telefonnummer: {{ poi.contactPoint.telephone }}</p>
+              }
+              @if (poi.contactPoint.contactPerson) {
+                <p class="m-0">Kontaktperson: {{ poi.contactPoint.contactPerson }}</p>
+              }
+            </td>
+          </tr>
+          @if (poi.url) {
+            <tr>
+              <td>URL:</td>
+              <td>
+                <a [href]="poi.url" [title]="'Link von ' + poi.url" class="m-0" target="_blank">{{
+                  poi.url
+                }}</a>
+              </td>
+            </tr>
+          }
+          <tr>
+            <td>Kategorien:</td>
+            <td>
+              <ul>
+                @for (category of poi.categories; track category) {
+                  <li>
+                    {{ category }}
+                  </li>
+                }
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Barrierefreiheit:</td>
+            <td>
+              <p class="m-0">
+                {{ getAccessibilityLabel(poi.accessibility.level) }}
+              </p>
+              @if (poi.accessibility.info) {
+                <p class="m-0">
+                  {{ poi.accessibility.info }}
+                </p>
+              }
+            </td>
+          </tr>
+          @if (poi.copyrightHolder) {
+            <tr>
+              <td>Rechteinhaber:</td>
+              <td>{{ poi.copyrightHolder }}</td>
+            </tr>
+          }
+          @if (poi.location.coordinates.lat && poi.location.coordinates.long) {
+            <tr>
+              <td>Position:</td>
+              <td>
+                <mgl-map
+                  [style]="mapStyleUrl"
+                  [center]="markerCoordinates"
+                  [zoom]="[mapZoom]"
+                  [attributionControl]="false"
+                  [interactive]="true">
+                  <mgl-marker [lngLat]="markerCoordinates"></mgl-marker>
+                </mgl-map>
+              </td>
+            </tr>
+          }
+        </table>
+      </p-card>
+    }
+  </div>
+</div>

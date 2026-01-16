@@ -1,0 +1,36 @@
+name: 'Setup Node, Pnpm, and install dependencies with caching'
+description: 'Sets up Node.js with pnpm caching and installs dependencies'
+
+inputs:
+  node-version:
+    default: '20.19.5'
+    description: 'Node version'
+  lock-file-path:
+    default: 'app/pnpm-lock.yaml'
+    description: 'lockfile path'
+  working-directory:
+    default: 'app'
+    description: 'working directory'
+
+runs:
+  using: composite
+  steps:
+
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 10
+        run_install: false
+
+    - name: Setup Node (with pnpm cache)
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: 'pnpm'
+        cache-dependency-path: ${{ inputs.lock-file-path }}
+        registry-url: https://npm.pkg.github.com
+        scope: "@sw-code"        
+
+    - name: Install dependencies
+      run: cd ${{ inputs.working-directory }} && pnpm install --frozen-lockfile
+      shell: bash

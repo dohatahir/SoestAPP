@@ -1,0 +1,65 @@
+@if (event) {
+  <ng-container
+    [libViewTransition]="{
+      useActiveRoute: true,
+      single: true,
+    }">
+    <lib-condensed-header-layout
+      *transloco="let t"
+      [pageTitle]="t('feature_funfair.events.' + event.id + '.title')"
+      [showBackButton]="true"
+      class="ion-page">
+      <div class="flex-list-medium">
+        <div class="flex-list-minor">
+          @if (event.address) {
+            <p class="hint-regular">
+              {{ t('feature_funfair.events.location') }}: {{ event.address }}
+            </p>
+          }
+          @if (event.startDate) {
+            <p class="hint-regular">
+              {{ event.startDate! | localizedFormatDate: 'PPPP' }}
+
+              @if (event.endDate) {
+                {{ event.startDate! | localizedTimeRange: event.endDate! | async }}
+              } @else {
+                {{ event.startDate! | localizedFormatDate: 'p' }}
+              }
+            </p>
+          } @else {
+            <p class="hint-regular">
+              @for (eventTimeKey of event.timeKeys; track $index) {
+                {{ t(eventTimeKey + '.day') }} {{ t(eventTimeKey + '.time') }}<br />
+              }
+            </p>
+          }
+        </div>
+        <p
+          class="hint-regular"
+          [innerHtml]="t('feature_funfair.events.' + event.id + '.description')"></p>
+        <lib-action-button-bar
+          [actions]="[
+            {
+              icon: 'event',
+              label: t('feature_events.details.register'),
+              onClick: addEventToCalendar.bind(this),
+              isVisible: !!event.startDate && !!event.endDate,
+            },
+            {
+              icon: 'directions',
+              label: t('feature_events.details.navigate'),
+              onClick: navigateToLocation.bind(this),
+              isVisible: !!event.latitude && !!event.longitude,
+            },
+            {
+              icon: 'open_in_new',
+              label: t('feature_events.details.source'),
+              onClick: openEventUrl.bind(this),
+              linkUrl: event.link,
+              isVisible: !!event.link,
+            },
+          ]"></lib-action-button-bar>
+      </div>
+    </lib-condensed-header-layout>
+  </ng-container>
+}

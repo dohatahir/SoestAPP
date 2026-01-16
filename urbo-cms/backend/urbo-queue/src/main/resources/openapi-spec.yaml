@@ -1,0 +1,96 @@
+openapi: 3.0.3
+info:
+  title: DeadLetterQueue API
+  version: v1.0.0
+paths:
+  /v1/dead-letter-tasks:
+    get:
+      operationId: getDeadLetterTasks
+      tags:
+        - DeadLetter
+      summary: Get all dead letter tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeadLetterTaskDto'
+  /v1/dead-letter-tasks/{taskId}:
+    get:
+      operationId: fetchDeadLetterTask
+      tags:
+        - DeadLetter
+      summary: Fetch a dead letter task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeadLetterTaskDto'
+    delete:
+      operationId: deleteDeadLetterTask
+      tags:
+        - DeadLetter
+      summary: Delete a dead letter task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+
+  /v1/dead-letter-task-queue/{taskId}:
+    post:
+      operationId: requeueDeadLetterTask
+      tags:
+        - DeadLetter
+      summary: Requeue a dead letter task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeadLetterTaskDto'
+components:
+  schemas:
+    DeadLetterTaskDto:
+      type: object
+      required:
+        - id
+        - payload
+        - createdAt
+        - failureReason
+      properties:
+        id:
+          type: string
+          format: uuid
+        payload:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        failureReason:
+          type: string

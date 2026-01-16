@@ -1,0 +1,40 @@
+<svg width="50" height="178" viewBox="0 0 50 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_13964_15933)">
+    <g clip-path="url(#clip1_13964_15933)">
+      <rect width="393" height="200" fill="url(#paint0_linear_13964_15933)" />
+      <path
+        d="M0 116.5H327.6C352.271 116.5 364.606 116.5 373.818 121.755C380.041 125.304 385.196 130.459 388.745 136.682C394 145.894 394 158.229 394 182.9V199.5H0V116.5Z"
+        fill="url(#paint1_linear_13964_15933)" />
+      <path opacity="0.7" d="M0 116.5V116.5C22.0914 116.5 40 134.409 40 156.5V171.5H0V116.5Z"
+            fill="url(#paint2_linear_13964_15933)" />
+    </g>
+  </g>
+  <defs>
+    <linearGradient id="paint0_linear_13964_15933" x1="197" y1="26.2295" x2="197" y2="149.727"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#376B88" stop-opacity="0" />
+      <stop offset="0.2" stop-color="#34586B" stop-opacity="0.07" />
+      <stop offset="0.4" stop-color="#2E4654" stop-opacity="0.13" />
+      <stop offset="0.6" stop-color="#2C3D47" stop-opacity="0.25" />
+      <stop offset="0.8" stop-color="#223037" stop-opacity="0.51" />
+      <stop offset="1" stop-color="#1C252B" stop-opacity="0.71" />
+    </linearGradient>
+    <linearGradient id="paint1_linear_13964_15933" x1="197" y1="116.5" x2="196.996" y2="197.169"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#313F3C" />
+      <stop offset="0.304427" stop-color="#323E3B" />
+      <stop offset="1" stop-color="#303C39" />
+    </linearGradient>
+    <linearGradient id="paint2_linear_13964_15933" x1="20" y1="126.44" x2="20" y2="168.518"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27302E" />
+      <stop offset="1" stop-color="#303C39" />
+    </linearGradient>
+    <clipPath id="clip0_13964_15933">
+      <rect width="50" height="200" fill="white" />
+    </clipPath>
+    <clipPath id="clip1_13964_15933">
+      <rect width="393" height="200" fill="white" />
+    </clipPath>
+  </defs>
+</svg>

@@ -1,0 +1,37 @@
+@if (isNativePlatform()) {
+  <div class="flex-list-feed-items" *transloco="let t">
+    <div class="header">{{ t('feature_waste.nearby-recycling.header') }}</div>
+    @if (loadingRecyclingPois) {
+      @for (_ of [].constructor(3); track _; let i = $index) {
+        <lib-recycling-card-skeleton></lib-recycling-card-skeleton>
+      }
+    }
+    <ion-col *libShowGeolocationRequest size="12">
+      <lib-notification-card
+        [title]="t('feature_waste.nearby-recycling.find_nearby')"
+        [titleColor]="'var(--Main-Foreground, #ffffff)'"
+        [subTitle]="t('feature_waste.nearby-recycling.permission_required')"
+        [subTitleColor]="'var(--Secondary-Foreground)'"
+        [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+        [buttons]="permissionButton"></lib-notification-card>
+    </ion-col>
+
+    @if (recyclingPois) {
+      @for (recyclingPoi of recyclingPois; track recyclingPoi) {
+        <lib-recycling-card [recyclingPoi]="recyclingPoi"></lib-recycling-card>
+      }
+
+      <lib-map-navigation-card
+        (buttonClick)="navigateToMap()"
+        [content]="{
+          title: t('feature_waste.nearby-recycling.map_navigation_card.title'),
+          description: t('feature_waste.nearby-recycling.map_navigation_card.description'),
+        }"></lib-map-navigation-card>
+    }
+    @if (recyclingPois && recyclingPois.length === 0) {
+      <div class="error-text">
+        {{ t('feature_waste.nearby-recycling.no_results_nearby') }}
+      </div>
+    }
+  </div>
+}

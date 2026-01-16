@@ -1,0 +1,36 @@
+<ion-col class="flex-list-feed-items" size="12" *transloco="let t">
+  <div [innerHTML]="t('esg.dashboard.need_more_info_header')" class="esg-header"></div>
+  <ion-card *transloco="let t" class="card-row default-card">
+    <div class="card-content">
+      <div class="image-container">
+        <img alt="" src="assets/esg/img/esg-logo.svg" />
+      </div>
+      <div [innerHTML]="t('esg.dashboard.esg_info_card_header')" class="content-text"></div>
+      <div class="content-text">
+        {{ t('esg.dashboard.esg_info_card_app') }}
+      </div>
+      <div class="more-information">
+        @if (isNativePlatform()) {
+          <lib-custom-vertical-button
+            class="icon-button-label"
+            [startIcon]="'open_in_new'"
+            [externalUrl]="externalUrl"
+            (buttonClick)="openWasteAppUrl($event)"
+            [buttonType]="customButtonType.link"
+            [colorScheme]="customButtonColorScheme.inherit"
+            [title]="t('esg.dashboard.waste_app_header')"></lib-custom-vertical-button>
+        }
+        @if (esgWebUrl) {
+          <lib-custom-vertical-button
+            class="icon-button-label"
+            [startIcon]="'open_in_new'"
+            [externalUrl]="esgWebUrl"
+            (buttonClick)="openEsgUrl($event)"
+            [buttonType]="customButtonType.link"
+            [colorScheme]="customButtonColorScheme.inherit"
+            [title]="t('esg.dashboard.waste_ESG_header')"></lib-custom-vertical-button>
+        }
+      </div>
+    </div>
+  </ion-card>
+</ion-col>

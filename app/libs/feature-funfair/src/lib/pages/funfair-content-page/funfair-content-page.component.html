@@ -1,0 +1,27 @@
+@if (pageContent) {
+  <lib-condensed-header-layout
+    *transloco="let t"
+    [pageTitle]="t(pageContent.title)"
+    [showBackButton]="true"
+    class="ion-page">
+    @if (pageContent.subtitle) {
+      <p class="hint-regular">{{ t(pageContent.subtitle) }}</p>
+    }
+    <div class="flex-list-medium content">
+      @for (section of pageContent.content; track section) {
+        <div class="flex-list-minor">
+          <h3>{{ t(section.title) }}</h3>
+          <div class="flex-list-minor default-card">
+            @if (section.description) {
+              <div class="hint-regular flex-list-small" [innerHtml]="t(section.description)"></div>
+            }
+
+            @if (sectionActions && sectionActions.length > 0 && sectionActions[$index]) {
+              <lib-action-button-bar [actions]="sectionActions[$index]"></lib-action-button-bar>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </lib-condensed-header-layout>
+}

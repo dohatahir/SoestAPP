@@ -1,0 +1,450 @@
+{
+  "module_name": "Weihnachtsmarkt",
+  "module_name_singular": "Weihnachtsmarkt",
+  "funfair-card": {
+    "title-not-started": "Der Weihnachtsmarkt kommt bald!",
+    "title-started": "Der Weihnachtsmarkt hat begonnen!",
+    "sub-header": "Verpasse nicht all die aufregenden Attraktionen und Aktivitäten.",
+    "countdown": "Countdown : {{days}}t {{hours}}s {{minutes}}m {{seconds}}s",
+    "over": "Viel Spaß"
+  },
+  "wms": {
+    "title": "Infos bereitgestellt von",
+    "header": "Die obigen Informationen werden von der Wirtschaft und Marketing Soest GmbH (WMS) bereitgestellt.",
+    "content": "Detailliertere Informationen zum Weihnachtsmarkt sind auf der <strong>Website des WMS</strong> zu finden."
+  },
+  "category": {
+    "information": "Informationen",
+    "contact": "Informationen & Kontakt",
+    "new_attractions": "Neue Fahrgeschäfte 2025",
+    "public_transport": "ÖPNV",
+    "emergency": "Notfälle",
+    "arrival_stay": "Anreise & Aufenthalt",
+    "livestream": "Livestream",
+    "events": "Events",
+    "faq": "Fragen & Antworten",
+    "specials": "Aktionshaus",
+    "flyer": "Programmflyer"
+  },
+  "map_details": {
+    "booth_number": "Standnummer",
+    "share_content": "Schau dir die Attraktion „{{title}}” auf dem Weihnachtsmarkt an: {{url}}"
+  },
+  "map_card": {
+    "title": "Weihnachtsmarktplan",
+    "subtitle": "Deine Übersicht auf dem Weihnachtsmarkt!"
+  },
+  "for_you": {
+    "section_title": "Weihnachtsmarkt"
+  },
+  "map": {
+    "exit_map": "Plan verlassen",
+    "center_card": {
+      "title": "Du befindest dich nicht mehr im Bereich des Weihnachtsmarktplans.",
+      "button_text": "Karte zentrieren"
+    },
+    "chips": {
+      "funfair_plan": "Weihnachtsmarkt",
+      "show_all": "Alle zeigen",
+      "explore_soest": "Erkunde Soest"
+    },
+    "location_permission_card": {
+      "title": "In der Nähe suchen",
+      "content": "Ich möchte dafür einmalig deinen aktuellen Standort nutzen.",
+      "open": "Öffnen"
+    },
+    "category_list": {
+      "show_all": "Ganze Karte anzeigen",
+      "groups": {
+        "attractions": "Attraktionen",
+        "food_and_drinks": "Speisen und Getränke",
+        "funfair_stalls": "Stände",
+        "supply": "Versorgung"
+      },
+      "categories": {
+        "rides": "Fahrgeschäfte",
+        "trip": "Karussell",
+        "running_store": "Laufgeschäft",
+        "other": "Sonstiges",
+        "snack": "Imbiss",
+        "confectionery": "Süßwaren",
+        "bar": "Ausschank",
+        "tent": "Schankzelt",
+        "playout": "Spielbuden",
+        "sales_stand": "Verkaufsstände",
+        "toilet": "WC",
+        "mobile_police_station": "Mobile Wache Polizei",
+        "city_of_soest_information": "Infostand Stadt Soest",
+        "favorites": "Favoriten",
+        "specialists": "Spezialisten",
+        "first_aid": "Erste Hilfe"
+      }
+    },
+    "search": {
+      "placeholder": "Fahrgeschäfte, Stände, …",
+      "button": "Suche",
+      "atoz": "Liste von A-Z",
+      "result": "Suchergebnis: {{count}} Treffer"
+    }
+  },
+  "module_page": {
+    "title": "Weihnachtsmarkt",
+    "sub_title": "Hier findest du alles rund um den Weihnachtsmarkt in Soest.",
+    "your_funfair": "Dein Weihnachtsmarkt",
+    "opening_times": "Öffnungszeiten",
+    "map_cards_title": "Der Weihnachtsmarkt auf der Karte"
+  },
+  "feature_card": {
+    "favorites_subtitle": "{count, plural, =0 {keine Favoriten} one {1 Favorit} other {# Favoriten}}",
+    "saved_locations": "Gespeicherte Orte"
+  },
+  "share": {
+    "title": "Weihnachtsmarktattraktion",
+    "text": "Schau dir diese Attraktion auf dem Weihnachtsmarkt an: {{url}}"
+  },
+  "info_card": {
+    "title": "Weihnachtsmarktinfos",
+    "text": "Hier findest du allgemeine Informationen zum Weihnachtsmarkt."
+  },
+  "visibility_card": {
+    "title": "Weihnachtsmarktinfos einstellen"
+  },
+  "poi_card": {
+    "save": "Speichern",
+    "share": "Teilen",
+    "show": "Anzeigen",
+    "navigate": "Navigieren",
+    "position_number": {
+      "label": "Stand Nummer"
+    }
+  },
+  "sections": {
+    "find_nearby": "In der Nähe suchen?",
+    "permission_required": "Dafür brauche ich Zugriff auf deinen Standort.",
+    "open": "Öffnen",
+    "your_selection": "Deine Auswahl",
+    "nearby": "In direkter Nähe",
+    "medium_distance": "Mittlere Entfernung",
+    "far_distance": "Hohe Entfernung"
+  },
+  "filter": {
+    "title": "Sortierung",
+    "distance": "Entfernung",
+    "alphabetical": "Namen"
+  },
+  "countdown": {
+    "days": "Tage",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "seconds": "Sekunden"
+  },
+  "livestream": {
+    "title": "Weihnachtsmarkt als Livestream",
+    "first_section": {
+      "title": "Weihnachtsmarkt als Livestream",
+      "content": "Erlebe die Weihnachtsmarkt live: Schaue jetzt über Webcams direkt ins Geschehen!"
+    }
+  },
+  "flyer": {
+    "title": "Link zum Programmflyer",
+    "description": "Entdecken Sie alle Höhepunkte des Soester Weihnachtsmarktes kompakt und übersichtlich in unserem Programmflyer! Darin finden Sie sämtliche wichtigen Informationen, Veranstaltungstermine und hilfreiche Hinweise für Ihren Besuch.\nJetzt ganz bequem als PDF herunterladen und immer griffbereit haben – ideal für unterwegs!"
+  },
+  "events_page": {
+    "title": "Events",
+    "sub_title": "Diese Events finden im Rahmen des Weihnachtsmarktes statt."
+  },
+  "buttons": {
+    "funfair_map": "Weihnachtsmarktplan",
+    "in_browser": "Mehr erfahren",
+    "download": "Download",
+    "share": "Teilen"
+  },
+  "events": {
+    "title": "Events",
+    "description": "Events die im Rahmen des Weihnachtsmarktes stattfinden.",
+    "multiple_appointments": "Mehrere Termine",
+    "location": "Ort",
+    "opening_hours": {
+      "title": "Öffnungszeiten",
+      "times": {
+        "day-1": {
+          "day": "Sonntag - Donnerstag",
+          "time": "11 – 20 Uhr"
+        },
+        "day-2": {
+          "day": "Freitag - Samstag",
+          "time": "11 – 21 Uhr"
+        },
+        "day-3": {
+          "day": "Gastronomiestände<br />(je nach Wetterlage auch eher geschlossen)",
+          "time": "11 – 22 Uhr"
+        },
+        "day-4": {
+          "day": "Verkaufsoffener Sonntag, 07.12.",
+          "time": "13 – 18 Uhr"
+        }
+      }
+    },
+    "opening": {
+      "title": "Offizielle Eröffnung",
+      "description": "Offizielle Eröffnung des Soester Weihnachtsmarktes durch den Bürgermeister Marcus Schiffer in Begleitung des Weihnachtsengels. Hierbei wird ein Christstollen angeschnitten und anschließend kostenfrei verteilt.",
+      "times": {
+        "day-1": {
+          "day": "Montag, 24.11.",
+          "time": "17:00 Uhr"
+        }
+      }
+    },
+    "stadtfuehrung": {
+      "title": "Stadtführung",
+      "description": "Treffpunkt: Teichsmühle<br />Preis p. P.: 8,- €<br />Anmeldung erforderlich.",
+      "times": {
+        "day-1": {
+          "day": "Mittwochs",
+          "time": "11:30 Uhr"
+        },
+        "day-2": {
+          "day": "Donnerstags",
+          "time": "11:30 Uhr"
+        },
+        "day-3": {
+          "day": "Samstags",
+          "time": "14:30 Uhr"
+        }
+      }
+    },
+    "schnupperfuehrung": {
+      "title": "Schnupperführungen",
+      "description": "Über den Soester Weihnachtsmarkt mit kulinarischen Kostproben und Besuch der Westfälischen Krippe sowie Geschichten rund ums weihnachtliche Soest.<br /><br />Anmeldung erforderlich.",
+      "times": {
+        "day-1": {
+          "day": "Dienstags",
+          "time": "14:30 Uhr"
+        },
+        "day-2": {
+          "day": "Donnerstag, 27.11.",
+          "time": "14:30 Uhr"
+        },
+        "day-3": {
+          "day": "Donnerstag, 04.12.",
+          "time": "14:30 Uhr"
+        }
+      }
+    },
+    "krippenbesichtigung": {
+      "title": "Krippen-Besichtigungen",
+      "description": "Je eine Krippe in St. Patrokli und in St. Petri mit wechselnden und wachsenden Szenen. Bis Ende Januar aufgebaut.",
+      "times": {
+        "day-1": {
+          "day": "Ab dem 2. Adventswochenende",
+          "time": " "
+        }
+      }
+    },
+    "turmblaeser": {
+      "title": "Der Turmbläser von Soest",
+      "description": "Täglich um 20 Uhr (freitags und samstags um 21 Uhr). Am letzten Abend des Weihnachtsmarktes (22.12.) erklingt der Turmbläser um 20 Uhr vom Turm der Petrikirche",
+      "times": {
+        "day-1": {
+          "day": "Sonntag - Donnerstag",
+          "time": "20 Uhr"
+        },
+        "day-2": {
+          "day": "Freitag - Samstag",
+          "time": "21 Uhr"
+        },
+        "day-3": {
+          "day": "Montag, 22.12.",
+          "time": "20 Uhr"
+        }
+      }
+    },
+    "kinder-adventsbaeckerei": {
+      "title": "Kinder-Adventsbäckerei",
+      "description": "Täglich zwischen 13 und 18 Uhr auf dem Domplatz. Anmeldung vor Ort.",
+      "times": {
+        "day-1": {
+          "day": "Täglich",
+          "time": "13 - 18 Uhr"
+        }
+      }
+    },
+    "weihnachtsengel": {
+      "title": "Weihnachtsengel",
+      "description": "Jeden Abend um 17 Uhr öffnet der Weihnachtsengel das Fenster des Adventskalenders an der KinderAdventsbäckerei auf dem Domplatz und verteilt Süßes an die kleinen Besucher.",
+      "times": {
+        "day-1": {
+          "day": "Täglich",
+          "time": "17 Uhr"
+        }
+      }
+    },
+    "niklaus-legende": {
+      "title": "Nikolaus-Legende",
+      "description": "Erzählstunde bei Kerzenschein in der der Nikolai-Kapelle.<br />6.12., 14:30 Uhr (45 Min.)<br />Preis: 7,- € p. P.<br />Auskunft & Anmeldung: Tourist Information Soest",
+      "times": {
+        "day-1": {
+          "day": "Samstag, 06.12.",
+          "time": "14:30 Uhr"
+        }
+      }
+    },
+    "niklaus": {
+      "title": "Besuch vom Nikolaus",
+      "description": "Am 6.12. um 16:00 Uhr in der KinderAdventsbäckerei. Es gibt Stutenkerle und die Gelegenheit für ein Erinnerungsfoto.",
+      "times": {
+        "day-1": {
+          "day": "Samstag, 06.12.",
+          "time": "16:00 Uhr"
+        }
+      }
+    },
+    "sternstundenhaus": {
+      "title": "Sternstundenhaus",
+      "description": "Wohlfühl-Momente für Kinder von 5 bis 12 Jahren, Samstag und Sonntag in der Zeit von 13 bis 18 Uhr, auf dem Domplatz.",
+      "times": {
+        "day-1": {
+          "day": "Samstag & Sonntag",
+          "time": "13 - 18 Uhr"
+        }
+      }
+    },
+    "weihnachtssingen": {
+      "title": "Öffentliches Weihnachtssingen",
+      "description": "Auf dem Petrikirchhof-Süd",
+      "times": {
+        "day-1": {
+          "day": "Donnerstag, 04.12.",
+          "time": "17:30 Uhr"
+        }
+      }
+    },
+    "turmbesteigung": {
+      "title": "Turmbesteigungen Petrikirche",
+      "description": "An allen Advents-Samstagen gibt in der Zeit zwischen 12.00 und 17.00 Uhr die Möglichkeit, auf den Turm von St. Petri zu steigen. Start für den Aufstieg ist immer zur vollen und halben Stunde auf dem nördlichen Petrikirchhof.",
+      "times": {
+        "day-1": {
+          "day": "Adventssamstage",
+          "time": "12 - 17 Uhr"
+        }
+      }
+    }
+  },
+  "contact": {
+    "title": "Wirtschaft und Marketing Soest GmbH",
+    "description": "<p>Auskünfte:<br />Tourist Information Soest<br />Teichsmühlengasse 3<br />59494 Soest<br /><br />Tel.: 0 29 21/103 6110<br />willkommen@soest.de</p>"
+  },
+  "specials": {
+    "subtitle": "Hier stellen Vereine, Unternehmen oder Privatpersonen tageweise sich und ihr Angebot auf dem Weihnachtsmarkt vor.",
+    "claudia-lehmkuhl": {
+      "title": "24. – 25.11. Claudia Lehmkuhl",
+      "description": "Kosmetiktaschen, Schlüsselanhänger, Körnerkissen, Weihnachtsdeko, geplottete Weihnachtsgeschenke"
+    },
+    "sozialwerk-st-georg": {
+      "title": "26. – 27.11. Sozialwerk St. Georg",
+      "description": "diverses Holzkunstwerk wie Spielzeug und Dekowaren"
+    },
+    "clarenbach-schule": {
+      "title": "28. – 29.11. Clarenbach Schule",
+      "description": "Holzprodukte (\"Holzwürmer\"), Gestecke, Floristik, Honig, Wachsprodukte, Eingemachtes aus dem Garten, DIY: Nützliches und Schönes, Karten, Lichterketten"
+    },
+    "aids-hilfe": {
+      "title": "30.11. AIDS Hilfe",
+      "description": "Informationsangebote rund um HIV/AIDS, Glücksradaktion mit Give-Aways"
+    },
+    "beatrix-barnhusen": {
+      "title": "01. – 02.12. Beatrix Barnhusen",
+      "description": "selbstgemachte Dekoartikel, handgestrickte Socken, Körnerkissen"
+    },
+    "hui-a-khoe": {
+      "title": "03. – 04.12. Hui-a khoe",
+      "description": "Schmuck aus Straußeneierschalen aus Namibia"
+    },
+    "von-vincke-schule": {
+      "title": "05. – 06.12. von-Vincke-Schule",
+      "description": "Soester Wunschnüsse, kreative Thementüten, Soester Eingemachtes, kreative Weihnachtskarten, Schlüsselanhänger, \"Kreativ im Advent\""
+    },
+    "heike-broemmelhaus": {
+      "title": "07. – 08.12. Heike Brömmelhaus",
+      "description": "Weihnachtliche Soest-Tassen und Wichtel"
+    },
+    "aggi-doorenbos": {
+      "title": "09.12. Aggi Doorenbos",
+      "description": "Gestrickte, gehäkelte und genähte Accessoires, Modeschmuck/MotivOhrringe, Weihnachtsdekorationen, Tischdeko/Give-Aways, Kreative Ideen für Geldgeschenke, Weihnachts- u. Glückwunschkarten"
+    },
+    "frauke-wittmann": {
+      "title": "10. – 11.12. Frauke Wittmann",
+      "description": "Individuelle personalisierte Geschenkideen für jeden Anlass, hergestellt durch Laser, Plotter, 3D Drucker, Sublimation und Stickmaschine, weihnachtliche Deko"
+    },
+    "tierheim-soest": {
+      "title": "12.12. Tierheim Soest",
+      "description": "Selbstgehäkeltes, Selbstgestricktes, Selbstgemaltes, Selbstgebasteltes"
+    },
+    "flaschenglueck": {
+      "title": "13.12. Flaschenglück",
+      "description": "Flaschenlichter, Weihnachtsgeschenke, Karten, Kugeln, Sterne"
+    },
+    "schwolle-gmbh": {
+      "title": "15.12. Schwolle GmbH",
+      "description": "Soester/Westfälische Köstlichkeiten: Pumpernickel & westfälische Wurst, Schinken, Käseprodukte und Dips, Soester Pumpernickelbuch"
+    },
+    "manuela-krause": {
+      "title": "16.12. Manuela Krause",
+      "description": "Weihnachtlicher Tisch- und Baumschmuck, Geschenkehalter und -hänger, Halter für Räucherkegel und -stäbchen, Schalen und Schüsseln, Küchenaccessoires, Pflanzenstecker"
+    },
+    "christliches-hospiz": {
+      "title": "17. – 18.12. Christliches Hospiz",
+      "description": "Strickwaren, Häkel- und Stoffwaren, handgefertigte Waren aus Papier, Holz, Gips, Ton oder ähnlichen Materialien"
+    },
+    "georgia-ramon-gmbh-co-kg": {
+      "title": "19. – 20.12. Georgia Ramon GmbH & Co. KG",
+      "description": "Schokolade aus eigener Herstellung"
+    },
+    "ingwer-shoc-gmbh": {
+      "title": "21. – 22.12. Ingwer Shoc GmbH",
+      "description": "Schokolade aus eigener Herstellung"
+    }
+  },
+  "arrival_stay": {
+    "mit-der-bahn": {
+      "title": "Mit der Bahn",
+      "description": "<p>Soest ist aus den Richtungen Ruhrgebiet Dortmund/Düsseldorf und aus Richtung Kassel mit dem IC (3 Zugpaare am Tag) zu erreichen.</p><p>Es fahren täglich im 2-Stunden-Takt die Züge der Linie RE 11 zwischen Paderborn – Soest – Hamm und weiter nach Düsseldorf – Köln – Aachen.</p><p>Die Züge der Eurobahn verbinden auf der Linie RB 59 Soest mit Unna und Dortmund.</p><p>Richtung Lippstadt – Paderborn und Richtung Hamm fahren die Eurobahn-Züge der Linie RB 89. Stündlich fahren ab Hamm entsprechende Züge weiter bis Münster (montags bis freitags im 30-Minuten-Takt).</p><p>Die nächsten Bahnhöfe mit IC-Anschlüssen sind Dortmund, Hamm und Münster.</p><p>Wir empfehlen, sich rechtzeitig vor Fahrtantritt über etwaige Streckensperrungen zu informieren. Aktuelle Informationen hierzu gibt es unter <a href=\"https://zuginfo.nrw\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>zuginfo.nrw</strong></a>.</p><p><a href=\"https://www.eurobahn.de/fahrplanauskunft/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Fahrplanauskunft auf der Webseite der Eurobahn</strong></a></p><p><a href=\"https://www.bahn.de/?extProvId=5&extPu=14058-gaw&extLi=10461247806&extCr=107416262795-526590594663&extSi=&extTg=&keyword=&extAP=&extMT=b&gclid=Cj0KCQiA-K2MBhC-ARIsAMtLKRvYOl9-wVmjMtOn6A2A-9IMVAoDAhrMifLpAyvLixB3qvPHzK1V2hwaAi0_EALw_wcB\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Fahrplanauskunft auf der Webseite der Deutschen Bahn</strong></a></p>"
+    },
+    "mit-dem-bus": {
+      "title": "Mit dem Bus",
+      "description": "<p>Mit dem Stadtbus Soest steht ein modernes und attraktives Nahverkehrsangebot zur Verfügung.</p><p>So kann man das eigene Auto getrost auch einmal stehen lassen, in gemütlicher Runde mit Freunden einen Becher Glühwein genießen und sich anschließend sicher und bequem wieder „nach Hause fahren lassen“.</p><p><a href=\"https://www.rlg-online.de/fahrgast/fahrt-planen/verbindungsauskunft\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Online-Fahrplanauskunft für Bus und Bahn</strong></a></p><p><a href=\"https://www.rlg-online.de/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Webseite der Verkehrsgesellschaft Ruhr-Lippe</strong></a></p><p><a href=\"https://www.dbregiobus-nrw.de/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Webseite der DB Westfalenbus</strong></a></p>"
+    },
+    "kontakt": {
+      "title": "Kontakt",
+      "description": "<p>Haben Sie weitere Fragen zur Anfahrt mit öffentlichen Verkehrsmitteln?</p><p>Die „Schlaue Nummer für Bus und Bahn“<br /><strong>08006 504030</strong> (kostenlos) gibt gern Auskünfte zum Fahrplanangebot.</p>"
+    },
+    "mit-dem-auto": {
+      "title": "Mit dem Auto",
+      "description": "<p><strong>A44 aus Richtung Dortmund oder Kassel:</strong> Verlassen Sie die A44 über die Ausfahrt Nr. 56 in Richtung Soest (Siehe Ausfahrt Nr. 56).</p><p><strong>A1 aus Richtung Köln oder Bremen:</strong> Verlassen Sie die A1 an Ausfahrt Nr. 84 und fahren Sie die A44 in Richtung Kassel bis Ausfahrt Nr. 56 nach Soest (Siehe Ausfahrt Nr. 56).</p><p><strong>A2 aus Richtung Oberhausen:</strong> Am Kamener Kreuz fahren Sie auf die A1 in Richtung Köln. Verlassen Sie die A1 an Ausfahrt Nr. 84 und fahren Sie die A44 in Richtung Kassel bis Soest Ausfahrt Nr. 56 (Siehe Ausfahrt Nr. 56).</p><p><strong>Ausfahrt A44 Nr. 56:</strong><br />Biegen Sie auf die B 229 in Richtung Soest ab und folgen Sie der Arnsberger Straße für ca. 1,2 km. Verlassen Sie die Arnsberger Straße an der dritten Ampel durch Abbiegen nach links in den Dasselwall. Folgen Sie ab hier den Hinweisschildern des Soester Parkleitsystems.</p>"
+    },
+    "parken": {
+      "title": "Parken",
+      "description": "<p>Zum Soester Weihnachtsmarkt stehen an folgenden Stellen Veranstaltungs-Parkplätze für PKW zur Verfügung:</p><ul><li>Parkplatz „Schwarzer Weg“ (Schwarzer Weg)</li><li>Parkplatz „Bahnhof Nord“ (Werkstraße)</li><li>Parkplatz „Stadthalle“ (Dasselwall)</li><li>Parkplatz „Georg-Plange-Platz“ (Thomätor)</li></ul>"
+    },
+    "weitere-parkplaetze": {
+      "title": "Weitere Parkplätze",
+      "description": "<p>Weitere Parkplätze (nicht gesondert ausgeschildert, bitte Parkbedingungen und Parkgebühren vor Ort beachten):</p><ul><li>Parkplatz „Am Großen Teich“ (Wiesenstraße)</li><li>Parkplatz „City Center“ (Hammer Weg)</li><li>Parkplatz „Grandweg“ (Grandweg)</li><li>Parkplatz „Grandwegertor“ (Immermannwall)</li><li>Parkplatz „Jakobitor“ (Freiligrathwall)</li><li>Parkplatz „Kohlbrink“ (Kohlbrink)</li><li>Parkplatz „Kreishaus“ (Osthofen-Thomä-Wallstraße)</li><li>Parkplatz „Nöttentor“ (Aldegreverwall)</li><li>Parkplatz „Osthofentor“ (Walburger-Osthofen-Wallstraße)</li><li>Parkplatz „Reitbahn“ (Dasselwall)</li><li>Parkplatz „Thomätor“ (Thomästraße)</li></ul>"
+    },
+    "behindertenparkplaetze": {
+      "title": "Behindertenparkplätze",
+      "description": "<p>Während der Zeit des Weihnachtsmarktes werden in unmittelbarer Nähe zum Veranstaltungsgelände Parkplätze für Schwerbehinderte in der Hospitalgasse neben dem Petrikirchhof Süd eingerichtet.</p>"
+    },
+    "parken-fuer-reisebus": {
+      "title": "Parken für Reisebusse",
+      "description": "<p>Gesonderte Parkplätze für Reisebusse stehen an folgenden Stellen zur Verfügung:</p><ul><li>Busparkplatz „Osthofentor“ (Walburger-Osthofen-Wallstraße gegenüber des Marienkrankenhauses)</li><li>Busparkplatz „Georg-Plange-Platz“ (Thomätor)</li><li>Busparkplatz „Stadthalle“ (Dasselwall)</li></ul><p>Bitte haben Sie Verständnis, dass der Busparkplatz „Am Großen Teich“ während der Zeit des Soester Weihnachtsmarktes nicht zum Dauerparken von Bussen genutzt werden kann. Die Busstreifen sind lediglich für den kurzfristigen Ein- und Ausstieg von Busgruppen gedacht. Der Parkraum wird ordnungsdienstlich überwacht.</p><p>Weitere Hinweise für die Anreise von Busreiseveranstaltern finden Sie <a href=\"https://www.so-ist-soest.de/de/veranstaltungen/winter/weihnachtsmarkt/sonderinfos.php#anchor_c4e4e129_Sie-haben-Fragen\" target=\"_blank\" rel=\"noopener noreferrer\">hier</a>.</p>"
+    },
+    "oeffnungszeiten-der-parkhaeuser": {
+      "title": "Öffnungszeiten der Parkhäuser",
+      "description": "<p><strong>Parkhaus Leckgadum</strong><br>Dominikanerstraße 5<br>Mo – Do: 8.00 – 20.30 Uhr<br>Fr – Sa: 8.00 – 22.00 Uhr<br>So: 10.30 – 20.30 Uhr<p><strong>Parkhaus Brüdertor</strong><br>Brüder-Walburger-Wallstraße 5<br>Mo – Do: 8.00 – 20.30 Uhr<br>Fr – Sa: 8.00 – 22.00 Uhr<br>So: 10.30 – 20.30 Uhr<p><strong>Parkhaus Isenacker (Rewe-Parkhaus)</strong><br>Ulricherstraße 4<br>Werktags von 6:15 - 20:15 Uhr für die Einfahrt geöffnet, die Ausfahrt ist über die Ulricherstraße 24 Stunden möglich Sonntags ist das Parkhaus ab 10:00 Uhr bis Montagabend 20:15 24 Stunden geöffnet.<p><strong>City Parkhaus</strong><br>Höggenstraße 8<br>Mo – Do: 8.00 – 20.30 Uhr<br>Fr – Sa: 8.00 – 22.00 Uhr<br>So: 10.30 – 20.30 Uhr<p><strong>Kress-Parkhaus</strong><br>Waisenhausstraße 11<br>Mo – So: 8.00 – 20.30 Uhr<p>Angaben ohne Gewähr. Bitte informieren Sie sich vor Ort über etwaige kurzfristige Änderungen."
+    }
+  },
+  "disclaimer": {
+    "title": "Hinweis",
+    "text": "Die Stadt Soest übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der abgebildeten Daten."
+  }
+}

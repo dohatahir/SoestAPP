@@ -1,0 +1,162 @@
+<div class="grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    <p-card>
+      <ng-template pTemplate="title">
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-xl">Gruppen-Kategorien</span>
+          <p-button
+            *urboCmsUiHasPermission="Permission.CategoryWrite"
+            icon="pi pi-plus"
+            (onClick)="showDialogForNewGroupCategory()"
+            class="p-mt-2"
+            severity="primary"></p-button>
+        </div>
+      </ng-template>
+      <p-accordion [multiple]="true">
+        @for (groupCategory of groupCategories; track groupCategory.id) {
+          <p-accordion-panel [value]="groupCategory.id">
+            <p-accordion-header>
+              <div
+                class="flex justify-between items-center w-full"
+                (drop)="onDrop($event, groupCategory.id!)"
+                (dragover)="allowDrop($event)">
+                <span>{{ groupCategory.title.de }}</span>
+                <div class="flex gap-1">
+                  @if (!isFirstGroupCategory(groupCategory)) {
+                    <p-button
+                      *urboCmsUiHasPermission="Permission.CategoryWrite"
+                      icon="pi pi-chevron-up"
+                      (onClick)="moveGroupCategoryUp($event, groupCategory)"
+                      class="p-button-secondary">
+                    </p-button>
+                  }
+                  @if (!isLastGroupCategory(groupCategory)) {
+                    <p-button
+                      *urboCmsUiHasPermission="Permission.CategoryWrite"
+                      icon="pi pi-chevron-down"
+                      (onClick)="moveGroupCategoryDown($event, groupCategory)"
+                      class="p-button-secondary">
+                    </p-button>
+                  }
+                  <p-button
+                    *urboCmsUiHasPermission="Permission.CategoryWrite"
+                    icon="pi pi-pencil"
+                    (onClick)="editGroupCategory($event, groupCategory)"
+                    class="p-button-secondary">
+                  </p-button>
+
+                  <p-button
+                    class="mr-2"
+                    severity="primary"
+                    icon="pi pi-save"
+                    *urboCmsUiHasPermission="Permission.CategoryWrite"
+                    (onClick)="onSave($event, groupCategory)">
+                  </p-button>
+
+                  <p-button
+                    class="mr-2"
+                    severity="danger"
+                    icon="pi pi-trash"
+                    *urboCmsUiHasPermission="Permission.CategoryDelete"
+                    (onClick)="confirmDeleteGroupCategory($event, groupCategory.id!)">
+                  </p-button>
+                </div>
+              </div>
+            </p-accordion-header>
+
+            <p-accordion-content>
+              <div
+                *urboCmsUiHasPermission="Permission.CategoryWrite"
+                (drop)="onDrop($event, groupCategory.id!)"
+                (dragover)="allowDrop($event)"
+                style="min-height: 50px; border: 1px dashed #ccc"
+                class="p-d-flex p-flex-wrap p-ai-center p-jc-start p-p-2">
+                @for (
+                  category of groupedCategories[groupCategory.id!];
+                  track $index;
+                  let i = $index
+                ) {
+                  <div
+                    draggable="true"
+                    (dragstart)="onDragStart($event, category, groupCategory.id!)"
+                    (dragend)="onDragEnd()"
+                    (dragover)="onDragOver($event, groupCategory.id!, i)"
+                    class="p-2 draggable-item">
+                    <p-chip [label]="category.title.de"></p-chip>
+                  </div>
+                }
+              </div>
+
+              <div class="mt-4">
+                <label [for]="'icons_' + groupCategory.id" class="block font-medium mb-1">
+                  Icon
+                </label>
+                <urbo-cms-pois-file-upload
+                  [currentFilename]="groupCategory.iconFilename"
+                  (fileSelected)="handleFileSelected($event)"
+                  class="w-full"></urbo-cms-pois-file-upload>
+              </div>
+
+              <div class="mt-4">
+                <label [for]="'theme_colors_' + groupCategory.id" class="block font-medium mb-1">
+                  Farbschema auswählen
+                </label>
+                <p-select
+                  [id]="'theme_colors_' + groupCategory.id"
+                  [name]="'theme_colors_' + groupCategory.id"
+                  [options]="config.colorPairs"
+                  [(ngModel)]="groupCategory.colors"
+                  placeholder="Wähle ein Farbschema"
+                  appendTo="body"
+                  class="w-full">
+                  <ng-template let-item pTemplate="item">
+                    <div class="flex items-center gap-2">
+                      <div
+                        [style.backgroundColor]="item.value.lightThemeHexColor"
+                        class="w-5 h-5 border border-gray-300"></div>
+                      <div
+                        [style.backgroundColor]="item.value.darkThemeHexColor"
+                        class="w-5 h-5 border border-gray-300"></div>
+                      <span>{{ item.label }}</span>
+                    </div>
+                  </ng-template>
+                </p-select>
+
+                @if (groupCategory.colors) {
+                  <div class="pt-2">
+                    <span class="block font-medium mb-1">Ausgewähltes Farbschema:</span>
+                    <div class="flex items-center gap-2">
+                      <div
+                        [style.backgroundColor]="groupCategory.colors.lightThemeHexColor"
+                        class="w-5 h-5 border border-gray-300"></div>
+                      <span>Heller Modus</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                      <div
+                        [style.backgroundColor]="groupCategory.colors.darkThemeHexColor"
+                        class="w-5 h-5 border border-gray-300"></div>
+                      <span>Dunkler Modus</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </p-accordion-content>
+          </p-accordion-panel>
+        }
+      </p-accordion>
+      <p-confirmDialog key="deleteGroupCategory"></p-confirmDialog>
+    </p-card>
+  </div>
+  <div class="col-span-12 md:col-span-4">
+    <urbo-cms-pois-ungrouped-categories
+      [groupedCategories]="groupedCategories"
+      (categoryUpdated)="onCategoryUpdated()"></urbo-cms-pois-ungrouped-categories>
+  </div>
+</div>
+
+<urbo-cms-pois-poi-new-category-group
+  (created)="loadContent()"
+  (updated)="loadContent()"
+  [nextSortOrder]="groupCategories.length"
+  [groupCategoryToEdit]="groupCategoryToEdit">
+</urbo-cms-pois-poi-new-category-group>

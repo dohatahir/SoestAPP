@@ -1,0 +1,10 @@
+<lib-content-card
+  *transloco="let t; scope: 'feature_funfair'"
+  [title]="t('feature_funfair.info_card.title')"
+  [contentId]="'funfair-info'"
+  [imageUrl]="
+    `assets/feature-funfair/images/info-card-icon-thumbnail-${darkModeActive ? 'dark' : 'light'}.png`
+  "
+  [route]="['./', baseRoutingPath]"
+  [subtitle]="t('feature_funfair.info_card.text')">
+</lib-content-card>

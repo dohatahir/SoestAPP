@@ -1,0 +1,14 @@
+mode: ContinuousDeployment
+next-version: 1.0.0
+assembly-versioning-scheme: None
+assembly-file-versioning-format: '{Major}.{Minor}.{Patch}.{CommitsSinceVersionSource}'
+assembly-informational-format: '{Major}.{Minor}.{Patch}-{CommitsSinceVersionSource}'
+branches:
+  '*':
+    regex: '.*'
+    label: ''
+    increment: Patch
+    is-release-branch: true
+ignore:
+  sha: [ ]
+merge-message-formats: { }

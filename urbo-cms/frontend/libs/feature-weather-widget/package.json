@@ -1,0 +1,21 @@
+{
+  "name": "@sw-code/urbo-cms-feature-weather-widget",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@angular/forms": "catalog:",
+    "primeng": "catalog:",
+    "rxjs": "catalog:",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@maplibre/ngx-maplibre-gl": "catalog:",
+    "maplibre-gl": "catalog:",
+    "@sw-code/urbo-cms-weather-api": "file:../weather-api"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-weather-widget"
+  }
+}

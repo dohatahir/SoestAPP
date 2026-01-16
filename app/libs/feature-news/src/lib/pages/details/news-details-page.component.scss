@@ -1,0 +1,80 @@
+ion-grid {
+  padding: var(--spacing-small) 0;
+}
+
+button {
+  background: unset;
+  color: unset;
+}
+
+* {
+  color: var(--Main-Foreground);
+}
+
+.secondary-color,
+.secondary-color * {
+  color: var(--Secondary-Foreground);
+}
+
+ion-content {
+  position: relative;
+  height: 100vh;
+  --padding-start: var(--spacing-minor);
+  --padding-end: var(--spacing-minor);
+  --padding-bottom: var(--spacing-medium);
+  --padding-top: var(--spacing-medium);
+  box-sizing: border-box;
+}
+
+.module-header {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sub-header {
+  color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+  font-size: 0.9375rem;
+}
+
+.image-sub-content {
+  padding: 0 0.3125rem;
+}
+
+.image-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--Main-Foreground, rgba(0, 0, 0, 0.85));
+  font-size: var(--text-size-body);
+  font-weight: 400;
+  hyphens: auto;
+}
+
+.image-copyright-holder {
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  align-self: stretch;
+  color: var(--Secondary-Foreground);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.image-source {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  align-self: stretch;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.source {
+  font-size: 0.9375rem;
+}
+
+.more-section {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}

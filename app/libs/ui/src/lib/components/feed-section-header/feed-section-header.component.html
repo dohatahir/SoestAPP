@@ -1,0 +1,40 @@
+<div class="header-row">
+  @if (iconName) {
+    <lib-general-icon [isFilled]="true" [name]="iconName" [size]="iconSize" [color]="iconColor">
+    </lib-general-icon>
+  }
+  <h2 *transloco="let t">
+    {{ isValidTranslationKey(titleKey) ? t(titleKey) : titleKey }}
+  </h2>
+  @if (showButton) {
+    @if (buttonHref) {
+      <lib-custom-horizontal-button
+        class="header-button exclude-view-transition"
+        [buttonType]="'link'"
+        [title]="buttonTitle"
+        [endIcon]="buttonEndIcon"
+        [colorScheme]="buttonColorScheme"
+        [buttonHref]="buttonHref"
+        [fullWidth]="false">
+      </lib-custom-horizontal-button>
+    } @else {
+      <lib-custom-horizontal-button
+        class="header-button exclude-view-transition"
+        [buttonType]="'button'"
+        [title]="buttonTitle"
+        [endIcon]="buttonEndIcon"
+        [colorScheme]="buttonColorScheme"
+        (buttonClick)="buttonClick.emit()"
+        [fullWidth]="false">
+      </lib-custom-horizontal-button>
+    }
+  }
+</div>
+
+@if (descriptionKey) {
+  <div class="description-row">
+    <span *transloco="let t" class="header-description">
+      {{ isValidTranslationKey(descriptionKey) ? t(descriptionKey) : descriptionKey }}
+    </span>
+  </div>
+}

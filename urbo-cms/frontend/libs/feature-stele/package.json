@@ -1,0 +1,23 @@
+{
+  "name": "@sw-code/urbo-cms-feature-stele",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@angular/core": "catalog:",
+    "@angular/common": "catalog:",
+    "@angular/cdk": "catalog:",
+    "rxjs": "catalog:",
+    "primeng": "catalog:",
+    "@angular/forms": "catalog:",
+    "@angular/router": "catalog:",
+    "@sw-code/urbo-cms-stele-api": ":workspace",
+    "@sw-code/urbo-cms-stele-search-api": "file:../stele-search-api"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-stele"
+  }
+}

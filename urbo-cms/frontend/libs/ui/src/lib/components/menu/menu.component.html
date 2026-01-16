@@ -1,0 +1,9 @@
+<ul class="layout-menu">
+  @for (item of model; track $index; let i = $index) {
+    @if (!item.separator) {
+      <li [index]="i" [item]="item" [root]="true" urbo-cms-ui-menuitem></li>
+    } @else if (item.separator) {
+      <li class="menu-separator"></li>
+    }
+  }
+</ul>

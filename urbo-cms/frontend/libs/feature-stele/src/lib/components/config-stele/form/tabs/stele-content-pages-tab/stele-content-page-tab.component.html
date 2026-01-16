@@ -1,0 +1,189 @@
+<div class="flex flex-col gap-4 p-2">
+  <div class="flex justify-between items-center">
+    <h2 class="text-sm font-medium">Inhaltsseiten</h2>
+    <p-button icon="pi pi-plus" label="Seite hinzufügen" (onClick)="addPage()"> </p-button>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    @for (page of config.contentPages; track $index; let i = $index) {
+      <div class="border border-gray-200 dark:border-gray-700 rounded-md p-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold">Seite {{ i + 1 }}</span>
+
+            <select
+              class="p-inputtext text-sm"
+              [ngModel]="page.type"
+              (ngModelChange)="onTypeChange(i, $event)">
+              @for (t of contentPageTypes; track t) {
+                <option [ngValue]="t">
+                  {{ contentPageTypeLabels[t] }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <p-button
+              icon="pi pi-arrow-up"
+              class="p-button-text"
+              (onClick)="movePageUp(i)"
+              [disabled]="i === 0">
+            </p-button>
+            <p-button
+              icon="pi pi-arrow-down"
+              class="p-button-text"
+              (onClick)="movePageDown(i)"
+              [disabled]="i === config.contentPages.length - 1">
+            </p-button>
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              class="p-button-text"
+              (onClick)="removePage(i)">
+            </p-button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          @for (t of page.pageTranslations; track t; let ti = $index) {
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+              <div class="md:col-span-2">
+                <div class="text-xs text-gray-500">Sprache</div>
+                <div class="text-sm font-medium">
+                  {{ t.language }}
+                </div>
+              </div>
+
+              <div class="md:col-span-4">
+                <div class="text-xs text-gray-500">Titel</div>
+                <div class="text-sm truncate" [ngClass]="{ 'text-red-600': isTitleInvalid(t) }">
+                  {{ t.title || '—' }}
+                </div>
+
+                @if (isTitleInvalid(t)) {
+                  <div class="text-xs text-red-500 mt-1">Titel ist erforderlich.</div>
+                }
+              </div>
+
+              <div class="md:col-span-5">
+                <div class="text-xs text-gray-500">Beschreibung</div>
+                <div class="text-sm truncate" [ngClass]="{ 'text-red-600': isHtmlInvalid(t) }">
+                  {{ getTeaser(t) || '—' }}
+                </div>
+
+                @if (isHtmlInvalid(t)) {
+                  <div class="text-xs text-red-500 mt-1">Inhalt ist erforderlich.</div>
+                }
+              </div>
+
+              <div class="md:col-span-1 flex items-center justify-end gap-1">
+                <p-button
+                  icon="pi pi-pencil"
+                  class="p-button-text"
+                  label="Bearbeiten"
+                  (onClick)="openTranslationEditor(i, ti)">
+                </p-button>
+
+                <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  class="p-button-text"
+                  (onClick)="removeTranslation(i, ti)">
+                </p-button>
+              </div>
+            </div>
+          }
+
+          @if (hasNoTranslations(page)) {
+            <div class="text-xs text-red-500">Mindestens eine Übersetzung ist erforderlich.</div>
+          }
+
+          <div>
+            <p-button
+              icon="pi pi-plus"
+              class="p-button-text"
+              label="Übersetzung hinzufügen"
+              (onClick)="addTranslation(i)"
+              [disabled]="isAddTranslationDisabled(page)">
+            </p-button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (config.contentPages.length === 0) {
+      <div class="text-sm text-gray-500">Noch keine Inhaltsseiten hinzugefügt.</div>
+
+      @if (submitted) {
+        <div class="text-sm text-red-500 mt-1">Mindestens eine Inhaltsseite ist erforderlich.</div>
+      }
+    }
+  </div>
+</div>
+
+<p-dialog
+  header="Übersetzung bearbeiten"
+  [(visible)]="translationDialogVisible"
+  [modal]="true"
+  [style]="{ width: '70vw', maxWidth: '900px' }"
+  [contentStyle]="{ 'max-height': '70vh', overflow: 'auto' }"
+  (onHide)="closeTranslationDialog()">
+  @if (editingTranslation) {
+    <div class="flex flex-col gap-3">
+      <div>
+        <label for="translation-language" class="text-xs text-gray-500 mb-1 block">Sprache</label>
+        <select
+          name="translation-language"
+          class="w-full p-inputtext"
+          [(ngModel)]="editingTranslation.language">
+          @if (editingPageIndex !== null && editingTranslationIndex !== null) {
+            @for (l of languages; track l) {
+              <option
+                [ngValue]="l"
+                [disabled]="
+                  isLanguageOptionDisabled(
+                    config.contentPages[editingPageIndex],
+                    editingTranslationIndex,
+                    l
+                  )
+                ">
+                {{ l }}
+              </option>
+            }
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="translation-title" class="text-xs text-gray-500 mb-1 block">Titel</label>
+        <input
+          name="translation-title"
+          type="text"
+          pInputText
+          class="w-full"
+          [(ngModel)]="editingTranslation.title"
+          translate="no" />
+      </div>
+
+      <div>
+        <label for="content-html" class="text-xs text-gray-500 mb-1 block">Inhalt (HTML)</label>
+        <div translate="no">
+          <p-editor
+            name="content-html"
+            [(ngModel)]="editingTranslation.contentHtml"
+            [style]="{ height: '300px' }">
+          </p-editor>
+        </div>
+      </div>
+    </div>
+  }
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-end gap-2">
+      <p-button label="Abbrechen" class="p-button-text" (onClick)="closeTranslationDialog()">
+      </p-button>
+      <p-button label="Speichern" icon="pi pi-check" (onClick)="saveTranslation()"> </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

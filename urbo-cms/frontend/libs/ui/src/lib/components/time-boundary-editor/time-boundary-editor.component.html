@@ -1,0 +1,106 @@
+<div class="time-boundary-editor">
+  <div class="entry-row">
+    @if (withDate) {
+      <div class="field">
+        <div>Datum</div>
+        <p-datepicker
+          [(ngModel)]="model.date"
+          dateFormat="dd.mm.yy"
+          placeholder="Datum wählen"
+          appendTo="body"
+          [minDate]="today"
+          (ngModelChange)="onDateChange()">
+        </p-datepicker>
+      </div>
+    }
+
+    @if (withStatus) {
+      <div class="field">
+        @if (withDescription) {
+          <div>Status</div>
+        }
+        <p-selectButton
+          [options]="statusOptions"
+          [(ngModel)]="model.closed"
+          (onChange)="onStatusChange($event)">
+        </p-selectButton>
+      </div>
+    }
+  </div>
+
+  @if (!isClosed()) {
+    <div class="checkbox">
+      <input
+        type="checkbox"
+        [checked]="getStatus()"
+        (change)="onAllDayChange($event)"
+        id="allDay" />
+      <label for="allDay">Ganztägig geöffnet</label>
+    </div>
+  }
+
+  @if (!getStatus()) {
+    <div class="entry-row">
+      <div class="checkbox">
+        <input
+          type="checkbox"
+          [checked]="isStartTimeSet()"
+          (change)="setBoundaryTime('start', $event)"
+          id="startBoundary" />
+        <label for="startBoundary">Tagesbeginn (00:00)</label>
+      </div>
+      <div class="checkbox">
+        <input
+          type="checkbox"
+          [checked]="isEndTimeSet()"
+          (change)="setBoundaryTime('end', $event)"
+          id="endBoundary" />
+        <label for="endBoundary">Tagesende (23:59)</label>
+      </div>
+    </div>
+  }
+
+  @if (!getStatus()) {
+    <div class="entry-row">
+      <div class="field" [style.visibility]="isStartTimeSet() ? 'hidden' : 'visible'">
+        <div>Von</div>
+        <p-datepicker
+          [(ngModel)]="model.from"
+          timeOnly="true"
+          hourFormat="24"
+          placeholder="Von"
+          appendTo="body">
+        </p-datepicker>
+      </div>
+      <div class="field" [style.visibility]="isEndTimeSet() ? 'hidden' : 'visible'">
+        <div>Bis</div>
+        <p-datepicker
+          [(ngModel)]="model.to"
+          timeOnly="true"
+          hourFormat="24"
+          placeholder="Bis"
+          appendTo="body">
+        </p-datepicker>
+      </div>
+    </div>
+  }
+
+  @if (withDescription) {
+    <div class="entry-row">
+      <div class="field">
+        <div>Beschreibung (Deutsch)</div>
+        <input
+          pInputText
+          [(ngModel)]="model.descriptionDe"
+          placeholder="Beschreibung auf Deutsch" />
+      </div>
+      <div class="field">
+        <div>Beschreibung (Englisch)</div>
+        <input
+          pInputText
+          [(ngModel)]="model.descriptionEn"
+          placeholder="Beschreibung auf Englisch" />
+      </div>
+    </div>
+  }
+</div>

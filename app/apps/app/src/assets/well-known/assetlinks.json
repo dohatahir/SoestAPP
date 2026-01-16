@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.soest.urbo.app",
+      "sha256_cert_fingerprints": [
+        "D0:3A:47:4A:73:8C:94:17:2D:57:AA:0D:A5:B5:D4:7A:14:33:EE:8E:84:71:91:59:3E:83:E4:A2:A7:68:A4:5C",
+        "7A:96:28:CA:A0:64:D9:AA:3C:EB:BC:CB:6C:C8:EF:05:D2:EC:FE:67:64:AF:04:3F:9E:C9:5E:54:D3:0D:03:A2"
+      ]
+    }
+  }
+]

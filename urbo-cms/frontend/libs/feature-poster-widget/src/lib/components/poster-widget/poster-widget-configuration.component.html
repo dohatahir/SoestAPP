@@ -1,0 +1,111 @@
+<div class="p-4 flex flex-col gap-4 text-gray-900 dark:text-gray-100" [formGroup]="configForm">
+  <section class="flex flex-col gap-2">
+    <h3 class="text-lg font-semibold">Aushänge-Widget konfigurieren</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Dateien hochladen und die Reihenfolge festlegen.
+    </p>
+  </section>
+
+  <div>
+    <label for="title" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+      >Titel</label
+    >
+    <input
+      id="title"
+      type="text"
+      class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+      formControlName="title" />
+    @if (
+      configForm.get('title')?.invalid &&
+      (configForm.get('title')?.dirty || configForm.get('title')?.touched)
+    ) {
+      <p class="mt-1 text-xs text-red-500">Bitte einen Titel angeben.</p>
+    }
+  </div>
+
+  <lib-media-list-picker
+    label="Dateien"
+    [items]="items"
+    chooseLabel="Datei hinzufügen"
+    helperText="PDF, JPG/JPEG, PNG, GIF, MP4, MOV"
+    [maxFileSize]="maxFileSize"
+    [accept]="accept"
+    (add)="onAdd($event)"
+    (remove)="onRemove($event)">
+  </lib-media-list-picker>
+
+  @if (uploadInProgress) {
+    <div class="text-xs text-gray-500 dark:text-gray-400">Upload läuft …</div>
+  }
+
+  <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="text-sm font-medium">Sortierung</h3>
+      <span class="text-xs text-gray-500"
+        >Klicken zum Selektieren, dann Buttons oder Drag&Drop</span
+      >
+    </div>
+
+    @if (items.length) {
+      <p-orderList
+        [value]="items"
+        [dragdrop]="!isEditing"
+        [metaKeySelection]="false"
+        dataKey="url"
+        [(selection)]="selectedItems"
+        [listStyle]="{ height: '220px' }"
+        (onReorder)="onItemsReordered($event.value)">
+        <ng-template pTemplate="item" let-item let-index="index">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-500 shrink-0">{{ index + 1 }}.</span>
+
+              @if (editingUrl === item.url) {
+                <input
+                  type="text"
+                  class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-500"
+                  [value]="editValue"
+                  (input)="onEditInput($event)"
+                  (mousedown)="$event.stopPropagation()"
+                  (click)="$event.stopPropagation()"
+                  (keydown)="$event.stopPropagation()"
+                  (keydown.enter)="commitEdit()"
+                  (keydown.escape)="cancelEdit()"
+                  (blur)="commitEdit()"
+                  placeholder="Anzeigename" />
+              } @else {
+                <span class="text-sm font-medium truncate">
+                  {{ item.name || item.originalFilename || item.filename }}
+                </span>
+              }
+
+              @if (editingUrl !== item.url) {
+                <p-button
+                  class="p-button-text p-button-sm shrink-0"
+                  icon="pi pi-pencil"
+                  (onClick)="startEdit(item)"
+                  title="Name bearbeiten"
+                  aria-label="Name bearbeiten">
+                </p-button>
+              }
+            </div>
+
+            <div class="text-[11px] text-gray-500 truncate">{{ item.type }}</div>
+          </div>
+        </ng-template>
+      </p-orderList>
+    } @else {
+      <div
+        class="h-28 border border-dashed border-gray-300 dark:border-gray-700 rounded-md flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+        Bitte zuerst Dateien hinzufügen.
+      </div>
+    }
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <p-button
+      label="Speichern"
+      (onClick)="confirmConfiguration()"
+      [disabled]="configForm.invalid"></p-button>
+  </div>
+</div>

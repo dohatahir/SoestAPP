@@ -1,0 +1,13 @@
+<urbo-cms-ui-table
+  [data]="feedbackSubmissions"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [visibleSearch]="false"
+  [lazy]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (pageChange)="onPage($event)"
+  (sortChange)="onSort($event)"
+  (view)="showSubmissionDetails($event)"
+  [viewPermission]="Permission.FeedbackSubmissionRead"></urbo-cms-ui-table>

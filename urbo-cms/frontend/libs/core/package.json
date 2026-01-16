@@ -1,0 +1,20 @@
+{
+  "name": "@sw-code/urbo-cms-core",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-backend-api": ":workspace",
+    "@angular/core": "catalog:",
+    "@angular/common": "catalog:",
+    "keycloak-angular": "catalog:",
+    "keycloak-js": "catalog:",
+    "primeng": "catalog:",
+    "@angular/router": "catalog:",
+    "rxjs": "catalog:"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/core"
+  }
+}

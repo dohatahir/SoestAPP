@@ -1,0 +1,67 @@
+<div class="settings-section-container">
+  <lib-feed-section-header
+    *transloco="let t"
+    [titleKey]="title"
+    [type]="'primary'"
+    [showButton]="!isLoading && items.length > 0"
+    [buttonTitle]="
+      isAnyItemSelected()
+        ? t('ui.custom-settings-list.deactivate_all')
+        : t('ui.custom-settings-list.activate_all')
+    "
+    [buttonEndIcon]="isAnyItemSelected() ? 'playlist_remove' : 'done_all'"
+    [buttonColorScheme]="customButtonColorScheme.strong"
+    [descriptionKey]="categoryText"
+    (buttonClick)="toggleAllSettings()">
+  </lib-feed-section-header>
+
+  <div *transloco="let t" class="category-list-container">
+    @if (isLoading) {
+      <div class="loading-container">
+        @for (item of [].constructor(skeletonCount); track $index) {
+          <div class="category-item-skeleton">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-checkbox"></div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (!isLoading && items.length > 0) {
+      <div class="categories-container">
+        @for (item of items; track item.id || item.name; let last = $last) {
+          <button
+            class="category-item"
+            [class.category-item--selected]="item.id ? settings[item.id] : settings[item.name]"
+            [class.category-item--not-selected]="
+              !(item.id ? settings[item.id] : settings[item.name])
+            "
+            (click)="switchCheckbox(item)">
+            <div class="category-content">
+              <span
+                class="category-name"
+                [class.category-name--selected]="item.id ? settings[item.id] : settings[item.name]"
+                [class.category-name--not-selected]="
+                  !(item.id ? settings[item.id] : settings[item.name])
+                ">
+                {{ item.name }}
+              </span>
+
+              <div class="category-indicator">
+                @if (item.id ? settings[item.id] : settings[item.name]) {
+                  <lib-general-icon name="check"></lib-general-icon>
+                }
+              </div>
+            </div>
+          </button>
+        }
+      </div>
+    }
+
+    @if (!isLoading && items.length === 0) {
+      <div class="empty-state">
+        {{ t('ui.custom-settings-list.no_items') }}
+      </div>
+    }
+  </div>
+</div>

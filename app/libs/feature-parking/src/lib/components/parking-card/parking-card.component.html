@@ -1,0 +1,61 @@
+<a
+  (click)="navigateToParkingDetailsPage()"
+  (keydown.enter)="navigateToParkingDetailsPage()"
+  tabindex="0">
+  <ion-card *transloco="let t" class="default-card default-card-adjusted default-shadow">
+    <ion-grid class="card-content-adjusted">
+      <div class="header-adjusted">
+        <ion-row class="header-top">
+          <ion-card-title
+            [ngClass]="{
+              'header-content-adjusted': parkingArea.distance && fromMap,
+              'header-content': parkingArea.distance && !fromMap,
+              'ion-card-title-adjusted': useAdjustedHeaderTopClasses,
+            }">
+            <h3>{{ parkingArea.area.displayName }}</h3>
+          </ion-card-title>
+          @if (parkingArea.distance) {
+            <ion-card-subtitle
+              [ngClass]="{
+                'ion-card-subtitle-adjusted': useAdjustedHeaderTopClasses,
+              }">
+              {{
+                t(parkingArea.distance | unitTranslation, {
+                  value: parkingArea.distance | distanceFormat,
+                })
+              }}
+            </ion-card-subtitle>
+          }
+        </ion-row>
+      </div>
+
+      <div class="flex-row justify-content-end gap-minor">
+        <lib-custom-selectable-icon-text-button
+          (selectedChange)="toggleFavorite($event)"
+          [applySelectionStyle]="true"
+          [selected]="isFavoriteParking"
+          [text]="t('feature_parking.dashboard.favorite')"
+          icon="favorite_border"></lib-custom-selectable-icon-text-button>
+        <lib-custom-selectable-icon-text-button
+          (selectedChange)="openNavigation($event)"
+          [applySelectionStyle]="true"
+          [selected]="false"
+          [text]="t('feature_parking.dashboard.navigate')"
+          icon="directions"></lib-custom-selectable-icon-text-button>
+        <lib-custom-selectable-icon-text-button
+          (selectedChange)="navigateToParkingDetailsPage()"
+          [applySelectionStyle]="true"
+          [selected]="false"
+          [text]="t('feature_parking.dashboard.details')"
+          icon="chevron_right"></lib-custom-selectable-icon-text-button>
+      </div>
+      <ion-row>
+        <ion-col>
+          <lib-bottom-section-parking-card
+            [parkingArea]="parkingArea"
+            [isForYouFeed]="false"></lib-bottom-section-parking-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</a>

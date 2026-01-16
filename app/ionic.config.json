@@ -1,0 +1,13 @@
+{
+  "defaultProject": "app",
+  "projects": {
+    "app": {
+      "name": "urbo-app",
+      "integrations": {
+        "capacitor": {}
+      },
+      "root": "apps/app",
+      "type": "angular"
+    }
+  }
+}

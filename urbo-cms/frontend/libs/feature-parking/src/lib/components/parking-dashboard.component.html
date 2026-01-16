@@ -1,0 +1,14 @@
+@if (parkingAreas) {
+  <urbo-cms-ui-table
+    [data]="parkingAreas"
+    [columns]="cols"
+    [paginator]="true"
+    [rows]="rows"
+    [totalRecords]="totalRecords"
+    [lazy]="true"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    (pageChange)="onPage($event)"
+    (view)="showParkingDetails($event)"
+    [visibleSearch]="false"
+    (sortChange)="onSort($event)"></urbo-cms-ui-table>
+}

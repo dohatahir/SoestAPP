@@ -1,0 +1,52 @@
+<ng-template #buttonTemplate>
+  <button
+    (click)="buttonClick.emit()"
+    type="button"
+    class="custom-button"
+    [ngClass]="getButtonClasses()">
+    <div class="start-button">
+      @if (startIcon) {
+        @if (isBlobUrl(startIcon)) {
+          <img [src]="startIcon" class="iconStart custom-icon" alt="icon" />
+        } @else {
+          <span
+            class="material-symbols-outlined iconStart"
+            [ngClass]="getStartIconClasses()"
+            [ngStyle]="getStartIconStyles()"
+            aria-hidden="true">
+            {{ startIcon }}
+          </span>
+        }
+      }
+    </div>
+  </button>
+</ng-template>
+
+<ng-template #linkTemplate>
+  <a
+    (click)="onLinkClick($event)"
+    class="custom-button"
+    [attr.href]="buttonHref ? buttonHref : null"
+    [ngClass]="getButtonClasses()">
+    <div class="start-button">
+      @if (startIcon) {
+        @if (isBlobUrl(startIcon)) {
+          <img [src]="startIcon" class="iconStart custom-icon" alt="icon" />
+        } @else {
+          <span
+            class="material-symbols-outlined iconStart"
+            [ngClass]="getStartIconClasses()"
+            [ngStyle]="getStartIconStyles()"
+            aria-hidden="true">
+            {{ startIcon }}
+          </span>
+        }
+      }
+    </div>
+  </a>
+</ng-template>
+
+<ng-container
+  *ngTemplateOutlet="
+    buttonType === customButtonType.link ? linkTemplate : buttonTemplate
+  "></ng-container>

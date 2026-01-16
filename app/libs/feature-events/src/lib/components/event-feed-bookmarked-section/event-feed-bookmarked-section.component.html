@@ -1,0 +1,28 @@
+@if (feedItemsBookmarked && feedItemsBookmarked.length > 0) {
+  <ion-row *transloco="let t" class="flex-list-feed-items">
+    <div class="content-title">
+      {{ t('feature_events.dashboard.bookmarked.title') }}
+    </div>
+    @for (feedItem of feedItemsBookmarked; track feedItem) {
+      <ion-col [size]="12">
+        @if (feedItem.cardComponent) {
+          <ng-container
+            *ngComponentOutlet="
+              feedItem.cardComponent;
+              inputs: { feedItem: feedItem, routerLink: feedItem.id }
+            " />
+        }
+      </ion-col>
+    }
+    @if (!contentLoadingComplete) {
+      <ng-container class="ion-justify-content-center flex-list-feed-items">
+        @for (_ of [].constructor(7); track _; let i = $index) {
+          <ion-col [size]="12">
+            <lib-skeleton-feed-card></lib-skeleton-feed-card>
+          </ion-col>
+        }
+        <lib-new-content-text></lib-new-content-text>
+      </ng-container>
+    }
+  </ion-row>
+}

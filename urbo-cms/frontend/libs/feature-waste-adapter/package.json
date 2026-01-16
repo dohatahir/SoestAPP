@@ -1,0 +1,13 @@
+{
+  "name": "@sw-code/urbo-cms-feature-waste-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-feature-waste": ":workspace",
+    "@sw-code/urbo-cms-backend-api": ":workspace",
+    "@sw-code/urbo-cms-search-api": ":workspace",
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:"
+  },
+  "sideEffects": false
+}

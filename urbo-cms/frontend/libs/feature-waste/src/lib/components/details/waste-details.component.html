@@ -1,0 +1,36 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12">
+    @if (wasteLocation) {
+      <p-card>
+        <table>
+          <thead>
+            <tr>
+              <th class="table-header" colspan="2">Abholegebiet: {{ wasteLocation.street }}</th>
+            </tr>
+          </thead>
+          <tr>
+            <td>Stadt:</td>
+            <td>{{ wasteLocation.city }}</td>
+          </tr>
+          <tr>
+            <td>Straße:</td>
+            <td>{{ wasteLocation.street }}</td>
+          </tr>
+          <tr>
+            <td>Termine:</td>
+            <td>
+              <ul>
+                @for (wasteDate of wasteLocation.wasteDates; track $index) {
+                  <li>
+                    {{ wasteService.formatDate(wasteDate.date) }} :
+                    {{ wasteService.getWasteTypeDescription(wasteDate.wasteType) }}
+                  </li>
+                }
+              </ul>
+            </td>
+          </tr>
+        </table>
+      </p-card>
+    }
+  </div>
+</div>

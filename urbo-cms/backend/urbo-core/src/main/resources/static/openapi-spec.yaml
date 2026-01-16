@@ -1,0 +1,3293 @@
+openapi: 3.0.3
+info:
+  title: OpenAPI definition
+  version: v1.0.0
+servers:
+  - url: 'http://localhost:8080'
+    description: development url
+
+paths:
+
+  /images/{fileName}:
+    get:
+      summary: Redirect to processed image
+      operationId: getImage
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          description: Name of the image file.
+          schema:
+            type: string
+
+        - name: fit
+          in: query
+          required: false
+          description: Resize mode.
+          schema:
+            $ref: '#/components/schemas/ImageFit'
+
+        - name: quality
+          in: query
+          required: false
+          schema:
+            type: integer
+
+        - name: w
+          in: query
+          required: false
+          description: >
+            Target width in pixels. Values are clamped to [1, 4000].
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 4000
+            default: 800
+
+        - name: h
+          in: query
+          required: false
+          description: >
+            Target height in pixels. Values are clamped to [1, 4000].
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 4000
+            default: 600
+
+        - name: format
+          in: query
+          required: false
+          description: Output image format.
+          schema:
+            $ref: '#/components/schemas/ImageFormat'
+
+      responses:
+        "302":
+          description: Redirect to the signed Imgproxy URL
+          headers:
+            Location:
+              description: Signed Imgproxy URL for the processed image
+              schema:
+                type: string
+        "400":
+          description: Bad request
+        "500":
+          description: Internal server error
+
+  /images/{fileName}/metadata:
+    get:
+      summary: Get metadata for a processed image
+      operationId: getImageMetadata
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          description: Name of the image file.
+          schema:
+            type: string
+
+        - name: fit
+          in: query
+          required: false
+          description: Resize mode.
+          schema:
+            $ref: '#/components/schemas/ImageFit'
+
+        - name: quality
+          in: query
+          required: false
+          schema:
+            type: integer
+
+        - name: w
+          in: query
+          required: false
+          description: >
+            Target width in pixels. Values are clamped to [1, 4000].
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 4000
+            default: 800
+
+        - name: h
+          in: query
+          required: false
+          description: >
+            Target height in pixels. Values are clamped to [1, 4000].
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 4000
+            default: 600
+
+        - name: format
+          in: query
+          required: false
+          description: Output image format.
+          schema:
+            $ref: '#/components/schemas/ImageFormat'
+
+      responses:
+        "200":
+          description: Signed Imgproxy URL and effective parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImgproxyUrlResponse"
+        "400":
+          description: Bad request
+        "500":
+          description: Internal server error
+
+  '/v1/parkingAreas':
+    get:
+      tags:
+        - Parking
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ParkingAreaResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/parkingAreas/{id}':
+    get:
+      tags:
+        - Parking
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+        - name: fromDateSpecialOpeningTimes
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParkingAreaResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/parkingAreas/{id}/opening-times':
+    put:
+      tags:
+        - Parking
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateParkingAreaOpeningTimesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParkingAreaResponseDto'
+        '401':
+          description: "Unauthorized Access"
+        '403':
+          description: "Forbidden"
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/parkingAreas/{id}/special-opening-times':
+    put:
+      tags:
+        - Parking
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateParkingAreaSpecialOpeningTimesRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParkingAreaResponseDto'
+        '401':
+          description: "Unauthorized Access"
+        '403':
+          description: "Forbidden"
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/pois':
+    get:
+      tags:
+        - Pois
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+        - name: categoryIds
+          in: query
+          required: false
+          description: Filter POIs by a list of categories
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: type
+          in: query
+          required: false
+          description: Filter POIs by type
+          schema:
+            $ref: '#/components/schemas/PoiType'
+        - name: validFrom
+          in: query
+          required: false
+          description: >
+            Start of a validity window (inclusive). When combined with validTo, returns POIs whose validity overlaps
+            the window [validFrom, validTo]. Overlap semantics: validity.from <= validTo AND (validity.to is null OR
+            validity.to >= validFrom). When provided alone, filters as (validity.to is null OR validity.to >= validFrom).
+          schema:
+            type: string
+            format: date-time
+        - name: validTo
+          in: query
+          required: false
+          description: >
+            End of a validity window (inclusive). When provided alone, filters as validity.from <= validTo. When
+            combined with validFrom, returns POIs whose validity overlaps [validFrom, validTo].
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PoiResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - Pois
+      summary: Delete all POIs
+      description: Delete all POIs.
+      responses:
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/pois/{id}':
+    get:
+      tags:
+        - Pois
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoiResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - Pois
+      summary: Delete a POI
+      description: Delete an existing POI by its ID.
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/citizenServices':
+    get:
+      tags:
+        - CitizenService
+      parameters:
+        - name: tagId
+          in: query
+          required: false
+          description: Optional UUID of the tag to filter citizen services
+          schema:
+            type: string
+            format: uuid
+        - name: withoutTag
+          in: query
+          required: false
+          description: If true, citizen services without a tag will be returned
+          schema:
+            type: boolean
+            nullable: true
+        - name: visible
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - name: favorite
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - in: query
+          name: sourceType
+          schema:
+            type: string
+            enum: [ INTERNAL, EXTERNAL ]
+          required: false
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CitizenServiceResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    post:
+      tags:
+        - CitizenService
+      operationId: createCitizenService
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCitizenServiceDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitizenServiceResponseDto'
+        '401':
+          description: Unauthorized
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/citizenServices/{id}/visibility':
+    patch:
+      tags:
+        - CitizenService
+      operationId: updateCitizenServiceVisibility
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: visible
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        "204":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+  '/v1/citizenServices/{id}/favorite':
+    patch:
+      tags:
+        - CitizenService
+      operationId: updateCitizenServiceFavorite
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: favorite
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/citizen-service-tags':
+    put:
+      tags:
+        - CitizenService
+      operationId: createOrUpdateTag
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTagDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagDto'
+        '401':
+          description: Unauthorized
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/citizen-service-tags/{id}':
+    delete:
+      tags:
+        - CitizenService
+      operationId: deleteTag
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/tags/{tagId}/citizen-services':
+    patch:
+      tags:
+        - CitizenService
+      operationId: updateTagAssignments
+      parameters:
+        - name: tagId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+                format: uuid
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+
+  '/v1/citizenServices/search':
+    get:
+      tags:
+        - CitizenService
+      summary: Search Citizen Services
+      description: Search citizen services by title, description, and URL.
+      parameters:
+        - name: keyword
+          in: query
+          required: false
+          description: keyword to search in citizen services
+          schema:
+            maximum: 200
+            type: string
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CitizenServiceResponseDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/citizenServices/tags':
+    get:
+      tags:
+        - CitizenService
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TagDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/citizenServices/tags/{id}':
+    get:
+      tags:
+        - CitizenService
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/news':
+    get:
+      tags:
+        - News
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+        - $ref: '#/components/parameters/categoryIdsParam'
+        - $ref: '#/components/parameters/sourcesParam'
+        - $ref: '#/components/parameters/excludeParam'
+        - $ref: '#/components/parameters/highlightParam'
+        - $ref: '#/components/parameters/visibleParam'
+        - in: query
+          name: sourceType
+          schema:
+            type: string
+            enum: [ INTERNAL, EXTERNAL ]
+            nullable: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/NewsResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    post:
+      tags:
+        - News
+      summary: Create a news item
+      description: Create a new news item.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNewsDto'
+      responses:
+        '200':
+          description: The created news item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsResponseDto'
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+
+
+  '/v1/news/{id}/visibility':
+    patch:
+      tags:
+        - News
+      operationId: updateNewsVisiblity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: visible
+          in: query
+          required: true
+          schema:
+            type: boolean
+      responses:
+        "204":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+  '/v1/news-sources':
+    get:
+      tags:
+        - News
+      summary: Retrieve all unique news sources
+      description: Returns a list of all unique news sources used in news entries.
+      responses:
+        '200':
+          description: A list of unique news sources.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/news/search':
+    get:
+      tags:
+        - News
+      summary: Search News
+      description: Search news items by title or content.
+      parameters:
+        - name: keyword
+          in: query
+          required: false
+          description: Keyword to search in news title or content
+          schema:
+            maxLength: 100
+            type: string
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/NewsResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/source-categories':
+    get:
+      tags:
+        - Category
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryType'
+        - name: mapped
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SourceCategoryResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/categories':
+    get:
+      tags:
+        - Category
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryType'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    post:
+      tags:
+        - Category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryCreateDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/categories/{id}':
+    get:
+      tags:
+        - Category
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    put:
+      tags:
+        - Category
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryUpdateDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - Category
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/category-groups':
+    get:
+      tags:
+        - CategoryGroup
+      parameters:
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/CategoryType'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryGroupResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    post:
+      tags:
+        - CategoryGroup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryGroupCreateDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryGroupResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/category-groups/{id}':
+    put:
+      tags:
+        - CategoryGroup
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryGroupUpdateDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryGroupResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - CategoryGroup
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '204':
+          description: No Content
+
+  '/v1/category-groups/order':
+    patch:
+      tags:
+        - CategoryGroup
+      summary: Update order of category groups
+      description: Update the order of category groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CategoryGroupUpdateOrderDto'
+      responses:
+        '204':
+          description: Order updated successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/categories/order':
+    patch:
+      tags:
+        - Category
+      summary: Update order of categories
+      description: Update the order of categories
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/CategoryUpdateOrderDto'
+      responses:
+        '204':
+          description: Order updated successfully
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/waste-collections':
+    get:
+      tags:
+        - Waste
+      summary: Get waste collections
+      description: Retrieve a list of waste collections, optionally filtering by city, street, or a search keyword.
+      parameters:
+        - in: query
+          name: city
+          description: Filter by city
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          required: false
+        - in: query
+          name: street
+          description: Filter by street
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          required: false
+        - in: query
+          name: searchKeyword
+          description: Search keyword to filter the waste collections
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          required: false
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: A paginated list of waste collections.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/WasteResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1_1/waste-collections/{wasteId}/upcoming-waste-collection-dates':
+    get:
+      tags:
+        - Waste
+      summary: Get upcoming waste collection projections
+      description: Retrieve projections for upcoming waste collections for a specific waste identifier, including all upcoming dates and dates organized by waste type.
+      parameters:
+        - name: wasteId
+          in: path
+          required: true
+          description: Unique identifier of the waste collection.
+          schema:
+            type: string
+            format: uuid
+        - name: startDate
+          in: query
+          required: false
+          description: The start date from which to filter the waste dates.
+          schema:
+            type: string
+            format: date-time
+            nullable: true
+        - name: endDate
+          in: query
+          required: false
+          description: The end date up to which to filter the waste dates. If not provided, all future dates are considered.
+          schema:
+            type: string
+            format: date-time
+            nullable: true
+        - name: wasteTypes
+          in: query
+          required: false
+          description: Optional filter for waste types. If provided, only waste dates matching the specified types are included.
+          schema:
+            type: array
+            items:
+              type: string
+              maxLength: 32
+              minLength: 1
+      responses:
+        '200':
+          description: A list of upcoming waste dates and dates by waste type.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpcomingWasteProjection'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/grouped-feed-events':
+    get:
+      tags:
+        - Event Feed
+      summary: Retrieve a list of event feed items
+      description: Optional parameters allow filtering, sorting, and pagination.
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+        - name: searchTerm
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: categoryIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: eventIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: excludingEventIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: excludingOccurrenceIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: sourceNames
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              maximum: 100
+              type: string
+        - name: minStartAt
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/EventFeedResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/events/api-sources':
+    get:
+      operationId: getEventApiSources
+      tags:
+        - Event
+      summary: Retrieve all unique event sources
+      description: Returns a list of all unique event sources used in events.
+      responses:
+        '200':
+          description: A list of unique event sources.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/feed-events':
+    get:
+      tags:
+        - Event Feed
+      summary: Retrieve a list of event feed items
+      description: Optional parameters allow filtering, sorting, and pagination.
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+        - name: categoryIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: occurrenceIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: excludingEventIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: excludingOccurrenceIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: sourceNames
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              maximum: 100
+        - name: minStartAt
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: maxEndAt
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/EventFeedResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+
+  '/v1/events':
+    get:
+      tags:
+        - Event
+      summary: Retrieve a list of events
+      description: Optional parameters allow filtering, sorting, and pagination.
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+        - name: categoryIds
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - name: status
+          in: query
+          required: false
+          schema:
+            maximum: 100
+            type: string
+        - name: searchKeyword
+          in: query
+          required: false
+          schema:
+            maximum: 100
+            type: string
+        - $ref: '#/components/parameters/excludeParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/EventResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/citizenServices/{id}':
+    get:
+      tags:
+        - CitizenService
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/CitizenServiceResponseDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+    put:
+      tags:
+        - CitizenService
+      summary: Update a citizen service
+      description: Update the details of an existing citizen service.
+      operationId: updateCitizenService
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCitizenServiceDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitizenServiceResponseDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - CitizenService
+      summary: Delete a citizen service
+      description: Delete an existing citizen service by its ID.
+      operationId: deleteCitizenService
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+
+  '/v1/news/{id}':
+    get:
+      tags:
+        - News
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsResponseDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    put:
+      tags:
+        - News
+      summary: Update a news item
+      description: Update the details of an existing news item.
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateNewsDto'
+      responses:
+        '200':
+          description: The updated news item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    delete:
+      tags:
+        - News
+      summary: Delete a news item
+      description: Delete an existing news item by its ID.
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '204':
+          description: No Content
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not Found
+  '/v1/news/{id}/highlight':
+    put:
+      tags:
+        - News
+      summary: Highlight a news item
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HighlightNewsDto'
+      responses:
+        '200':
+          description: The updated news item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewsResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+  '/v1/events/{id}':
+    get:
+      tags:
+        - Event
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/event-occurrences/{id}/event':
+    get:
+      tags:
+        - Event
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventResponseDto'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+
+  /v1/feedback-form:
+    post:
+      tags:
+        - Feedback
+      summary: Create a feedback form
+      description: Creates a new feedback form with questions and options.
+      operationId: createFeedbackForm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackFormCreateDto'
+      responses:
+        '200':
+          description: Successfully created feedback form
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackFormDto'
+        '400':
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '403':
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+    get:
+      tags:
+        - Feedback
+      parameters:
+        - name: version
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackFormDto'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not Found
+
+  /v1/feedback-submissions:
+    get:
+      tags:
+        - Feedback
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FeedbackSubmissionDto'
+    post:
+      tags:
+        - Feedback
+      summary: Submit feedback answers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackSubmissionRequestDto'
+      responses:
+        '200':
+          description: Feedback successfully submitted
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Not Found
+  /v1/feedback-submissions/{id}:
+    get:
+      tags:
+        - Feedback
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackSubmissionDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/accessibility-feedback-submissions':
+    get:
+      tags:
+        - Accessibility Feedback
+      parameters:
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/sizeParam'
+        - $ref: '#/components/parameters/sortParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/AccessibilityFeedbackDto'
+    post:
+      tags:
+        - Accessibility Feedback
+      summary: Submit accessibility feedback
+      description: Submits accessibility feedback as a JSON payload.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccessibilityRequestDto'
+      responses:
+        '200':
+          description: OK
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  '/v1/accessibility-feedback-submissions/{id}':
+    get:
+      tags:
+        - Accessibility Feedback
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessibilityFeedbackDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  '/v1/search-index':
+    get:
+      tags:
+        - Search Index
+      summary: Get searchable entity names
+      description: Retrieve a list of all entity names that can be reindexed in the search system.
+      operationId: getSearchIndexNames
+      responses:
+        '200':
+          description: Successfully retrieved entity names
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchReindexNamesResponseDto'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    put:
+      tags:
+        - Search Index
+      summary: Reindex search entities
+      description: Trigger reindexing of specified entities in the search system. If no entity names are provided, all entities will be reindexed.
+      operationId: updateSearchIndex
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchReindexRequestDto'
+      responses:
+        '202':
+          description: Reindexing request accepted
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+components:
+  parameters:
+    idParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    pageParam:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int32
+    sizeParam:
+      name: size
+      in: query
+      required: false
+      schema:
+        type: integer
+        format: int32
+    sortParam:
+      name: sort
+      in: query
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+    categoryIdsParam:
+      name: categoryIds
+      in: query
+      description: Filter news by a list of category UUIDs
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+          format: uuid
+    sourcesParam:
+      name: sources
+      in: query
+      description: Filter news by a list of sources
+      required: false
+      schema:
+        type: array
+        items:
+          maxLength: 50
+          type: string
+    excludeParam:
+      name: exclude
+      in: query
+      description: Exclude news by ids
+      required: false
+      schema:
+        type: array
+        items:
+          type: string
+          format: uuid
+    highlightParam:
+      name: highlight
+      in: query
+      description: Filter news by highlight property
+      required: false
+      schema:
+        type: boolean
+    visibleParam:
+      name: visible
+      in: query
+      description: "Filter news by visible property: 'true' for visible items, 'false' for non-visible items, and 'all' for both."
+      required: false
+      schema:
+        type: string
+        enum:
+          - "TRUE"
+          - "FALSE"
+          - "ALL"
+  responses:
+    defaultErrors:
+      description: "Error"
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+  schemas:
+    CreateCitizenServiceDto:
+      type: object
+      required:
+        - title
+        - description
+        - url
+        - visible
+        - favorite
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        url:
+          type: string
+        visible:
+          type: boolean
+        favorite:
+          type: boolean
+    UpdateCitizenServiceDto:
+      type: object
+      required:
+        - title
+        - description
+        - url
+        - visible
+        - favorite
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        url:
+          type: string
+        visible:
+          type: boolean
+        favorite:
+          type: boolean
+    CitizenServiceResponseDto:
+      type: object
+      required:
+        - id
+        - visible
+        - favorite
+        - title
+        - description
+        - url
+        - tags
+        - editable
+      properties:
+        id:
+          type: string
+          format: uuid
+        visible:
+          type: boolean
+        favorite:
+          type: boolean
+        title:
+          type: string
+        description:
+          type: string
+        url:
+          type: string
+        editable:
+          type: boolean
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/TagDto'
+
+    TagDto:
+      type: object
+      required:
+        - id
+        - localizedNames
+      properties:
+        id:
+          type: string
+          format: uuid
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+
+    CreateTagDto:
+      type: object
+      required:
+        - localizedNames
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: true
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+
+    CreateNewsDto:
+      type: object
+      required:
+        - title
+        - content
+        - source
+      properties:
+        title:
+          type: string
+          maxLength: 100
+        subtitle:
+          type: string
+          nullable: true
+        content:
+          type: string
+        source:
+          type: string
+        link:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        authors:
+          type: array
+          items:
+            type: string
+        highlight:
+          type: boolean
+
+    UpdateNewsDto:
+      type: object
+      required:
+        - title
+        - content
+        - source
+      properties:
+        title:
+          type: string
+          maxLength: 100
+        subtitle:
+          type: string
+          nullable: true
+        content:
+          type: string
+        source:
+          type: string
+        link:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        authors:
+          type: array
+          items:
+            type: string
+        highlight:
+          type: boolean
+
+    NewsResponseDto:
+      type: object
+      required:
+        - id
+        - title
+        - date
+        - content
+        - source
+        - authors
+        - categories
+        - link
+        - editable
+        - visible
+        - unixTimestamp
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        subtitle:
+          type: string
+        date:
+          type: string
+          format: date-time
+        unixTimestamp:
+          type: integer
+        modified:
+          type: string
+          format: date-time
+        content:
+          type: string
+        excerpt:
+          type: string
+        link:
+          type: string
+        source:
+          type: string
+        authors:
+          type: array
+          items:
+            type: string
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/MappedCategoryDto'
+        editable:
+          type: boolean
+        visible:
+          type: boolean
+        image:
+          $ref: '#/components/schemas/ImageDto'
+        highlight:
+          type: boolean
+    MappedCategoryDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: true
+        sourceCategory:
+          type: string
+        customIcon:
+          $ref: '#/components/schemas/CustomIconDto'
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+    LocalizationDto:
+      type: object
+      properties:
+        value:
+          type: string
+        language:
+          $ref: '#/components/schemas/Language'
+      required:
+        - value
+        - language
+    Language:
+      type: string
+      enum:
+        - DE
+        - EN
+    NewsSource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+
+    PagedResponse:
+      type: object
+      properties:
+        page:
+          type: object
+          properties:
+            totalElements:
+              type: integer
+              description: Total number of elements across all pages.
+            totalPages:
+              type: integer
+              description: Total number of pages available.
+            size:
+              type: integer
+              description: Number of elements per page.
+            number:
+              type: integer
+              description: Current page number (zero-based index).
+          description: Metadata for the paged response.
+        content:
+          type: array
+          items:
+            type: object
+          description: The list of items in the current page.
+
+    EventFeedResponseDto:
+      type: object
+      required:
+        - id
+        - eventOccurrenceId
+        - title
+        - startAt
+        - dateCreated
+        - status
+        - description
+        - apiSource
+      properties:
+        id:
+          type: string
+          format: uuid
+        description:
+          type: string
+        eventOccurrenceId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          $ref: '#/components/schemas/EventStatus'
+        startAt:
+          type: string
+          format: date-time
+        dateCreated:
+          type: string
+          format: date-time
+        image:
+          $ref: '#/components/schemas/ImageDto'
+        offer:
+          $ref: '#/components/schemas/EventOfferResponseDto'
+        apiSource:
+          type: string
+    EventResponseDto:
+      type: object
+      required:
+        - id
+        - title
+        - location
+        - contactPoint
+        - categories
+        - occurrences
+        - apiSource
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          $ref: '#/components/schemas/EventStatus'
+        subTitle:
+          oneOf:
+            - type: string
+            - type: 'null'
+          type: string
+        apiSource:
+          type: string
+        description:
+          type: string
+        latestDateCreated:
+          type: string
+          format: date-time
+        image:
+          $ref: '#/components/schemas/ImageDto'
+        location:
+          $ref: '#/components/schemas/EventLocationDto'
+        contactPoint:
+          $ref: '#/components/schemas/ContactPointResponseDto'
+        offer:
+          $ref: '#/components/schemas/EventOfferResponseDto'
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/MappedCategoryDto'
+        occurrences:
+          type: array
+          items:
+            $ref: '#/components/schemas/OccurrenceDto'
+
+    EventStatus:
+      type: string
+      enum:
+        - SCHEDULED
+        - FINISHED
+        - MOVED_ONLINE
+        - RESCHEDULED
+        - CANCELLED
+        - POSTPONED
+
+    OccurrenceDto:
+      type: object
+      required:
+        - id
+        - start
+        - end
+        - status
+        - source
+        - dateCreated
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/EventStatus'
+        source:
+          type: string
+        dateCreated:
+          type: string
+          format: date-time
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+
+    EventLocationDto:
+      type: object
+      required:
+        - locationName
+      properties:
+        locationName:
+          type: string
+        address:
+          type: string
+        postalCode:
+          type: string
+        city:
+          type: string
+        coordinates:
+          type: object
+          nullable: true
+          properties:
+            latitude:
+              type: number
+              format: double
+            longitude:
+              type: number
+              format: double
+
+    ContactPointResponseDto:
+      type: object
+      required:
+        - name
+        - telephone
+        - email
+      properties:
+        name:
+          nullable: true
+          type: string
+        telephone:
+          nullable: true
+          type: string
+        email:
+          nullable: true
+          type: string
+
+    EventOfferResponseDto:
+      type: object
+      properties:
+        url:
+          type: string
+        price:
+          type: string
+        availability:
+          type: string
+        description:
+          type: string
+
+    WasteResponseDto:
+      type: object
+      required:
+        - id
+        - city
+        - street
+        - wasteDates
+      properties:
+        id:
+          type: string
+          format: uuid
+        city:
+          type: string
+        street:
+          type: string
+        wasteDates:
+          type: array
+          items:
+            $ref: '#/components/schemas/WasteDateDTO'
+
+    WasteDateDTO:
+      type: object
+      required:
+        - id
+        - date
+        - wasteType
+      properties:
+        id:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date-time
+        wasteType:
+          type: string
+          enum:
+            - WASTEPAPER
+            - YELLOW_BAG
+            - BIOWASTE
+            - RESIDUAL_WASTE
+            - RESIDUAL_WASTE_14DAILY
+            - RESIDUAL_WASTE_4WEEKLY
+            - DIAPER_WASTE
+            - CHRISTMAS_TREE
+            - NOXIOUS_SUBSTANCE
+
+    UpcomingWasteProjection:
+      type: object
+      properties:
+        allUpcomingDates:
+          type: array
+          items:
+            $ref: '#/components/schemas/WasteDateDTO'
+        upcomingDatesByType:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/WasteDateDTO'
+
+    ImageDto:
+      type: object
+      required:
+        - imageSource
+      properties:
+        imageSource:
+          type: string
+        description:
+          nullable: true
+          type: string
+        copyrightHolder:
+          nullable: true
+          type: string
+        thumbnail:
+          oneOf:
+            - $ref: '#/components/schemas/ImageFile'
+            - type: 'null'
+        highRes:
+          oneOf:
+            - $ref: '#/components/schemas/ImageFile'
+            - type: 'null'
+
+    ImageFile:
+      type: object
+      properties:
+        filename:
+          type: string
+        width:
+          type: integer
+          nullable: true
+        height:
+          type: integer
+          nullable: true
+    CategoryType:
+      type: string
+      enum:
+        - NEWS
+        - EVENTS
+        - POIS
+
+    CategoryCreateDto:
+      type: object
+      properties:
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        type:
+          $ref: "#/components/schemas/CategoryType"
+        categoryGroupId:
+          nullable: true
+          type: string
+          format: uuid
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+      required:
+        - localizedNames
+        - type
+
+    CategoryUpdateDto:
+      type: object
+      properties:
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        filename:
+          nullable: true
+          type: string
+        sourceCategories:
+          type: array
+          items:
+            type: string
+            format: uuid
+        categoryGroupId:
+          nullable: true
+          type: string
+          format: uuid
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+      required:
+        - localizedNames
+        - sourceCategories
+
+    CategoryResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        sourceCategories:
+          type: array
+          items:
+            type: string
+            format: uuid
+        customIcon:
+          $ref: '#/components/schemas/CustomIconDto'
+        type:
+          $ref: '#/components/schemas/CategoryType'
+        categoryGroup:
+          $ref: '#/components/schemas/CategoryGroupResponseDto'
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+      required:
+        - id
+        - localizedNames
+        - type
+    CategoryGroupResponseDto:
+      nullable: true
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: "#/components/schemas/CategoryType"
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        icon:
+          $ref: '#/components/schemas/CustomIconDto'
+        sortOrder:
+          type: integer
+          format: int32
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+      required:
+        - id
+        - localizedNames
+        - type
+        - sortOrder
+    CategoryGroupCreateDto:
+      type: object
+      required:
+        - type
+        - localizedNames
+        - sortOrder
+      properties:
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        type:
+          $ref: '#/components/schemas/CategoryType'
+        sortOrder:
+          type: integer
+
+    CategoryGroupUpdateDto:
+      type: object
+      properties:
+        localizedNames:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        icon:
+          $ref: '#/components/schemas/CustomIconDto'
+        colors:
+          $ref: '#/components/schemas/ThemeColors'
+      required:
+        - localizedNames
+
+    ParkingAreaResponseDto:
+      type: object
+      required:
+        - id
+        - name
+        - displayName
+        - parkingType
+        - description
+        - location
+        - openingTimes
+        - status
+        - priceDescription
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - OPEN
+            - CLOSED
+            - DISTURBANCE
+        name:
+          type: string
+        description:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        location:
+          $ref: '#/components/schemas/ParkingLocation'
+        parkingType:
+          $ref: '#/components/schemas/ParkingType'
+        displayName:
+          type: string
+        parkingCapacity:
+          $ref: '#/components/schemas/ParkingCapacity'
+        openingTimes:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ParkingOpeningHours'
+        specialOpeningTimes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParkingSpecialOpeningHoursResponse'
+        maximumAllowedHeight:
+          type: string
+          nullable: true
+        priceDescription:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        accessibleTotalSpots:
+          nullable: true
+          type: integer
+
+    UpdateParkingAreaOpeningTimesRequest:
+      nullable: false
+      type: object
+      required:
+        - openingTimes
+      properties:
+        openingTimes:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ParkingOpeningHours'
+
+    ParkingSpecialOpeningHoursResponse:
+      type: object
+      required:
+        - date
+        - from
+        - to
+        - descriptions
+      properties:
+        date:
+          type: string
+          format: date
+        from:
+          type: string
+          format: time
+        to:
+          type: string
+          format: time
+        descriptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+
+    UpdateParkingAreaSpecialOpeningTimesRequest:
+      nullable: false
+      type: object
+      required:
+        - specialOpeningTimes
+      properties:
+        specialOpeningTimes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParkingSpecialOpeningHours'
+
+    CustomIconDto:
+      nullable: true
+      type: object
+      required:
+        - filename
+      properties:
+        filename:
+          type: string
+          description: "The filename of a custom icon"
+          example: "home"
+
+    ThemeColors:
+      type: object
+      nullable: true
+      properties:
+        lightThemeHexColor:
+          type: string
+          pattern: '^#[a-fA-F0-9]{6}$'
+        darkThemeHexColor:
+          type: string
+          pattern: '^#[a-fA-F0-9]{6}$'
+
+    ParkingType:
+      type: string
+      enum:
+        - GARAGE
+        - PARKING_HOUSE
+        - UNDERGROUND
+        - PARKING_SPOT
+
+    GeoCoordinates:
+      required:
+        - latitude
+        - longitude
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+
+    ParkingAddress:
+      required:
+        - street
+        - postalCode
+        - city
+      type: object
+      properties:
+        street:
+          type: string
+        postalCode:
+          type: string
+        city:
+          type: string
+
+    FileResponse:
+      required:
+        - url
+      properties:
+        url:
+          type: string
+
+    ParkingOpeningHours:
+      required:
+        - from
+        - to
+      type: object
+      properties:
+        from:
+          type: string
+          format: time
+        to:
+          type: string
+          format: time
+
+    ParkingSpecialOpeningHours:
+      type: object
+      required:
+        - date
+        - from
+        - to
+        - descriptions
+      properties:
+        date:
+          type: string
+          format: date
+        from:
+          type: string
+          format: time
+        to:
+          type: string
+          format: time
+        descriptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+
+    ParkingCapacity:
+      nullable: true
+      required:
+        - total
+        - remaining
+        - modifiedAt
+      type: object
+      properties:
+        total:
+          type: integer
+        remaining:
+          type: integer
+        modifiedAt:
+          type: string
+          format: date-time
+
+    ParkingLocation:
+      required:
+        - address
+        - coordinates
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/ParkingAddress'
+        coordinates:
+          $ref: '#/components/schemas/GeoCoordinates'
+
+    FeedbackFormDto:
+      type: object
+      required:
+        - id
+        - version
+        - questions
+      properties:
+        id:
+          type: string
+          format: uuid
+        version:
+          type: integer
+        email:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackQuestionDto'
+
+    FeedbackFormCreateDto:
+      type: object
+      required:
+        - questions
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackQuestionCreateDto'
+
+    FeedbackQuestionCreateDto:
+      type: object
+      required:
+        - questionType
+        - questionName
+        - possibleOptions
+      properties:
+        questionType:
+          type: string
+          description: Type of the question (e.g., SINGLE_CHOICE, MULTIPLE_CHOICE).
+        questionName:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        possibleOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackOptionDto'
+
+    FeedbackQuestionDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        questionType:
+          type: string
+        questionName:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackOptionDto'
+
+    FeedbackOptionDto:
+      type: object
+      nullable: true
+      properties:
+        id:
+          type: string
+          format: uuid
+        localizedTexts:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocalizationDto'
+
+    FeedbackSubmissionRequestDto:
+      type: object
+      required:
+        - version
+        - deduplicationKey
+        - environment
+        - answers
+      properties:
+        version:
+          type: integer
+        deduplicationKey:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+        environment:
+          $ref: '#/components/schemas/EnvironmentDto'
+        metadata:
+          type: string
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackAnswerRequestDto'
+    FeedbackSubmissionDto:
+      type: object
+      required:
+        - id
+        - createdAt
+        - deduplicationKey
+        - environment
+        - answers
+      properties:
+        id:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        deduplicationKey:
+          type: string
+          maxLength: 100
+        environment:
+          $ref: '#/components/schemas/EnvironmentDto'
+        email:
+          type: string
+        metadata:
+          type: string
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedbackAnswerResponseDto'
+
+    ImageFit:
+      type: string
+      description: Resize mode.
+      enum: [ FILL, FIT ]
+      example: FILL
+
+    ImageFormat:
+      type: string
+      description: Output image format.
+      enum: [ JPEG, WEBP, PNG ]
+      example: JPEG
+
+    ImgproxyUrlResponse:
+      type: object
+      properties:
+        url:
+          type: string
+          description: Signed Imgproxy URL
+        width:
+          type: integer
+          format: int32
+          description: Effective width in pixels
+          example: 800
+        height:
+          type: integer
+          format: int32
+          description: Effective height in pixels
+          example: 600
+        fit:
+          $ref: '#/components/schemas/ImageFit'
+        format:
+          $ref: '#/components/schemas/ImageFormat'
+      required:
+        - url
+        - width
+        - height
+        - fit
+        - format
+
+    EnvironmentDto:
+      type: object
+      required:
+        - deviceModelName
+        - operatingSystemName
+        - operatingSystemVersion
+        - appVersion
+        - browserName
+        - usedAs
+        - appSettings
+      properties:
+        deviceModelName:
+          type: string
+          maxLength: 100
+        operatingSystemName:
+          type: string
+          maxLength: 100
+        operatingSystemVersion:
+          type: string
+          maxLength: 50
+        appVersion:
+          type: string
+          maxLength: 100
+        browserName:
+          type: string
+          maxLength: 100
+        usedAs:
+          type: string
+          maxLength: 100
+        appSettings:
+          type: string
+          maxLength: 500
+
+    FeedbackAnswerRequestDto:
+      type: object
+      properties:
+        questionId:
+          type: string
+          format: uuid
+        selectedOptionId:
+          type: string
+          nullable: true
+          format: uuid
+        freeText:
+          type: string
+          nullable: true
+          maxLength: 500
+    FeedbackAnswerResponseDto:
+      type: object
+      required:
+        - question
+      properties:
+        question:
+          $ref: '#/components/schemas/FeedbackQuestionDto'
+        selectedOption:
+          $ref: '#/components/schemas/FeedbackOptionDto'
+        freeText:
+          type: string
+
+    AccessibilityRequestDto:
+      type: object
+      required:
+        - answer
+        - imageFilenames
+      properties:
+        answer:
+          type: string
+          nullable: false
+          minLength: 1
+          maxLength: 300
+        imageFilenames:
+          type: array
+          items:
+            maximum: 100
+            type: string
+        environment:
+          $ref: '#/components/schemas/EnvironmentDto'
+        email:
+          type: string
+          format: email
+        metadata:
+          type: string
+    AccessibilityFeedbackDto:
+      type: object
+      required:
+        - id
+        - createdAt
+        - answer
+        - imageFilenames
+      properties:
+        id:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        imageFilenames:
+          type: array
+          items:
+            type: string
+        answer:
+          type: string
+          nullable: false
+          minLength: 1
+          maxLength: 300
+        environment:
+          $ref: '#/components/schemas/EnvironmentDto'
+        email:
+          type: string
+          format: email
+        metadata:
+          type: string
+    PoiResponseDto:
+      type: object
+      required:
+        - id
+        - name
+        - type
+        - contactPoint
+        - location
+        - dateModified
+        - categories
+        - accessibility
+        - polygon
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/PoiType'
+        location:
+          $ref: '#/components/schemas/PoiLocationDto'
+        contactPoint:
+          $ref: '#/components/schemas/PoiContactPointDto'
+        polygon:
+          $ref: '#/components/schemas/GeoJsonPolygon'
+        dateModified:
+          type: string
+          format: date-time
+        validFrom:
+          type: string
+          format: date-time
+          description: Start of the validity period; only present if a validity was provided
+        validTo:
+          type: string
+          format: date-time
+          description: End of the validity period; may be null for open-ended validity
+        url:
+          type: string
+          format: uri
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/MappedCategoryDto'
+        description:
+          type: string
+        copyright:
+          type: string
+        accessibility:
+          $ref: '#/components/schemas/Accessibility'
+        image:
+          $ref: '#/components/schemas/ImageDto'
+
+    PoiType:
+      type: string
+      description: Type of Point of Interest (POI)
+      enum:
+        - NORMAL
+        - CONSTRUCTION_SITES
+
+    GeoJsonPolygon:
+      type: object
+      nullable: true
+      required:
+        - type
+        - coordinates
+      properties:
+        type:
+          type: string
+          enum: [ LineString, Polygon, MultiLineString, MultiPolygon ]
+          example: Polygon
+        coordinates:
+          description: GeoJSON Polygon coordinates (array of linear rings)
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/GeoJsonLinearRing'
+
+    GeoJsonLinearRing:
+      description: Linear ring (closed) as array of positions [lon, lat]
+      type: array
+      minItems: 4
+      items:
+        $ref: '#/components/schemas/GeoJsonPosition'
+
+    GeoJsonPosition:
+      type: object
+      required: [ lon, lat ]
+      properties:
+        lon: { type: number, format: double }
+        lat: { type: number, format: double }
+
+    PoiLocationDto:
+      required:
+        - coordinates
+      properties:
+        street:
+          type: string
+        postalCode:
+          type: string
+        city:
+          type: string
+        coordinates:
+          $ref: '#/components/schemas/GeoCoordinates'
+    PoiContactPointDto:
+      required:
+        - telephone
+        - email
+        - contactPerson
+      properties:
+        telephone:
+          type: string
+        email:
+          type: string
+        contactPerson:
+          type: string
+
+    CategoryUpdateOrderDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order:
+          type: integer
+      required:
+        - id
+        - order
+
+    CategoryGroupUpdateOrderDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        order:
+          type: integer
+      required:
+        - id
+        - order
+
+    SourceCategoryResponse:
+      type: object
+      required:
+        - id
+        - name
+        - apiSource
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        apiSource:
+          type: string
+
+    Permission:
+      type: string
+      enum:
+        - CITIZEN_SERVICE_WRITE
+        - CITIZEN_SERVICE_DELETE
+        - CATEGORY_READ
+        - CATEGORY_WRITE
+        - CATEGORY_DELETE
+        - NEWS_WRITE
+        - NEWS_DELETE
+        - NEWS_HIGHLIGHT
+        - POI_DELETE
+        - FEEDBACK_SUBMISSION_READ
+        - FEEDBACK_SUBMISSION_WRITE
+        - ACCESSIBILITY_SUBMISSION_READ
+        - PARKING_AREA_WRITE
+        - SEARCH_REINDEX
+
+    HighlightNewsDto:
+      type: object
+      required:
+        - highlight
+      properties:
+        highlight:
+          type: boolean
+
+    ProblemDetail:
+      type: object
+      properties:
+        title:
+          type: string
+        invalidParams:
+          type: array
+          items:
+            type: object
+            properties:
+              cause:
+                type: string
+              attribute:
+                type: string
+          nullable: true
+        type:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    Accessibility:
+      type: object
+      required:
+        - level
+      properties:
+        level:
+          $ref: '#/components/schemas/AccessibilityLevel'
+        info:
+          type: string
+          nullable: true
+
+    AccessibilityLevel:
+      type: string
+      enum:
+        - FULLY_ACCESSIBLE
+        - PARTIALLY_ACCESSIBLE
+        - NOT_ACCESSIBLE
+
+    SearchReindexNamesResponseDto:
+      type: object
+      required:
+        - entityNames
+      properties:
+        entityNames:
+          type: array
+          items:
+            type: string
+          description: List of entity names that can be reindexed
+
+    SearchReindexRequestDto:
+      type: object
+      required:
+        - entityNames
+      properties:
+        entityNames:
+          type: array
+          items:
+            type: string
+          description: List of entity names to reindex. If empty, all entities will be reindexed.

@@ -1,0 +1,25 @@
+{
+  "module_name": "Hilfe",
+  "module_name_singular": "Hilfe",
+  "dashboard": {
+    "main_headings": "Hilfe",
+    "sub_headings": "Hier zeige ich dir, wo du menschliche Hilfe zur {{app_name}} bekommst.",
+    "listing-1": {
+      "title": "Städtische Anliegen",
+      "description": "Stadt {{ cityName }}. Von hier aus wirst du überall hin weitergeleitet.",
+      "link-text": "{{ number }} anrufen"
+    },
+    "listing-2": {
+      "title": "{{ officeName }}",
+      "description": "Stadt- und Gemeindeverwaltung.",
+      "link-text": "{{ number }} anrufen"
+    },
+    "listing-app-help": {
+      "title": "Hilfe zur App",
+      "description": "Das {{ supportCenterName }} hilft dir gerne weiter. {{ supportCenterHours }} kannst du einfach ohne Termin in der {{ street }} vorbeikommen.",
+      "location": "{{ street }} öffnen",
+      "phone": "{{ number }} anrufen",
+      "email": "{{ emailAddress }} mailen"
+    }
+  }
+}

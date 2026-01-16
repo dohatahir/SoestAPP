@@ -1,0 +1,23 @@
+@if (loading) {
+  <lib-citizen-service-menu-skeleton [skeletonCount]="5"></lib-citizen-service-menu-skeleton>
+} @else {
+  @if (services.length > 0) {
+    <div>
+      <div class="flex-list-menu-items" aria-live="polite" aria-atomic="true">
+        @for (item of services; track $index) {
+          <div>
+            <lib-custom-horizontal-button
+              startIcon="contract"
+              endIcon="chevron_right"
+              [buttonHref]="'/categories/townhall/' + item.id"
+              [buttonType]="'link'"
+              colorScheme="strong"
+              [noPadding]="true"
+              [title]="item.title">
+            </lib-custom-horizontal-button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+}

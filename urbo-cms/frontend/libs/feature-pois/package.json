@@ -1,0 +1,22 @@
+{
+  "name": "@sw-code/urbo-cms-feature-pois",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:",
+    "primeng": "catalog:",
+    "@sw-code/urbo-cms-feature-news": ":workspace",
+    "@angular/router": "catalog:",
+    "maplibre-gl": "catalog:",
+    "@angular/common": "catalog:",
+    "@maplibre/ngx-maplibre-gl": "catalog:"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-pois"
+  }
+}

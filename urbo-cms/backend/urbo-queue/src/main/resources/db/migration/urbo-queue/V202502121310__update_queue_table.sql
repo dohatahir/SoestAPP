@@ -1,0 +1,1 @@
+ALTER TABLE queue_tasks ADD COLUMN IF NOT EXISTS command_name TEXT;

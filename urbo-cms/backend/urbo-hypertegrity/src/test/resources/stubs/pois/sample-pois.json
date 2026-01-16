@@ -1,0 +1,50 @@
+[
+  {
+    "id":"218",
+    "type":"PointOfInterest",
+    "sourceApi": "Soest",
+    "name":"Bezirksregierung Arnsberg - Amt für Agrarordnung",
+    "address":{
+      "streetAddress":"Stiftstraße 53"
+    },
+    "category": ["Öffentliche Verwaltung"],
+    "location":{
+      "type":"Point",
+      "coordinates":[
+        8.106240145678719,
+        51.57509471993933
+      ]
+    },
+    "contactPoint":{
+      "telephone":"02921/108-0",
+      "email":"poststelle@bezreg-arnsberg.nrw.de",
+      "contactPerson":"Robert Zerhau"
+    },
+    "additionalInfoURL":"http://www.bezreg-arnsberg.nrw.de/themen/s/standorte/soest/st53.php",
+    "dateModified": "2017-07-21T17:32:28Z"
+  },
+  {
+    "id":"219",
+    "type":"PointOfInterest",
+    "sourceApi": "Soest",
+    "name":"Amtsgericht",
+    "address":{
+      "streetAddress":"Nöttenstraße 28"
+    },
+    "category": ["Gericht"],
+    "location":{
+      "type":"Point",
+      "coordinates":[
+        8.100795626541759,
+        51.570983009120525
+      ]
+    },
+    "contactPoint":{
+      "telephone":"02921/398-0",
+      "email":"poststelle@ag-soest.nrw.de",
+      "contactPerson":"Der Direktor des Amtsgerichts"
+    },
+    "additionalInfoURL":"http://www.ag-soest.nrw.de/",
+    "dateModified": "2017-07-21T17:32:28Z"
+  }
+]

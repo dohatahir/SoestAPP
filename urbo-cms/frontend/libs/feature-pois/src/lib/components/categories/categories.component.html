@@ -1,0 +1,160 @@
+<div class="grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    <p-card>
+      <ng-template pTemplate="title">
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-xl">Kategorien</span>
+          <p-button
+            *urboCmsUiHasPermission="Permission.CategoryWrite"
+            icon="pi pi-plus"
+            (onClick)="showDialog('category')"
+            class="1mt-2"></p-button>
+        </div>
+      </ng-template>
+      <p-accordion>
+        <p-accordion>
+          @for (category of categories; track category; let i = $index) {
+            <p-accordion-panel [value]="category.id || i">
+              <p-accordion-header>
+                <div class="w-full">
+                  {{ category.title.de }}
+                </div>
+              </p-accordion-header>
+              <p-accordion-content>
+                <form #f="ngForm" (ngSubmit)="updateCategory(category)" class="space-y-4">
+                  <div>
+                    <label [for]="'title_de_' + i" class="block font-medium mb-1">
+                      Name (deutsch)
+                    </label>
+                    <input
+                      [id]="'title_de_' + i"
+                      [name]="'title_de_' + i"
+                      type="text"
+                      pInputText
+                      [(ngModel)]="category.title.de"
+                      required
+                      class="w-full p-2 border rounded" />
+                  </div>
+                  <div>
+                    <label [for]="'title_en_' + i" class="block font-medium mb-1"
+                      >Name (englisch)</label
+                    >
+                    <input
+                      [id]="'title_en_' + i"
+                      [name]="'title_en_' + i"
+                      type="text"
+                      pInputText
+                      [(ngModel)]="category.title.en"
+                      required
+                      class="w-full p-2 border rounded" />
+                  </div>
+                  <div>
+                    <p-multiSelect
+                      [name]="'source_categories_' + i"
+                      [options]="allSourceCategories"
+                      [(ngModel)]="category.sourceCategories"
+                      [resetFilterOnHide]="true"
+                      [maxSelectedLabels]="99"
+                      placeholder="Wähle Quellkategorien"
+                      display="chip"
+                      [group]="true"
+                      optionGroupLabel="label"
+                      optionGroupChildren="items"
+                      appendTo="body"
+                      class="w-full">
+                      <ng-template let-group pTemplate="group">
+                        <div class="flex items-center">
+                          <span>{{ group.label }}</span>
+                        </div>
+                      </ng-template>
+                    </p-multiSelect>
+                  </div>
+                  <div>
+                    <label [for]="'icons_' + i" class="block font-medium mb-1"> Icon </label>
+                    <urbo-cms-pois-file-upload
+                      [currentFilename]="category.filename"
+                      (fileSelected)="handleFileSelected($event)"
+                      class="w-full"></urbo-cms-pois-file-upload>
+                  </div>
+                  <div>
+                    <label [for]="'theme_colors_' + i" class="block font-medium mb-1">
+                      Farbschema auswählen
+                    </label>
+                    <p-select
+                      [id]="'theme_colors_' + i"
+                      [name]="'theme_colors_' + i"
+                      [options]="config.colorPairs"
+                      [(ngModel)]="category.colors"
+                      placeholder="Wähle ein Farbschema"
+                      appendTo="body"
+                      class="w-full">
+                      <ng-template let-item pTemplate="item">
+                        <div class="flex items-center gap-2">
+                          <div
+                            [style.backgroundColor]="item.value.lightThemeHexColor"
+                            class="w-5 h-5 border border-gray-300"></div>
+                          <div
+                            [style.backgroundColor]="item.value.darkThemeHexColor"
+                            class="w-5 h-5 border border-gray-300"></div>
+                          <span>{{ item.label }}</span>
+                        </div>
+                      </ng-template>
+                    </p-select>
+                    @if (category.colors) {
+                      <div class="pt-2">
+                        <span class="block font-medium mb-1">Ausgewähltes Farbschema:</span>
+                        <div class="flex items-center gap-2">
+                          <div
+                            [style.backgroundColor]="category.colors.lightThemeHexColor"
+                            class="w-5 h-5 border border-gray-300"></div>
+                          <span>Heller Modus</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                          <div
+                            [style.backgroundColor]="category.colors.darkThemeHexColor"
+                            class="w-5 h-5 border border-gray-300"></div>
+                          <span>Dunkler Modus</span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                  <div class="flex justify-end items-center gap-2">
+                    @if (loading) {
+                      <p-progressSpinner class="w-12 h-12 mr-4"></p-progressSpinner>
+                    }
+                    <p-button
+                      *urboCmsUiHasPermission="Permission.CategoryDelete"
+                      label="Löschen"
+                      icon="pi pi-trash"
+                      [severity]="'danger'"
+                      (onClick)="confirmDeleteCategory(category)"
+                      [disabled]="loading"
+                      class="mr-2 p-button-outlined p-button-rounded"></p-button>
+                    <p-button
+                      *urboCmsUiHasPermission="Permission.CategoryWrite"
+                      label="Speichern"
+                      icon="pi pi-save"
+                      type="submit"
+                      [disabled]="loading || !f.valid"
+                      class="p-button-outlined p-button-rounded"></p-button>
+                  </div>
+                </form>
+              </p-accordion-content>
+            </p-accordion-panel>
+          }
+        </p-accordion>
+      </p-accordion>
+      <p-confirmDialog></p-confirmDialog>
+    </p-card>
+  </div>
+  <div class="col-span-12 md:col-span-4">
+    <urbo-cms-ui-unmapped-categories
+      [unmappedSourceCategories]="unmappedSourceCategories"></urbo-cms-ui-unmapped-categories>
+  </div>
+</div>
+
+<urbo-cms-pois-poi-new-category
+  (created)="loadContent()"
+  (updated)="loadContent()"
+  [categoryToEdit]="categoryToEdit">
+</urbo-cms-pois-poi-new-category>

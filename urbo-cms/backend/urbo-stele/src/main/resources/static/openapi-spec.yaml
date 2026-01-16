@@ -1,0 +1,1366 @@
+openapi: 3.0.3
+info:
+  title: Stele API
+  description: API for managing Steles and their configurations
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8080'
+    description: development url
+paths:
+
+  /v1/steles:
+    get:
+      summary: Get all steles
+      description: Returns a paginated list of all steles
+      operationId: getAllSteles
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          description: Page size
+          schema:
+            type: integer
+            default: 20
+        - name: sort
+          in: query
+          description: Sort field and direction
+          schema:
+            type: string
+            example: name,asc
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SteleResponse'
+    post:
+      summary: Create a new stele
+      description: Creates a new stele with the provided data
+      operationId: createStele
+      requestBody:
+        description: Stele data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSteleRequest'
+      responses:
+        '403':
+          description: Forbidden
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleResponse'
+
+  /v1/steles/{id}:
+    get:
+      summary: Get a stele by ID
+      description: Returns a stele with the specified ID
+      operationId: getStele
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        default:
+          $ref: '#/components/responses/defaultErrors'
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleResponse'
+    put:
+      summary: Update a stele
+      description: Updates a stele with the provided data
+      operationId: updateStele
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Stele data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSteleRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleResponse'
+        '403':
+          description: Forbidden
+        '404':
+          description: Stele not found
+    delete:
+      summary: Delete a stele
+      description: Deletes a stele with the specified ID
+      operationId: deleteStele
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        default:
+          $ref: '#/components/responses/defaultErrors'
+        '403':
+          description: Forbidden
+        '204':
+          description: Successful operation
+        '404':
+          description: Stele not found
+
+  /v1/stele-configurations:
+    get:
+      summary: Get all stele configurations
+      description: Returns a paginated list of all stele configurations
+      operationId: getAllSteleConfigurations
+      parameters:
+        - name: page
+          in: query
+          description: Page number
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          description: Page size
+          schema:
+            type: integer
+            default: 20
+        - name: sort
+          in: query
+          description: Sort field and direction
+          schema:
+            type: string
+            example: name,asc
+      responses:
+        '403':
+          description: Forbidden
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SteleConfigurationResponse'
+    post:
+      summary: Create a new stele configuration
+      description: Creates a new stele configuration with the provided data
+      operationId: createSteleConfiguration
+      requestBody:
+        description: Stele configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSteleConfigurationRequest'
+      responses:
+        '403':
+          description: Forbidden
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleConfigurationResponse'
+
+  /v1/stele-configurations/{id}:
+    get:
+      summary: Get a stele configuration by ID
+      description: Returns a stele configuration with the specified ID
+      operationId: getSteleConfiguration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleConfigurationResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+    put:
+      summary: Update a stele configuration
+      description: Updates a stele configuration with the provided data
+      operationId: updateSteleConfiguration
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele configuration
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Stele configuration data
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSteleConfigurationRequest'
+      responses:
+        '403':
+          description: Forbidden
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SteleConfigurationResponse'
+        '404':
+          description: Stele configuration not found
+    delete:
+      summary: Delete a stele configuration
+      description: Deletes a stele configuration with the specified ID
+      operationId: deleteSteleConfiguration
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele configuration
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Successful operation
+        '403':
+          description: Forbidden
+        '404':
+          description: Stele configuration not found
+
+  /v1/stele-configurations/{id}/content-pages:
+    get:
+      summary: Get content pages for a stele configuration
+      description: >
+        Returns the ordered list of content pages (e.g. HELP / INFO) attached
+        to the given stele configuration. Optionally filter by page type.
+      operationId: getContentPages
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele configuration
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: type
+          in: query
+          description: Optional filter by content page type
+          required: false
+          schema:
+            $ref: '#/components/schemas/ContentPageType'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContentPageResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  /v1/slide-folders:
+    get:
+      summary: List slide folders
+      operationId: listSlideFolders
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: sort
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SlideFolderResponse'
+    post:
+      summary: Create a slide folder
+      operationId: createSlideFolder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSlideFolderRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlideFolderResponse'
+        '403':
+          description: Forbidden
+
+  /v1/slide-folders/{id}:
+    get:
+      summary: Get a slide folder
+      operationId: getSlideFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlideFolderResponse'
+    put:
+      summary: Update a slide folder
+      operationId: updateSlideFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSlideFolderRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SlideFolderResponse'
+        '403':
+          description: Forbidden
+    delete:
+      summary: Delete a slide folder
+      operationId: deleteSlideFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Successful operation
+        '403':
+          description: Forbidden
+
+  /v1/slide-folders/{id}/slides:
+    get:
+      summary: List slides within a folder
+      operationId: listSlidesInFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: sort
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PagedResponse'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SlideResponse'
+    post:
+      summary: Add slides to a folder (batch)
+      operationId: addSlidesBatch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlidesBatchRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SlideResponse'
+        '403':
+          description: Forbidden
+    put:
+      summary: Reorder slides within a folder
+      operationId: reorderSlidesInFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReorderSlidesRequest'
+      responses:
+        '204':
+          description: Successful operation
+        '403':
+          description: Forbidden
+        '404':
+          description: Folder or slides not found
+
+  /v1/slide-folders/{id}/slides/{slideId}:
+    delete:
+      summary: Delete a single slide from a folder
+      operationId: deleteSlideFromFolder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: slideId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Successful operation
+        '403':
+          description: Forbidden
+
+  /v1/stele-configurations/{id}/screensaver:
+    get:
+      summary: Build a single-cycle screensaver playlist
+      operationId: getScreensaverPlaylist
+      parameters:
+        - name: id
+          in: path
+          description: ID of the stele configuration
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreensaverPlaylistResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+
+  /v1/contacts:
+    get:
+      summary: List contacts
+      description: Returns all contacts, optionally filtered by a list of IDs.
+      operationId: listContacts
+      parameters:
+        - name: ids
+          in: query
+          required: false
+          description: Optional list of contact IDs to filter by (repeat the parameter).
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+          style: form
+          explode: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ContactResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+    post:
+      summary: Create a contact
+      operationId: createContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactRequest'
+      responses:
+        '200':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+  /v1/contacts/{id}:
+    get:
+      summary: Get a contact by ID
+      operationId: getContact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+    put:
+      summary: Update a contact
+      operationId: updateContact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+    delete:
+      summary: Delete a contact
+      operationId: deleteContact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content
+        default:
+          $ref: '#/components/responses/defaultErrors'
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    defaultErrors:
+      description: "Error"
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+
+  schemas:
+
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+          example: "about:blank"
+        title:
+          type: string
+          example: "RESOURCE_NOT_FOUND"
+        status:
+          type: integer
+          example: 404
+        detail:
+          type: string
+          example: "Resource not found"
+        instance:
+          type: string
+          format: uri
+        errorType:
+          type: string
+          example: "RESOURCE_NOT_FOUND"
+        invalidParams:
+          type: array
+          items:
+            type: object
+            properties:
+              cause:
+                type: string
+              attribute:
+                type: string
+
+    PagedResponse:
+      type: object
+      properties:
+        page:
+          type: object
+          properties:
+            totalElements:
+              type: integer
+              description: Total number of elements across all pages.
+            totalPages:
+              type: integer
+              description: Total number of pages available.
+            size:
+              type: integer
+              description: Number of elements per page.
+            number:
+              type: integer
+              description: Current page number (zero-based index).
+        content:
+          type: array
+          items:
+            type: object
+          description: The list of items in the current page.
+
+    ReorderSlidesRequest:
+      type: object
+      required:
+        - slideIds
+      properties:
+        slideIds:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uuid
+
+    ContactRequest:
+      type: object
+      required:
+        - name
+        - shortDescription
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        number:
+          type: string
+          nullable: true
+          maxLength: 50
+        mobileNumber:
+          type: string
+          nullable: true
+          maxLength: 50
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        office:
+          type: string
+          nullable: true
+          maxLength: 120
+        officeTimes:
+          type: string
+          nullable: true
+          maxLength: 500
+        shortDescription:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+          maxLength: 1000
+
+    ContactResponse:
+      type: object
+      required:
+        - id
+        - name
+        - number
+        - mobileNumber
+        - email
+        - office
+        - officeTimes
+        - description
+        - shortDescription
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        number:
+          type: string
+          nullable: true
+        mobileNumber:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+        office:
+          type: string
+          nullable: true
+        officeTimes:
+          type: string
+          nullable: true
+        shortDescription:
+          type: string
+        description:
+          type: string
+          nullable: true
+
+    CreateSteleRequest:
+      type: object
+      required:
+        - name
+        - geolocation
+        - steleConfigurationId
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        geolocation:
+          $ref: '#/components/schemas/GeoCoordinates'
+        steleConfigurationId:
+          type: string
+          format: uuid
+
+    UpdateSteleRequest:
+      type: object
+      required:
+        - name
+        - geolocation
+        - steleConfigurationId
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        geolocation:
+          $ref: '#/components/schemas/GeoCoordinates'
+        steleConfigurationId:
+          type: string
+          format: uuid
+
+    SteleResponse:
+      type: object
+      required:
+        - id
+        - name
+        - geolocation
+        - steleConfigurationId
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        geolocation:
+          $ref: '#/components/schemas/GeoCoordinates'
+        steleConfigurationId:
+          type: string
+          format: uuid
+
+    GeoCoordinates:
+      type: object
+      required:
+        - latitude
+        - longitude
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+
+    Language:
+      type: string
+      description: Language code
+      enum:
+        - EN
+        - DE
+
+    ContentPageType:
+      type: string
+      description: Type of content page
+      enum:
+        - HELP
+        - INFO
+
+    ContentPageTranslationRequest:
+      type: object
+      required:
+        - language
+        - title
+        - contentHtml
+      properties:
+        language:
+          $ref: '#/components/schemas/Language'
+        title:
+          type: string
+        contentHtml:
+          type: string
+          description: HTML content
+
+    ContentPageRequest:
+      type: object
+      required:
+        - type
+        - pageTranslations
+      properties:
+        type:
+          $ref: '#/components/schemas/ContentPageType'
+        pageTranslations:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/ContentPageTranslationRequest'
+
+    ContentPageTranslationResponse:
+      type: object
+      required:
+        - language
+        - title
+        - contentHtml
+      properties:
+        language:
+          $ref: '#/components/schemas/Language'
+        title:
+          type: string
+        contentHtml:
+          type: string
+          description: HTML content
+
+    ContentPageResponse:
+      type: object
+      required:
+        - id
+        - type
+        - position
+        - pageTranslations
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/ContentPageType'
+        position:
+          type: integer
+          format: int32
+          description: Zero-based position of this page within the stele configuration.
+        pageTranslations:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContentPageTranslationResponse'
+
+    CreateSteleConfigurationRequest:
+      type: object
+      required:
+        - name
+        - ticker
+        - screensaver
+        - displayOrientation
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        displayOrientation:
+          $ref: '#/components/schemas/DisplayOrientation'
+        ticker:
+          $ref: '#/components/schemas/TickerConfigurationRequest'
+        screensaver:
+          $ref: '#/components/schemas/ScreensaverRequest'
+        appearance:
+          $ref: '#/components/schemas/AppearanceRequest'
+        widgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/WidgetRequest'
+        contentPages:
+          type: array
+          description: Ordered list of help/info pages for this configuration.
+          items:
+            $ref: '#/components/schemas/ContentPageRequest'
+
+    UpdateSteleConfigurationRequest:
+      type: object
+      required:
+        - name
+        - ticker
+        - screensaver
+        - displayOrientation
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        displayOrientation:
+          $ref: '#/components/schemas/DisplayOrientation'
+        ticker:
+          $ref: '#/components/schemas/TickerConfigurationRequest'
+        screensaver:
+          $ref: '#/components/schemas/ScreensaverRequest'
+        appearance:
+          $ref: '#/components/schemas/AppearanceRequest'
+        widgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/WidgetRequest'
+        contentPages:
+          type: array
+          description: Ordered list of help/info pages for this configuration (full replacement on update).
+          items:
+            $ref: '#/components/schemas/ContentPageRequest'
+
+    SteleConfigurationResponse:
+      type: object
+      required:
+        - id
+        - name
+        - ticker
+        - screensaver
+        - appearance
+        - widgets
+        - contentPages
+        - displayOrientation
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        displayOrientation:
+          $ref: '#/components/schemas/DisplayOrientation'
+        ticker:
+          $ref: '#/components/schemas/TickerConfigurationResponse'
+        screensaver:
+          $ref: '#/components/schemas/ScreensaverResponse'
+        appearance:
+          $ref: '#/components/schemas/AppearanceResponse'
+        widgets:
+          type: array
+          items:
+            $ref: '#/components/schemas/WidgetResponse'
+        contentPages:
+          type: array
+          description: Ordered list of help/info pages attached to this configuration.
+          items:
+            $ref: '#/components/schemas/ContentPageResponse'
+
+    TickerConfigurationRequest:
+      type: object
+      required:
+        - enabled
+        - filter
+      properties:
+        enabled:
+          type: boolean
+          example: true
+        filter:
+          type: string
+          maxLength: 500
+
+    TickerConfigurationResponse:
+      type: object
+      required:
+        - enabled
+        - filter
+      properties:
+        enabled:
+          type: boolean
+          example: true
+        filter:
+          type: string
+
+    DisplayOrientation:
+      type: string
+      enum: [PORTRAIT, LANDSCAPE]
+
+    ScreensaverRequest:
+      type: object
+      required:
+        - slideDurationSeconds
+        - selections
+      properties:
+        slideDurationSeconds:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 10
+        selections:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/FolderSelectionRequest'
+
+    ScreensaverResponse:
+      type: object
+      required:
+        - slideDurationSeconds
+        - selections
+      properties:
+        slideDurationSeconds:
+          type: integer
+          format: int64
+          example: 10
+        selections:
+          type: array
+          items:
+            $ref: '#/components/schemas/FolderSelectionResponse'
+
+    ScreensaverPlaylistResponse:
+      type: object
+      required:
+        - slideDurationSeconds
+        - slides
+      properties:
+        slideDurationSeconds:
+          type: integer
+          example: 10
+        slides:
+          type: array
+          items:
+            $ref: '#/components/schemas/SlideResponse'
+
+    FolderSelectionRequest:
+      type: object
+      required:
+        - folderId
+        - takeCount
+      properties:
+        folderId:
+          type: string
+          format: uuid
+        takeCount:
+          type: integer
+          minimum: 1
+          example: 5
+
+    FolderSelectionResponse:
+      type: object
+      required:
+        - folderId
+        - takeCount
+        - position
+      properties:
+        folderId:
+          type: string
+          format: uuid
+        takeCount:
+          type: integer
+          example: 7
+        position:
+          type: integer
+          example: 0
+
+    CreateSlideFolderRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 500
+
+    UpdateSlideFolderRequest:
+      allOf:
+        - $ref: '#/components/schemas/CreateSlideFolderRequest'
+
+    SlideFolderResponse:
+      type: object
+      required:
+        - id
+        - name
+        - slideCount
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        slideCount:
+          type: integer
+          format: int32
+
+    SlidesBatchRequest:
+      type: object
+      required:
+        - slides
+      properties:
+        slides:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreateSlideRequest'
+
+    CreateSlideRequest:
+      type: object
+      required:
+        - url
+        - mediaType
+        - mediaFilename
+      properties:
+        url:
+          type: string
+          maxLength: 2000
+        mediaType:
+          type: string
+          maxLength: 50
+        mediaFilename:
+          type: string
+          maxLength: 255
+
+    SlideResponse:
+      type: object
+      required:
+        - id
+        - url
+        - mediaType
+        - mediaFilename
+        - sortIndex
+      properties:
+        id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        mediaType:
+          type: string
+        mediaFilename:
+          type: string
+        sortIndex:
+          type: integer
+
+    WidgetRequest:
+      type: object
+      required:
+        - geometry
+        - position
+        - type
+        - filter
+      properties:
+        geometry:
+          type: string
+          enum:
+            - LANDSCAPE
+            - PORTRAIT
+            - SQUARE
+            - LARGE_SQUARE
+        position:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 0
+        type:
+          type: string
+          maxLength: 50
+        filter:
+          type: string
+          maxLength: 500
+
+    WidgetResponse:
+      type: object
+      required:
+        - id
+        - geometry
+        - position
+        - type
+        - filter
+      properties:
+        id:
+          type: string
+          format: uuid
+        geometry:
+          type: string
+          enum:
+            - LANDSCAPE
+            - PORTRAIT
+            - SQUARE
+            - LARGE_SQUARE
+        position:
+          type: integer
+          format: int32
+          example: 0
+        type:
+          type: string
+        filter:
+          type: string
+
+    MediaRequest:
+      type: object
+      required:
+        - url
+        - type
+        - filename
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+        type:
+          type: string
+          maxLength: 50
+        filename:
+          type: string
+          maxLength: 255
+
+    MediaResponse:
+      type: object
+      required:
+        - url
+        - type
+        - filename
+      properties:
+        url:
+          type: string
+        type:
+          type: string
+        filename:
+          type: string
+
+    AppearanceRequest:
+      type: object
+      properties:
+        logoTopRight:
+          $ref: '#/components/schemas/MediaRequest'
+        backgroundImage:
+          $ref: '#/components/schemas/MediaRequest'
+        sponsorLogos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaRequest'
+
+    AppearanceResponse:
+      type: object
+      properties:
+        logoTopRight:
+          $ref: '#/components/schemas/MediaResponse'
+        backgroundImage:
+          $ref: '#/components/schemas/MediaResponse'
+        sponsorLogos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaResponse'

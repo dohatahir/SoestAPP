@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "8WSK5R7KW7.de.soest.urbo.app",
+        "paths": ["*"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+<ion-grid *transloco="let t" class="full-width-grid ion-no-padding flex-list-large">
+  @if (!isConnected) {
+    <ion-col>
+      <lib-connectivity-error-handling-card
+        [show]="true"
+        [title]="
+          t('feature_waste.connectivity-error.title_settings')
+        "></lib-connectivity-error-handling-card>
+    </ion-col>
+  }
+
+  @if (isConnected) {
+    <div class="flex-list-medium">
+      <div class="flex-list-lines">
+        <div class="header">
+          {{ t('feature_waste.waste-settings-menu.header_pick_ups') }}
+        </div>
+        <div
+          [innerHTML]="t('feature_waste.waste-settings-menu.subheader_pick_ups')"
+          class="location-section-subheader"></div>
+      </div>
+      <ion-row class="flex-list-minor-min">
+        <div class="search-bar-section-header">
+          {{ t('feature_waste.waste-settings-menu.pick_up_area') }}
+        </div>
+        <ion-row class="search-bar-row">
+          <div class="search-bar-header">
+            {{ t('feature_waste.waste-settings-menu.street') }}
+          </div>
+          <ion-searchbar
+            mode="md"
+            inputmode="text"
+            enterkeyhint="search"
+            [formControl]="searchControl"
+            [placeholder]="
+              collectionStreet ?? t('feature_waste.waste-settings-menu.search')
+            "></ion-searchbar>
+        </ion-row>
+        @if (isLoadingSearch) {
+          <ion-row class="ion-justify-content-center searchbar-loading-indicator">
+            <ion-spinner name="dots"></ion-spinner>
+          </ion-row>
+        }
+        @if (searchErrored) {
+          <ion-row class="ion-justify-content-center">
+            <div class="flex-list-minor-min search-item-suggestion">
+              {{ t('feature_waste.waste-settings-menu.search_error') }}
+            </div>
+          </ion-row>
+        }
+        @if (searchPerformed && !hasSearchResults && !searchErrored) {
+          <ion-row class="ion-justify-content-center">
+            <div class="flex-list-minor-min search-item-suggestion">
+              {{ t('feature_waste.waste-settings-menu.search_no_results') }}
+            </div>
+          </ion-row>
+        }
+        @if (savingLocalStorageErrored) {
+          <ion-row class="ion-justify-content-center">
+            <div class="flex-list-minor-min search-item-suggestion">
+              {{ t('feature_waste.waste-settings-menu.saving_local_storage_error') }}
+            </div>
+          </ion-row>
+        }
+        @if (searchPerformed && hasSearchResults && !searchErrored) {
+          <div class="flex-list-minor-min search-item-list" aria-live="polite" aria-atomic="true">
+            @for (wastedate of searchResults; track wastedate) {
+              <button
+                class="search-item-suggestion"
+                (click)="saveStreetToLocalStorage(wastedate.id, wastedate.street)">
+                {{ wastedate.street }}
+              </button>
+            }
+          </div>
+        }
+      </ion-row>
+
+      @if (enableIndividualAgreement) {
+        <lib-individual-agreement-section
+          [residualIndividualAgreement]="residualIndividualAgreement"
+          [collectionAreaId]="collectionAreaId"
+          [companyName]="companyName"
+          (agreementChange)="updateIndividualAgreement($event)">
+        </lib-individual-agreement-section>
+      }
+    </div>
+
+    @if (!showNotificationSettings) {
+      <div
+        class="location-section-subheader"
+        [innerHTML]="t('feature_waste.waste-settings-menu.notifications_disabled_info')"></div>
+    }
+    @if (showNotificationSettings) {
+      <div class="flex-list-small">
+        <lib-checkbox-setting
+          #notificationCheckbox
+          [checked]="notificationsEnabled"
+          (checkedChange)="toggleNotifications()"
+          [localizedTitle]="t('feature_waste.waste-settings-menu.header_notifications')"
+          [ngClass]="{ disabled: !collectionAreaId }"></lib-checkbox-setting>
+        <ion-radio-group
+          [ngClass]="{ disabled: !notificationsEnabled }"
+          class="notification-radio-group flex-list-medium"
+          [(ngModel)]="dayBefore"
+          (ionChange)="updateNotifications()">
+          <div class="flex-list-minor">
+            <ion-radio
+              mode="md"
+              labelPlacement="end"
+              alignment="start"
+              justify="start"
+              [value]="reminderDay.dayBefore">
+              <div class="flex-list-minor-min">
+                {{ t('feature_waste.waste-settings-menu.the_day_before') }}
+                <ion-row class="date-time-container flex-list-small">
+                  <span class="set-time-text">{{ t('feature_waste.waste-settings-menu.at') }}</span>
+                  <ion-datetime-button datetime="dateTimeBefore"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true">
+                    <ng-template>
+                      <ion-datetime
+                        presentation="time"
+                        id="dateTimeBefore"
+                        mode="ios"
+                        (ionChange)="onDateTimeChange(reminderDay.dayBefore)"
+                        [(ngModel)]="dateTimeBefore"
+                        [showDefaultButtons]="true"
+                        [doneText]="t('ui.date-time.done')"
+                        [cancelText]="t('ui.date-time.cancel')"></ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-row>
+              </div>
+            </ion-radio>
+            <ion-radio
+              mode="md"
+              labelPlacement="end"
+              alignment="start"
+              justify="start"
+              [value]="reminderDay.sameDay">
+              <div class="flex-list-minor-min">
+                {{ t('feature_waste.waste-settings-menu.the_day_of_collection') }}
+                <ion-row class="date-time-container flex-list-small">
+                  <span class="set-time-text">{{ t('feature_waste.waste-settings-menu.at') }}</span>
+                  <ion-datetime-button datetime="datetimeSameDay"></ion-datetime-button>
+                  <ion-modal [keepContentsMounted]="true">
+                    <ng-template>
+                      <ion-datetime
+                        presentation="time"
+                        id="datetimeSameDay"
+                        (ionChange)="onDateTimeChange(reminderDay.sameDay)"
+                        mode="ios"
+                        [(ngModel)]="datetimeSameDay"
+                        [showDefaultButtons]="true"
+                        [doneText]="t('ui.date-time.done')"
+                        [cancelText]="t('ui.date-time.cancel')"></ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </ion-row>
+              </div>
+            </ion-radio>
+          </div>
+          <div class="waste-type-container flex-list-small">
+            @if (wasteTypeErrored || wasteTypes.length) {
+              <div class="waste-type-subheader">
+                {{ t('feature_waste.waste-settings-menu.for_which_waste_type') }}
+              </div>
+            }
+            @if (wasteTypeErrored) {
+              <div class="error-message">
+                {{ t('feature_waste.waste-settings-menu.waste_type_error') }}
+              </div>
+            }
+            @if (!wasteTypeErrored) {
+              <form class="flex-list-small" [formGroup]="wasteTypeForm">
+                @for (wasteType of wasteTypes; track wasteType) {
+                  <lib-checkbox-setting
+                    [localizedTitle]="t('feature_waste.waste_types.' + wasteType)"
+                    [checked]="wasteTypeForm.controls[wasteType].value"
+                    (checkedChange)="
+                      onWasteTypeCheckedChange(wasteType, $event)
+                    "></lib-checkbox-setting>
+                }
+              </form>
+            }
+          </div>
+        </ion-radio-group>
+      </div>
+    }
+  }
+</ion-grid>

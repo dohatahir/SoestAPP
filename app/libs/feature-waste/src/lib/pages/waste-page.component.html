@@ -1,0 +1,67 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_waste.module_name')"
+  [settingsPageRoute]="'./settings'"
+  class="ion-page">
+  <lib-refresher (ionRefresh)="refreshView($event)"></lib-refresher>
+
+  <ion-grid
+    aria-atomic="true"
+    aria-live="polite"
+    class="ion-no-padding flex-list-medium"
+    id="mainWaste">
+    <div class="intro-text">{{ t('feature_waste.dashboard.subheader') }}</div>
+    @if (!collectionAreaId) {
+      <lib-specify-area-card (settingsMenuRequested)="navigateToSettings()"></lib-specify-area-card>
+    }
+    @if (displayConnectivityError) {
+      <lib-connectivity-error-handling-card
+        [show]="displayConnectivityError"
+        [title]="
+          t('feature_waste.connectivity-error.title_dashboard')
+        "></lib-connectivity-error-handling-card>
+    }
+    @if (!contentLoadingComplete) {
+      <lib-waste-bin-skeleton></lib-waste-bin-skeleton>
+    }
+    @if (
+      collectionAreaId &&
+      nextWasteCollection &&
+      todayWasteCollection?.allUpcomingDates &&
+      nextWasteCollection.allUpcomingDates &&
+      contentLoadingComplete &&
+      !displayConnectivityError
+    ) {
+      @if (todayWasteCollection!.allUpcomingDates.length > 0) {
+        <ion-col size="12" class="flex-list-feed-items">
+          @for (wasteEvent of todayWasteCollection?.allUpcomingDates; track $index) {
+            <lib-waste-bin-card
+              [wasteDate]="wasteEvent"
+              [nextCollectionDate]="
+                getNextCollectionDate(wasteEvent.wasteType, 0)
+              "></lib-waste-bin-card>
+          }
+        </ion-col>
+      }
+      <ion-col size="12" class="flex-list-feed-items">
+        <div class="header">{{ t('feature_waste.dashboard.next_dates') }}</div>
+        @for (wasteEvent of getUpcomingWasteTypesExcludingToday(); track $index) {
+          <lib-waste-bin-card
+            [wasteDate]="wasteEvent"
+            [nextCollectionDate]="
+              getNextCollectionDate(wasteEvent.wasteType, 1)
+            "></lib-waste-bin-card>
+        }
+        @if (bannerComponent !== undefined) {
+          <lib-top-banner-section [component]="bannerComponent"></lib-top-banner-section>
+        }
+      </ion-col>
+    }
+
+    <lib-nearby-recycling-section></lib-nearby-recycling-section>
+
+    @if (infoCardComponent !== undefined) {
+      <lib-info-card-section [component]="infoCardComponent"></lib-info-card-section>
+    }
+  </ion-grid>
+</lib-condensed-header-layout>

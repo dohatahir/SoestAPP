@@ -1,0 +1,161 @@
+[
+    {
+        "id": "0fbf6070e695293e",
+        "type": "subflow",
+        "name": "With Orion Access Token",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0337b742de9e0e32"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1360,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0a66938e47bebd96",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "USERNAME",
+                "type": "env",
+                "value": "SOEST_APP_USERNAME"
+            },
+            {
+                "name": "PASSWORD",
+                "type": "env",
+                "value": "SOEST_APP_PASSWORD"
+            },
+            {
+                "name": "CLIENT_SECRET",
+                "type": "env",
+                "value": "SOEST_APP_CLIENT_SECRET"
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5bdde36c05df7806",
+        "type": "http request",
+        "z": "0fbf6070e695293e",
+        "name": "POST Bearer token",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 630,
+        "y": 140,
+        "wires": [
+            [
+                "2ccdcc71214e611a"
+            ]
+        ]
+    },
+    {
+        "id": "2ccdcc71214e611a",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "extract bearer token",
+        "func": "const response = JSON.parse(msg.payload);\nconst orion_access_token = response.access_token;\n\nmsg.payload = { token: orion_access_token };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            [
+                "0a66938e47bebd96"
+            ]
+        ]
+    },
+    {
+        "id": "0a66938e47bebd96",
+        "type": "change",
+        "z": "0fbf6070e695293e",
+        "name": "Set Authorization Header",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.Authorization",
+                "pt": "msg",
+                "to": "\"Bearer \" & payload.token",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "originalPayload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0337b742de9e0e32",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "Prepare POST and Save Original Payload",
+        "func": "msg.originalPayload = msg.payload;\n\nmsg.payload = {\n    \"client_id\": \"api-access\",\n    \"grant_type\": \"password\",\n    \"scope\": \"api:read api:write api:delete\",\n    \"username\": env.get(\"SOEST_APP_USERNAME\"),\n    \"password\": env.get(\"SOEST_APP_PASSWORD\"),\n    \"client_secret\": env.get(\"SOEST_APP_CLIENT_SECRET\")\n};\n\nmsg.url = env.get(\"ORION_AUTH_URL\")\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "5bdde36c05df7806"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,152 @@
+<div class="p-formgrid grid grid-cols-12 gap-4">
+  <div class="col-span-12">
+    @if (event) {
+      <p-card>
+        <table>
+          <thead>
+            <tr>
+              <th class="table-header" colspan="2">Event: {{ event.title }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bild:</td>
+              <td>
+                @if (event.image) {
+                  <img [src]="event.image | image: true" [alt]="altDescription" />
+                  @if (event.image.copyright) {
+                    <p class="m-0">&copy; {{ event.image.copyright }}</p>
+                  }
+                } @else {
+                  Nicht vorhanden
+                }
+              </td>
+            </tr>
+            <tr>
+              <td>Titel:</td>
+              <td>{{ event.title }}</td>
+            </tr>
+            <tr>
+              <td>Untertitel:</td>
+              <td>{{ event.subTitle ?? '-' }}</td>
+            </tr>
+            @if (event.status) {
+              <tr>
+                <td>Status:</td>
+                <td>{{ event.status }}</td>
+              </tr>
+            }
+            <tr>
+              <td>Quelle:</td>
+              <td>{{ event.apiSource }}</td>
+            </tr>
+            <tr>
+              <td>Geändert am:</td>
+              @if (event.dateModified) {
+                <td>
+                  {{ event.dateModified | date: 'medium' }}
+                </td>
+              }
+              @if (!event.dateModified) {
+                <td>-</td>
+              }
+            </tr>
+            <tr>
+              <td>Termine:</td>
+              <td>
+                <ul style="margin: 0; padding: 0; list-style: none">
+                  @for (occurrence of event.occurrences; track occurrence) {
+                    <li>
+                      {{ occurrence.start | date: 'medium' }} -
+                      {{ occurrence.end | date: 'medium' }}
+                    </li>
+                  }
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Adresse:</td>
+              <td>
+                @if (event.address.locationName) {
+                  <p class="m-0">
+                    {{ event.address.locationName }}
+                  </p>
+                }
+                @if (event.address.street) {
+                  <p class="m-0">
+                    {{ event.address.street }}
+                  </p>
+                }
+                @if (event.address.postalCode || event.address.city) {
+                  <p class="m-0">{{ event.address.postalCode }} {{ event.address.city }}</p>
+                }
+                @if (event.address.coordinates) {
+                  <a
+                    [href]="generateGoogleMapsUrl(event.address)"
+                    [title]="event.address.locationName"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Link zu Google Maps
+                  </a>
+                }
+              </td>
+            </tr>
+            <tr>
+              <td>Kontakt:</td>
+              <td>
+                @if (event.contactPoint.name) {
+                  <p class="m-0">Name: {{ event.contactPoint.name }}</p>
+                }
+                @if (event.contactPoint.email) {
+                  <p class="m-0">E-Mail Adresse: {{ event.contactPoint.email }}</p>
+                }
+                @if (event.contactPoint.telephone) {
+                  <p class="m-0">Telefonnummer: {{ event.contactPoint.telephone }}</p>
+                }
+              </td>
+            </tr>
+            @if (event.offer) {
+              <tr>
+                <td>Angebot/Tickets:</td>
+                <td>
+                  @if (event.offer.description) {
+                    <p class="m-0">{{ event.offer.description }}</p>
+                  }
+                  @if (event.offer.price) {
+                    <p class="m-0">Preis: {{ event.offer.price }}</p>
+                  }
+                  @if (event.offer.availability) {
+                    <p class="m-0">Verfügbarkeit: {{ event.offer.availability }}</p>
+                  }
+                  @if (event.offer.url) {
+                    <p class="m-0">
+                      <a [href]="event.offer.url" target="_blank" rel="noopener noreferrer">
+                        Tickets/Buchung
+                      </a>
+                    </p>
+                  }
+                </td>
+              </tr>
+            }
+            <tr>
+              <td>Kategorien:</td>
+              <td>
+                <ul style="margin: 0; padding: 0; list-style: none">
+                  @for (category of event.categories; track category) {
+                    <li>
+                      {{ category }}
+                    </li>
+                  }
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Beschreibung:</td>
+              <td>{{ event.description }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </p-card>
+    }
+  </div>
+</div>

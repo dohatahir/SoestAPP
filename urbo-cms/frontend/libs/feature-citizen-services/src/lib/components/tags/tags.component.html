@@ -1,0 +1,100 @@
+<div class="grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    <p-card>
+      <ng-template pTemplate="title">
+        <div class="flex justify-between items-center">
+          <span class="font-semibold text-lg">Kategorien</span>
+          <p-button
+            *urboCmsUiHasPermission="Permission.CategoryWrite"
+            icon="pi pi-plus"
+            (onClick)="showDialog()"
+            class="mt-2"></p-button>
+        </div>
+      </ng-template>
+
+      <p-accordion>
+        @for (tag of tags; track tag; let i = $index) {
+          <p-accordion-panel [value]="tag.id || i" class="w-full">
+            <p-accordion-header>
+              {{ tag.localizedNames[0].value || 'No Name' }}
+            </p-accordion-header>
+            <p-accordion-content>
+              <form #f="ngForm" (ngSubmit)="updateTag(tag)">
+                <div class="mb-4">
+                  <label [for]="'name_de_' + i" class="block font-medium">Name (deutsch)</label>
+                  <input
+                    [id]="'name_de_' + i"
+                    [name]="'name_de_' + i"
+                    type="text"
+                    pInputText
+                    [(ngModel)]="tag.localizedNames[0].value"
+                    required
+                    class="w-full p-2 border rounded" />
+                </div>
+                <div class="mb-4">
+                  <label [for]="'name_en_' + i" class="block font-medium">Name (englisch)</label>
+                  <input
+                    [id]="'name_en_' + i"
+                    [name]="'name_en_' + i"
+                    type="text"
+                    pInputText
+                    [(ngModel)]="tag.localizedNames[1].value"
+                    required
+                    class="w-full p-2 border rounded" />
+                </div>
+                <div class="mb-4">
+                  <p-multiSelect
+                    [name]="'services_' + i"
+                    [options]="allCitizenServices"
+                    [(ngModel)]="groupedCitizenServices[tag.id]"
+                    [resetFilterOnHide]="true"
+                    [maxSelectedLabels]="99"
+                    placeholder="Select Citizen Services"
+                    display="chip"
+                    appendTo="body"
+                    class="w-full">
+                  </p-multiSelect>
+                </div>
+                <div class="flex justify-end items-center gap-2">
+                  @if (loading) {
+                    <p-progressSpinner class="w-12 h-12 mr-4"></p-progressSpinner>
+                  }
+                  <p-button
+                    *urboCmsUiHasPermission="Permission.CategoryDelete"
+                    label="Löschen"
+                    icon="pi pi-trash"
+                    class="mr-2"
+                    severity="danger"
+                    (onClick)="confirmDeleteTag(tag)"
+                    [disabled]="loading">
+                  </p-button>
+                  <p-button
+                    *urboCmsUiHasPermission="Permission.CategoryWrite"
+                    label="Speichern"
+                    severity="success"
+                    icon="pi pi-save"
+                    type="submit"
+                    [disabled]="loading || !f.valid">
+                  </p-button>
+                </div>
+              </form>
+            </p-accordion-content>
+          </p-accordion-panel>
+        }
+      </p-accordion>
+
+      <p-confirmDialog key="deleteTag"></p-confirmDialog>
+    </p-card>
+  </div>
+
+  <div class="col-span-12 md:col-span-4">
+    <urbo-cms-citizen-services-ungrouped
+      [groupedCitizenServices]="groupedCitizenServices"></urbo-cms-citizen-services-ungrouped>
+  </div>
+</div>
+
+<urbo-cms-citizen-services-create-tag
+  *urboCmsUiHasPermission="Permission.CitizenServiceWrite"
+  (created)="loadTags()"
+  (updated)="loadTags()"
+  [tagToEdit]="tagToEdit"></urbo-cms-citizen-services-create-tag>

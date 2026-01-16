@@ -1,0 +1,41 @@
+<div class="flex flex-col gap-4 p-2">
+  <div class="flex items-center gap-2">
+    <p-checkbox
+      id="tickerEnabled"
+      name="tickerEnabled"
+      [(ngModel)]="config.ticker.enabled"
+      [binary]="true"
+      inputId="tickerEnabled">
+    </p-checkbox>
+    <label for="tickerEnabled">Aktiviert</label>
+  </div>
+
+  <div class="flex flex-col">
+    <label for="tickerFilter" class="text-sm font-medium mb-1">Filter</label>
+    <input
+      id="tickerFilter"
+      name="tickerFilter"
+      type="text"
+      pInputText
+      [(ngModel)]="config.ticker.filter"
+      #tickerFilterInput="ngModel"
+      maxlength="500"
+      [ngClass]="{
+        'p-invalid':
+          tickerFilterInput.invalid &&
+          (tickerFilterInput.dirty || tickerFilterInput.touched || submitted),
+      }"
+      class="w-full" />
+
+    @if (
+      tickerFilterInput.invalid &&
+      (tickerFilterInput.dirty || tickerFilterInput.touched || submitted)
+    ) {
+      <small class="text-red-500 mt-1">
+        @if (tickerFilterInput.errors?.['maxlength']) {
+          <span>Filter darf höchstens 500 Zeichen lang sein.</span>
+        }
+      </small>
+    }
+  </div>
+</div>

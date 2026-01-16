@@ -1,0 +1,9 @@
+export { FeatureNewsModule } from './lib/feature-news.module';
+export { News } from './lib/models/news.model';
+export { NewsFeedItem } from './lib/models/news-feed-item.model';
+export { NewsCategory } from './lib/interface/news-category.interface';
+export { NewsAdapter } from './lib/news.adapter';
+export { NEWS_MODULE_INFO } from './lib/feature-news.module';
+export { BaseContentFormatterPipe } from '@sw-code/urbo-ui';
+export { NewsForYouCardComponent } from './lib/components/news-for-you-card/news-for-you-card.component';
+export { NEWS_FOR_YOU_CARD_COMPONENT } from './lib/tokens/component-tokens';

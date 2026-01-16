@@ -1,0 +1,87 @@
+<urbo-cms-ui-table
+  [data]="roles"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [lazy]="false"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (createButtonClick)="navigateToCreateRole()"
+  (edit)="editRole($event)"
+  (delete)="deleteRole($event)"
+  [createPermission]="Permission.Administration"
+  [editPermission]="Permission.Administration"
+  [deletePermission]="Permission.Administration"></urbo-cms-ui-table>
+
+<p-dialog
+  [(visible)]="roleDialog"
+  modal="true"
+  header="Rolle Details"
+  [style]="{ width: '450px' }"
+  (onHide)="hideDialog()"
+  class="shadow-lg rounded-lg">
+  @if (selectedRole) {
+    <div class="p-4 space-y-4">
+      <div>
+        <label for="name" class="block font-medium mb-1"> Rollenname </label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="selectedRole.name"
+          pInputText
+          class="w-full p-2 border rounded" />
+      </div>
+      <div>
+        <label for="permissions" class="block font-medium mb-1"> Berechtigungen </label>
+        <p-multiSelect
+          id="permissions"
+          [(ngModel)]="selectedRole.permissions"
+          [options]="permissions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Wähle Berechtigungen"
+          appendTo="body"
+          class="w-full"></p-multiSelect>
+      </div>
+    </div>
+  }
+  <ng-template pTemplate="footer">
+    <div class="flex justify-end gap-2 p-4">
+      <p-button
+        label="Abbrechen"
+        icon="pi pi-times"
+        (onClick)="hideDialog()"
+        class="p-button-outlined p-button-rounded"></p-button>
+      <p-button
+        label="Speichern"
+        icon="pi pi-check"
+        (onClick)="saveRole()"
+        class="p-button-outlined p-button-rounded"></p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<p-dialog
+  [(visible)]="deleteRoleDialog"
+  header="Bestätigen"
+  [modal]="true"
+  [style]="{ width: '450px' }">
+  <div class="flex items-center justify-center">
+    <i class="pi pi-exclamation-triangle mr-4" style="font-size: 2rem"></i>
+    <span>Bist du sicher, dass du diese Rolle löschen möchtest?</span>
+  </div>
+  <ng-template pTemplate="footer">
+    <p-button
+      pRipple
+      icon="pi pi-times"
+      class="p-button-text"
+      label="Nein"
+      (click)="deleteRoleDialog = false"></p-button>
+    <p-button
+      pRipple
+      icon="pi pi-check"
+      class="p-button-text"
+      label="Ja"
+      (click)="confirmDelete()"></p-button>
+  </ng-template>
+</p-dialog>

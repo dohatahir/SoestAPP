@@ -1,0 +1,9 @@
+ion-grid {
+  padding: var(--spacing-minor) 0 var(--spacing-medium) 0;
+}
+
+.event-title {
+  color: var(--Main-Foreground, rgba(0, 0, 0, 0.85));
+  font-size: 1rem;
+  font-weight: 400;
+}

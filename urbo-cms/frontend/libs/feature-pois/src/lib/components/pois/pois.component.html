@@ -1,0 +1,35 @@
+<div class="flex justify-end mb-4">
+  <p-button
+    label="Alle POIs löschen"
+    icon="pi pi-trash"
+    severity="danger"
+    *urboCmsUiHasPermission="Permission.PoiDelete"
+    (onClick)="confirmDeleteAllPois()">
+  </p-button>
+</div>
+
+<urbo-cms-ui-table
+  [data]="pois"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [lazy]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (pageChange)="onPage($event)"
+  (globalFilter)="onSearch($event)"
+  (view)="showPoiDetails($event)"
+  [customActionTemplate]="poiActions">
+</urbo-cms-ui-table>
+
+<ng-template #poiActions let-poi>
+  <p-button
+    severity="danger"
+    icon="pi pi-trash"
+    class="m-1"
+    *urboCmsUiHasPermission="Permission.PoiDelete"
+    (onClick)="confirmDeletePoi(poi)">
+  </p-button>
+</ng-template>
+
+<p-confirmDialog></p-confirmDialog>

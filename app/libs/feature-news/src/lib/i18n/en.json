@@ -1,0 +1,43 @@
+{
+  "module_name": "News",
+  "module_name_singular": "Article",
+  "later": "Later",
+  "activate": "Activate",
+  "dashboard": {
+    "main_headings": "News",
+    "your_news": "Your News",
+    "your_headings": "Your Columns",
+    "your_sources": "Your Sources"
+  },
+  "details": {
+    "module_header": "News",
+    "source": "Source",
+    "image": "Image: {{copyrightHolder}}",
+    "share": {
+      "title": "Share",
+      "content": "Take a look at the article „{{title}}”:\n{{url}}"
+    },
+    "more_from_this_category": "More from this category",
+    "published_by": "Published by {{source}}."
+  },
+  "settings": {
+    "title": "News Settings",
+    "categories": "Categories",
+    "choose_categories": "Which topics do you prefer?",
+    "sources": "Sources",
+    "choose_sources": "Choose from which supplier I should show you articles first."
+  },
+  "onboarding": {
+    "title": "News",
+    "content": "Read news from your area."
+  },
+  "connectivity-error": {
+    "title_dashboard": "I can't access the news.",
+    "title_details": "I can't access this article.",
+    "title_settings": "I can't access the news-settings."
+  },
+  "not-found-error": {
+    "title": "The article no longer seems to exist. Did you get the correct link?",
+    "content": "There is nothing we can do to fix this. I'll show you other frequently shared news below."
+  }
+}

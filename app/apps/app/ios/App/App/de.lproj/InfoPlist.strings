@@ -1,0 +1,4 @@
+NSLocationWhenInUseUsageDescription = "Diese App benötigt Zugriff auf Ihren Standort, um während der Nutzung der App Navigations- und standortbezogene Dienste bereitzustellen.";
+NSCalendarsUsageDescription = "Schreibzugriff auf den Kalender ist für das Hinzufügen von Terminen notwendig. Es werden keinerlei Kalenderdaten eingelesen.";
+NSPhotoLibraryUsageDescription = "Diese App benötigt Zugriff auf Ihre Fotobibliothek, um Screenshots für das Feedback anzuhängen.";
+NSCameraUsageDescription = "Diese App benötigt Zugriff auf Ihre Kamera, um Fotos für das Feedback aufzunehmen.";

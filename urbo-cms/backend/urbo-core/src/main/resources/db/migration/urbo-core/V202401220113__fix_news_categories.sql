@@ -1,0 +1,2 @@
+DROP INDEX news_source_category__news_id__idx;
+DROP INDEX news_source_category__source_category_name__idx;

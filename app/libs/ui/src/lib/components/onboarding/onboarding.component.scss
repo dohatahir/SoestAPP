@@ -1,0 +1,74 @@
+.container {
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.flex-container {
+  text-align: start;
+  padding: 2rem 2rem 5rem;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--spacing-minor);
+}
+
+.image-text-container {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.image-container {
+  width: 13.1875rem;
+  height: 13.1875rem;
+}
+
+ion-text {
+  display: block;
+}
+
+.divider {
+  align-self: center;
+  width: 0;
+  height: 2em;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 0 0.5rem 0 0.5rem;
+}
+
+.text-container {
+  box-sizing: border-box;
+}
+
+.button-container {
+  display: flex;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.button-container > lib-custom-selectable-icon-text-button {
+  flex: 0 0 48%;
+  max-width: 48%;
+  box-sizing: border-box;
+  white-space: normal;
+  word-break: break-word;
+  text-align: center;
+}
+
+.button-container > lib-custom-selectable-icon-text-button:only-child {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.header {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.content,
+.more-content {
+  font-size: var(--text-size-body);
+  font-weight: 400;
+}

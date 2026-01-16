@@ -1,0 +1,123 @@
+[
+  {
+    "id": "kulturbuero-79916",
+    "type": "post",
+    "authors": [
+      {
+        "id": 1,
+        "name": "Kulturbuero1530",
+        "url": "http://kulturbuero-soest.de",
+        "description": "",
+        "link": "https://kulturbuero-soest.de/author/kulturbuero1530/",
+        "slug": "kulturbuero1530",
+        "avatar_urls": {
+          "24": "https://secure.gravatar.com/avatar/8cc5d7e4c6cbeedcac0b9286cc64ab44?s\\u003D24&d\\u003Dmm&r\\u003Dg",
+          "48": "https://secure.gravatar.com/avatar/8cc5d7e4c6cbeedcac0b9286cc64ab44?s\\u003D48&d\\u003Dmm&r\\u003Dg",
+          "96": "https://secure.gravatar.com/avatar/8cc5d7e4c6cbeedcac0b9286cc64ab44?s\\u003D96&d\\u003Dmm&r\\u003Dg"
+        },
+        "meta": {
+          "rsssl_two_fa_status": "disabled"
+        },
+        "acf": [],
+        "_links": {
+          "self": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/users/1"
+            }
+          ],
+          "collection": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/users"
+            }
+          ]
+        }
+      }
+    ],
+    "categories": [
+      {
+        "id": 42,
+        "count": 107,
+        "description": "",
+        "link": "https://kulturbuero-soest.de/category/akteure/",
+        "name": "Akteure",
+        "slug": "akteure",
+        "taxonomy": "category",
+        "parent": 0,
+        "meta": [],
+        "acf": [],
+        "_links": {
+          "self": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/categories/42"
+            }
+          ],
+          "collection": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/categories"
+            }
+          ],
+          "about": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/taxonomies/category"
+            }
+          ],
+          "wp:post_type": [
+            {
+              "href": "https://kulturbuero-soest.de/wp-json/wp/v2/posts?categories\\u003D42"
+            }
+          ],
+          "curies": [
+            {
+              "name": "wp",
+              "href": "https://api.w.org/{rel}",
+              "templated": true
+            }
+          ]
+        }
+      }
+    ],
+    "content": "\\u003Ch2\\u003ESimone Helle\\u003C/h2\\u003E\n\\u003Ch2\\u003EJazzsängerin\\u003C/h2\\u003E\n\\u003Cdiv\\u003E\n\\u003Cp\\u003ESimone Helle, mit persischen Wurzeln in Deutschland aufgewachsene Jazzsängerin, ist aus dem Ruhrgebiet in den Kreis Soest gezogen.\\u003C/p\\u003E\n\\u003Cp\\u003EIhr aktuelles Projekt ist das Modern Mainstream Jazz-Album „My Starry Eyes” mit Einflüssen aus Swing, Funk, Gospel bis zu Weltmusik &#8211\\u003B einem „traumhaften Album“ \\u0028FONO FORUM 10/23\\u0029, über das die JAZZREPORTAGEN titeln „Wahrhaft beschwörend und betörend“ \\u00286/23\\u0029. Mit ihrer 5-köpfigen Band „Simone Helle &amp\\u003B The 6th Sense“ bringt sie das Programm des Albums auf die Bühne. Das Album gibt es als CD, Vinyl, mp3-Download und in High Resolution Qualität und wurde im Juni 2023 via \\u003Ca href\\u003D\\u0022https://timezone-records.com/pages/simone-helle\\u0022\\u003ETimezone Records\\u003C/a\\u003E veröffentlicht.  \\u003C/p\\u003E\n\\u003Cp\\u003EEin besonderes Herzensprojekt ist Simone Helle das Konzert-...",
+    "date": "2024-02-12T06:58:06.000+01:00",
+    "image": {
+      "url": "https://kulturbuero-soest.de/wp-content/uploads/2024/02/pf-1-simone-helle_co-kurt-rade_2023_medium.png",
+      "description": "\\u003Cp\\u003EFoto: Kurt Rade \\u003C/p\\u003E\n",
+      "copyright": null
+    },
+    "link": "https://kulturbuero-soest.de/simone-helle/",
+    "modified": "2024-02-12T15:16:49.000+01:00",
+    "source": "Kulturbüro Soest",
+    "title": "Simone Helle"
+  },
+  {
+    "id": "soest-1152301",
+    "type": "post",
+    "authors": [
+      {
+        "name": "Stadt Soest"
+      }
+    ],
+    "categories": [
+      {
+        "name": "Kreis- und Stadtentwicklung \\u0028#95\\u0029"
+      },
+      {
+        "name": "Schulen \\u0028#43\\u0029"
+      },
+      {
+        "name": "Kinder und Jugend \\u0028#26\\u0029"
+      }
+    ],
+    "content": "\\u003Cp\\u003EIn diesem Zuge erh&auml\\u003Blt das &bdquo\\u003BAlde&ldquo\\u003B auch eine neue multifunktionale Pausenhalle und einen Aufzug zugunsten der Barrierefreiheit. Dar&uuml\\u003Bber hinaus wird die Schule auch mit einer erweiterten PV-Anlage, Dachbegr&uuml\\u003Bnung, W&auml\\u003Brmepumpen-Technik und einer Regenwasser-Zisterne noch st&auml\\u003Brker auf das Soester Ziel der Klimaneutralit&auml\\u003Bt hin ausgerichtet.\\u003C/p\\u003E\r\n\\u003Cp\\u003EDen symbolischen ersten Spatenstich f&uuml\\u003Br die Bauma&szlig\\u003Bnahme vollzogen am Mittwoch B&uuml\\u003Brgermeister Dr. Eckhard Ruthemeyer, Matthias Abel als Vorstand der ausf&uuml\\u003Bhrenden Kommunalen Betriebe Soest \\u0028KBS\\u0029 und Fraktionsvorsitzende des Rates der Stadt Soest sowie Mitglieder des Betriebsausschusses KBS um den Vorsitzenden Ingo Dietscheidt und Mitglieder des Ausschusses f&uuml\\u003Br Schule und Weiterbildung um die Vorsitzende Jutta Maybaum. Dar&uuml\\u003Bber hinaus freuten sich Schulleiter Martin Fische...",
+    "date": "2024-03-13T17:00:00.000+01:00",
+    "image": {
+      "url": "https://www.presse-service.de/data.aspx/medien/276148P.jpg",
+      "description": "Mit dem symbolischen ersten Spatenstich haben Bürgermeister Dr. Eckhard Ruthemeyer, Schulleiter Martin Fischer und Vertreterinnen und Vertreter von Politik und Verwaltung die Baumaßnahme zur Erweiterung des Aldegrever-Gymnasiums gestartet.",
+      "copyright": "Stadt Soest"
+    },
+    "link": "https://www.presse-service.de/public/Single.aspx?iid\\u003D1152301",
+    "modified": "2024-03-13T17:00:00.000+01:00",
+    "source": "Stadt Soest",
+    "subtitle": "Symbolischer erster Spatenstich für Erweiterungsbau mit zusätzlichen Klassenräumen, multifunktionaler Pausenhalle und Klimaschutz-Elementen",
+    "title": "Aldegrever-Gymnasium erhält einen neuen Mitteltrakt"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "@sw-code/urbo-cms-feature-waste",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@angular/core": "catalog:",
+    "@angular/router": "catalog:",
+    "rxjs": "catalog:",
+    "keycloak-angular": "catalog:"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-waste"
+  }
+}

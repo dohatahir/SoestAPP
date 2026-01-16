@@ -1,0 +1,39 @@
+{
+  "name": "feature-theme",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/feature-theme/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "main": "libs/feature-theme/src/index.ts",
+        "outputPath": "dist/libs/feature-theme",
+        "assets": [
+          "libs/feature-theme/src/lib/**/*.css",
+          "libs/feature-theme/src/lib/**/*.scss",
+          "libs/feature-theme/src/lib/**/*.woff",
+          "libs/feature-theme/src/lib/**/*.woff2"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/feature-theme/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/feature-theme/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "test": {
+      "executor": "@analogjs/vitest-angular:test"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

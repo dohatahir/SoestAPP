@@ -1,0 +1,12 @@
+<lib-condensed-header-layout
+  [pageTitle]="accessibilityStatement?.title ?? [] | translateLocalization"
+  [showBackButton]="true"
+  class="ion-page">
+  <div
+    class="content-wrapper ion-no-padding flex-list-minor"
+    [lang]="translateService.getActiveLang()">
+    @if (accessibilityStatement) {
+      <div [innerHtml]="accessibilityStatement.content | translateLocalization"></div>
+    }
+  </div>
+</lib-condensed-header-layout>

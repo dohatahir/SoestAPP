@@ -1,0 +1,1 @@
+DROP INDEX source_category__category_id__idx;

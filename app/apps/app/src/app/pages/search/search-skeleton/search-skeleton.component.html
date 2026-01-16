@@ -1,0 +1,13 @@
+<div class="flex-list-subsections">
+  @for (_ of [].constructor(3); track $index; let i = $index) {
+    <div class="flex-list-lines">
+      <ion-skeleton-text [animated]="true" class="module-header"></ion-skeleton-text>
+      @for (_ of [].constructor(3); track $index; let i = $index) {
+        <ion-skeleton-text [animated]="true" class="search-item"></ion-skeleton-text>
+      }
+      <ion-row class="ion-justify-content-center">
+        <ion-skeleton-text [animated]="true" class="search-more-button"></ion-skeleton-text>
+      </ion-row>
+    </div>
+  }
+</div>

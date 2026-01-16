@@ -1,0 +1,2 @@
+ALTER TABLE news
+    ADD source VARCHAR(255)

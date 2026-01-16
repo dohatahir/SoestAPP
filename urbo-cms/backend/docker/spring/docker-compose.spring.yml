@@ -1,0 +1,39 @@
+services:
+  spring-app:
+    container_name: urbo-backend-spring
+    build:
+      context: ../.
+      dockerfile: docker/spring/Dockerfile
+    depends_on:
+      keycloak:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+      kong-dbless:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../../../../.cursor:/app/.cursor
+    entrypoint: [ "java", "-Dspring.profiles.active=local", "-jar", "/app.jar" ]
+    environment:
+      AWS_S3_ENDPOINT: http://localstack:4566
+      SWCODE_MEILISEARCH_URL: http://meilisearch:7700
+      ORION_API_EVENT_URL: http://kong-dbless:8000/orion/v2/entities?options=keyValues&q=deleted!=true
+      ORION_API_CITIZEN_SERVICE_URL: http://kong-dbless:8000/orion/v2/entities?options=keyValues
+      ORION_API_NEWS_URL: http://kong-dbless:8000/orion/v2/entities?options=keyValues
+      ORION_API_WASTE_COLLECTION_URL: http://kong-dbless:8000/orion/v2/entities?options=keyValues
+      ORION_API_URL: http://kong-dbless:8000/orion/v2/entities?options=keyValues
+      ORION_API_AUTH_TOKEN_URL: http://keycloak:8080/realms/orion/protocol/openid-connect/token
+      SPRING_DATASOURCE_URL: jdbc:postgresql://urbo-cms-postgres:5432/urbo
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      APP_KEYCLOAK_ISSUER_URI: http://localhost:8090/realms/swcode
+      APP_KEYCLOAK_JWKS_URI: http://keycloak:8080/realms/swcode/protocol/openid-connect/certs
+      KEYCLOAK_MANAGEMENT_URL: http://keycloak:8080
+      KEYCLOAK_MANAGEMENT_REALM: swcode
+      KEYCLOAK_MANAGEMENT_CLIENT_ID: urbo-api
+      KEYCLOAK_MANAGEMENT_CLIENT_SECRET: "**********"
+

@@ -1,0 +1,1767 @@
+[
+    {
+        "id": "5585db6718294ff8",
+        "type": "subflow",
+        "name": "Rate limiter",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "24d453af60237212"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 560,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "35a29bc5575b528e",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "24d453af60237212",
+        "type": "split",
+        "z": "5585db6718294ff8",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "50",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 190,
+        "y": 80,
+        "wires": [
+            [
+                "35a29bc5575b528e"
+            ]
+        ]
+    },
+    {
+        "id": "35a29bc5575b528e",
+        "type": "delay",
+        "z": "5585db6718294ff8",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "5",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 400,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6a16a7a2a721f7cf",
+        "type": "subflow",
+        "name": "HTTP Error catching",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 40,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 500,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "87f56a30a2dcf1a6",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch unsuccessful responses",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\nif (response.statusCode < 200 || response.statusCode >= 300) {\n    node.error(\"Unsuccessful response: \", msg);\n    throw new Error(JSON.stringify(response))\n}\n\nmsg.payload = response\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c3db24e71d923aa8",
+        "type": "catch",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch All Errors",
+        "scope": null,
+        "uncaught": false,
+        "x": 380,
+        "y": 20,
+        "wires": [
+            [
+                "c272e358e46a0354"
+            ]
+        ]
+    },
+    {
+        "id": "c272e358e46a0354",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Handle error",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\ntry {\n  const options = {\n    transports: [\n      new winstonLoki({\n        host: env.get(\"LOKI_HOST\"),\n        basicAuth: env.get(\"LOKI_AUTH_TOKEN\"),\n        labels: {\n          app: 'SoestApp Datenplattform',\n          version: '1.0.0'\n        },\n        replaceTimestamp: true,\n        onConnectionError: (err) => console.error(err)\n      }),\n    ],\n    onConnectionError: (err) => {\n      console.error(err);\n    },\n    batching: false,\n    gracefulShutdown: false\n  };\n  const logger = winston.createLogger(options);\n  logger.error(JSON.stringify(response));\n} catch(err) {\n  node.warn('Logging via Winston failed. Please check');\n  node.warn(err);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "winston",
+                "module": "winston"
+            },
+            {
+                "var": "winstonLoki",
+                "module": "winston-loki"
+            }
+        ],
+        "x": 570,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "36c6598ad02a8ffd",
+        "type": "subflow",
+        "name": "toBerlinTime",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "260ddeb516e9a234"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 360,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "260ddeb516e9a234",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "260ddeb516e9a234",
+        "type": "function",
+        "z": "36c6598ad02a8ffd",
+        "name": "toISODate",
+        "func": "const {DateTime } = luxon;\n\nfunction convertToBerlinTime(dateInput) {\n    if (!dateInput) return null;\n    const parsedDate = DateTime.fromISO(dateInput, { zone: 'Europe/Berlin' });\n    if (!parsedDate.isValid) throw new Error(`Invalid date input: ${dateInput}`);\n    return parsedDate.toISO();\n}\n\nglobal.set('toBerlinTime', convertToBerlinTime);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "luxon",
+                "module": "luxon"
+            }
+        ],
+        "x": 210,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0fbf6070e695293e",
+        "type": "subflow",
+        "name": "With Orion Access Token",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0337b742de9e0e32"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1360,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0a66938e47bebd96",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "USERNAME",
+                "type": "env",
+                "value": "SOEST_APP_USERNAME"
+            },
+            {
+                "name": "PASSWORD",
+                "type": "env",
+                "value": "SOEST_APP_PASSWORD"
+            },
+            {
+                "name": "CLIENT_SECRET",
+                "type": "env",
+                "value": "SOEST_APP_CLIENT_SECRET"
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5bdde36c05df7806",
+        "type": "http request",
+        "z": "0fbf6070e695293e",
+        "name": "POST Bearer token",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 630,
+        "y": 140,
+        "wires": [
+            [
+                "2ccdcc71214e611a"
+            ]
+        ]
+    },
+    {
+        "id": "2ccdcc71214e611a",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "extract bearer token",
+        "func": "const response = JSON.parse(msg.payload);\nconst orion_access_token = response.access_token;\n\nmsg.payload = { token: orion_access_token };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            [
+                "0a66938e47bebd96"
+            ]
+        ]
+    },
+    {
+        "id": "0a66938e47bebd96",
+        "type": "change",
+        "z": "0fbf6070e695293e",
+        "name": "Set Authorization Header",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.Authorization",
+                "pt": "msg",
+                "to": "\"Bearer \" & payload.token",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "originalPayload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0337b742de9e0e32",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "Prepare POST and Save Original Payload",
+        "func": "msg.originalPayload = msg.payload;\n\nmsg.payload = {\n    \"client_id\": \"api-access\",\n    \"grant_type\": \"password\",\n    \"scope\": \"api:read api:write api:delete\",\n    \"username\": env.get(\"SOEST_APP_USERNAME\"),\n    \"password\": env.get(\"SOEST_APP_PASSWORD\"),\n    \"client_secret\": env.get(\"SOEST_APP_CLIENT_SECRET\")\n};\n\nmsg.url = env.get(\"ORION_AUTH_URL\")\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "5bdde36c05df7806"
+            ]
+        ]
+    },
+    {
+        "id": "2fdf64184fb295f0",
+        "type": "subflow",
+        "name": "Orion char encoder",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 62,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 524,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "cc6d9c40fb680715",
+        "type": "function",
+        "z": "2fdf64184fb295f0",
+        "name": "escape string attributes",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\ncleanEntity(msg.payload);\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 306,
+        "y": 126,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "85acbfe7f6b3c6b7",
+        "type": "tab",
+        "label": "Soest App - News",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "44649d89cd68b2d3",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "GET Klinikumstadt",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://www.klinikumstadtsoest.de/wp-json/wp/v2/posts?status=publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 730,
+        "y": 80,
+        "wires": [
+            [
+                "e12e21a2ec1bc654"
+            ]
+        ]
+    },
+    {
+        "id": "3d88579b4bbb3dc4",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Author Request Klinikumstadt",
+        "func": "var urls = Array.isArray(msg.authorUrls) ? msg.authorUrls.map(a => a.href) : [];\n\nfor (let url of urls) {\n    node.send({\n        url: url,\n        originalPayload: msg.originalPayload,\n        links: msg.links,\n        topic: 'authors'\n    });\n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 80,
+        "wires": [
+            [
+                "58589728cc250c41"
+            ]
+        ]
+    },
+    {
+        "id": "c07d5c53911b292d",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Author Response",
+        "func": "\nmsg.originalPayload.authors.push(msg.payload)\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2070,
+        "y": 80,
+        "wires": [
+            [
+                "4fcc5674173d3d37"
+            ]
+        ]
+    },
+    {
+        "id": "34b7cd6eda75c0a6",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Image Request",
+        "func": "var urls = msg.imageUrls.map(a => a.href);\n\nfor(let url of urls) {\n    node.send({\n        url: url,\n        originalPayload: msg.originalPayload,\n        links: msg.links,\n        topic: 'images'\n    });\n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2418,
+        "y": 80,
+        "wires": [
+            [
+                "bfd3cb7920f306c2"
+            ]
+        ]
+    },
+    {
+        "id": "c61b09e5abbd95ea",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Image Response",
+        "func": "const image = msg.payload\n\nmsg.originalPayload.image = {\n    url: image.guid.rendered,\n    description: image.caption.rendered,\n    copyright: null,\n}    \n\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2778,
+        "y": 80,
+        "wires": [
+            [
+                "86cf39655f863bd6"
+            ]
+        ]
+    },
+    {
+        "id": "3a32a75909bc80a6",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Category Response",
+        "func": "msg.originalPayload.categories = msg.payload\n\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3396,
+        "y": 80,
+        "wires": [
+            [
+                "f26f07c528da3472"
+            ]
+        ]
+    },
+    {
+        "id": "db35b956fb202b5b",
+        "type": "inject",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "POST",
+        "props": [],
+        "repeat": "10800",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "2dbd526a2492bfd8",
+                "9a0db872efca10af"
+            ]
+        ]
+    },
+    {
+        "id": "e12e21a2ec1bc654",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Transform to Entities",
+        "func": "const item = msg.payload\n\nconst toBerlinTime = global.get('toBerlinTime');\n\n\nconst entity = {\n    \"id\": \"klinikumstadt-\" + item.id,\n    \"type\": item.type,\n    \"source\": \"KlinikumStadtSoest\",\n    \"authors\": [],\n    \"categories\": [],\n    \"content\": item.content?.rendered ?? \"\",\n    \"date\": toBerlinTime(item.date),\n    \"image\": undefined,\n    \"link\": item.link,\n    \"modified\": toBerlinTime(item.modified),\n    \"title\": item.title?.rendered ?? \"\",\n};\nmsg.links = msg.payload._links;\nmsg.originalPayload = entity;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 80,
+        "wires": [
+            [
+                "ad2cd9faa808b461"
+            ]
+        ]
+    },
+    {
+        "id": "f26f07c528da3472",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "cleanInvalidCharacters",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\n\ncleanEntity(msg.originalPayload);\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3648,
+        "y": 80,
+        "wires": [
+            [
+                "eb0c2b56c715d727"
+            ]
+        ]
+    },
+    {
+        "id": "438d696b509d8c99",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set header",
+        "func": "const bearer_token = flow.get(\"bearer_token\");\nconst bearer_token_header = bearer_token;\n\nmsg.headers = {\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/news',\n    'Authorization': bearer_token_header\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": [msg.originalPayload]\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4370,
+        "y": 80,
+        "wires": [
+            [
+                "d4bfe8491473c55a"
+            ]
+        ]
+    },
+    {
+        "id": "d4bfe8491473c55a",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "persist Klinikumstadt News on Orion",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 4850,
+        "y": 80,
+        "wires": [
+            [
+                "48fcad5f92bf1c19"
+            ]
+        ]
+    },
+    {
+        "id": "e41509b2a4624a17",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "GET Kulturbüro",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kulturbuero-soest.de/wp-json/wp/v2/posts?status=publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 720,
+        "y": 160,
+        "wires": [
+            [
+                "8a6e64f5b13d36ab"
+            ]
+        ]
+    },
+    {
+        "id": "58b17d9d5788153d",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set Author url",
+        "rules": [
+            {
+                "t": "set",
+                "p": "authorUrls",
+                "pt": "msg",
+                "to": "links.author",
+                "tot": "msg"
+            }
+        ],
+        "x": 1430,
+        "y": 160,
+        "wires": [
+            [
+                "0254e660fe155590"
+            ]
+        ]
+    },
+    {
+        "id": "0254e660fe155590",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Author Request Kulturbüro",
+        "func": "var urls = Array.isArray(msg.authorUrls) ? msg.authorUrls.map(a => a.href) : [];\n\nfor (let url of urls) {\n    node.send({\n        url: url,\n        originalPayload: msg.originalPayload,\n        links: msg.links,\n        topic: 'authors'\n    });\n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1680,
+        "y": 160,
+        "wires": [
+            [
+                "e8d242b75f49f240"
+            ]
+        ]
+    },
+    {
+        "id": "7c417230f6a9f7cb",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Author Response",
+        "func": "msg.originalPayload.authors.push(msg.payload)\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2090,
+        "y": 160,
+        "wires": [
+            [
+                "116bb859060ca0c6"
+            ]
+        ]
+    },
+    {
+        "id": "4066ccbfb5d3f104",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Image Request",
+        "func": "if(msg.imageUrls != null) {\nvar urls = msg.imageUrls.map(a => a.href);\n\n\nfor(let url of urls) {\n    node.send({\n        url: url,\n        originalPayload: msg.originalPayload,\n        links: msg.links,\n        topic: 'images'\n    });\n}\n}",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2440,
+        "y": 160,
+        "wires": [
+            [
+                "6b626ee04c2be0b6"
+            ]
+        ]
+    },
+    {
+        "id": "8d7c35a5f3a13db9",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Image Response",
+        "func": "const image = msg.payload\n\nmsg.originalPayload.image = {\n    url: image.guid.rendered,\n    description: image.caption.rendered,\n    copyright: null,\n}    \n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2790,
+        "y": 180,
+        "wires": [
+            [
+                "84d5cf0f34c4f6d0"
+            ]
+        ]
+    },
+    {
+        "id": "84d5cf0f34c4f6d0",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set categories url ",
+        "rules": [
+            {
+                "t": "set",
+                "p": "url",
+                "pt": "msg",
+                "to": "links['wp:term'][0].href",
+                "tot": "msg"
+            }
+        ],
+        "x": 2990,
+        "y": 160,
+        "wires": [
+            [
+                "225e38f541cd1811"
+            ]
+        ]
+    },
+    {
+        "id": "2dc1ddf88c450844",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Category Response",
+        "func": "msg.originalPayload.categories = msg.payload\n\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3400,
+        "y": 160,
+        "wires": [
+            [
+                "ad22e74cce29eb76"
+            ]
+        ]
+    },
+    {
+        "id": "8a6e64f5b13d36ab",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Transform to Entities",
+        "func": "const item = msg.payload\n\nconst toBerlinTime = global.get('toBerlinTime');\n\n\nconst entity = {\n    \"id\": \"kulturbuero-\" + item.id,\n    \"type\": item.type,\n    \"source\": \"Kulturbüro Soest\",\n    \"authors\": [],\n    \"categories\": [],\n   \"content\": item.content?.rendered ?? \"\",\n    \"date\": toBerlinTime(item.date),\n    \"image\": undefined,\n    \"link\": item.link,\n    \"modified\": toBerlinTime(item.modified),\n    \"title\": item.title?.rendered ?? \"\",\n};\n\nmsg.links = msg.payload._links\nmsg.originalPayload = entity;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 160,
+        "wires": [
+            [
+                "534b1a810eece74d"
+            ]
+        ]
+    },
+    {
+        "id": "ad22e74cce29eb76",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "cleanInvalidCharacters",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\n\ncleanEntity(msg.originalPayload);\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3640,
+        "y": 160,
+        "wires": [
+            [
+                "0d7b61a03d2ef424"
+            ]
+        ]
+    },
+    {
+        "id": "ae6b3c135a1d4689",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set header",
+        "func": "msg.headers = {\n    ...msg.headers,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/news',\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": [msg.originalPayload]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 4370,
+        "y": 140,
+        "wires": [
+            [
+                "fe58b74239771f3d"
+            ]
+        ]
+    },
+    {
+        "id": "116bb859060ca0c6",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Set Image url",
+        "rules": [
+            {
+                "t": "set",
+                "p": "imageUrls",
+                "pt": "msg",
+                "to": "links['wp:featuredmedia']",
+                "tot": "msg"
+            }
+        ],
+        "x": 2270,
+        "y": 160,
+        "wires": [
+            [
+                "4066ccbfb5d3f104"
+            ]
+        ]
+    },
+    {
+        "id": "463b6db83528ccfa",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Kreis Soest News",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://presse-service.de/api/Meldungen/GetMeldungenJSON?ips=551&bcomplete=true&iClientID=20",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 730,
+        "y": 260,
+        "wires": [
+            [
+                "ab2961663767f39e"
+            ]
+        ]
+    },
+    {
+        "id": "feb0237710ac3c90",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "persist Kreis Soest News on Orion",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 2120,
+        "y": 260,
+        "wires": [
+            [
+                "48fcad5f92bf1c19"
+            ]
+        ]
+    },
+    {
+        "id": "1a516d70a8f4cbf4",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set header",
+        "func": "msg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.headers = {\n    ...msg.headers,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/news',\n};\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1870,
+        "y": 260,
+        "wires": [
+            [
+                "feb0237710ac3c90"
+            ]
+        ]
+    },
+    {
+        "id": "ab2961663767f39e",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Transform to Entities",
+        "func": "const items = JSON.parse(msg.payload);\nconst toBerlinTime = global.get('toBerlinTime');\n\nconst entities = [];\n\nfunction changeDateFormat(input) {\n    let date = moment.parseZone(input, 'YYYY-MM-DDTHH:mm:ss');\n    return date.format('YYYY-MM-DDTHH:mm:ss');\n}\n\n\n\nitems.forEach(function (element) {\n\n    if (!element.cUeberschrift || !element.cMeldungPlainText) {\n        return; \n    }\n\n    let timestamp = parseInt(element.dMeldungsdatum.match(/\\d+/)[0], 10);\n    let pubDate = new Date(timestamp);\n    let isoPubDate = pubDate.toISOString().split('.')[0];\n    \n    let authorObjects = [];\n    if (element.cAnsprechpartner) {\n        let authorName = element.cAnsprechpartner.split(\",\")[0]; \n        authorObjects.push({ name: authorName });\n    }\n    \n    let image = {};\n    if (element.Medien && element.Medien.length > 0) {\n        const firstImage = element.Medien[0];\n        image = {\n            url: firstImage.URL,\n            description: firstImage.Beschreibung,\n            copyright: firstImage.Copyright\n        };\n    }\n\n    let categories = element.cRubriken ? element.cRubriken.split(',').map(category => ({\n        name: category.trim()\n    })) : [];\n\n    let link = `https://www.presse-service.de/data.aspx/static/${element.ID}.html`;\n\n    entities.push({\n        \"id\": \"kreis-soest-\" + element.ID,\n        \"type\": \"post\",\n        \"source\": \"Kreis Soest\",\n        \"content\": element.cMeldung.trim(), \n        \"date\": toBerlinTime(isoPubDate),\n        \"link\": link,\n        \"modified\": toBerlinTime(isoPubDate),\n        \"categories\": categories,\n        \"title\": element.cUeberschrift.trim() ?? \"\",\n        \"subtitle\": element.cUnterueberschrift.trim(),\n        \"image\": image,\n        \"authors\": authorObjects\n    });\n});\n\nmsg.payload = entities;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            },
+            {
+                "var": "moment",
+                "module": "moment"
+            }
+        ],
+        "x": 1000,
+        "y": 260,
+        "wires": [
+            [
+                "0ac6b4a0eabcc58a"
+            ]
+        ]
+    },
+    {
+        "id": "58589728cc250c41",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1890,
+        "y": 80,
+        "wires": [
+            [
+                "c07d5c53911b292d"
+            ]
+        ]
+    },
+    {
+        "id": "bfd3cb7920f306c2",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2598,
+        "y": 80,
+        "wires": [
+            [
+                "c61b09e5abbd95ea"
+            ]
+        ]
+    },
+    {
+        "id": "de558b0650ed66e1",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 3168,
+        "y": 80,
+        "wires": [
+            [
+                "3a32a75909bc80a6"
+            ]
+        ]
+    },
+    {
+        "id": "e8d242b75f49f240",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1890,
+        "y": 160,
+        "wires": [
+            [
+                "7c417230f6a9f7cb"
+            ]
+        ]
+    },
+    {
+        "id": "6b626ee04c2be0b6",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2610,
+        "y": 180,
+        "wires": [
+            [
+                "8d7c35a5f3a13db9"
+            ]
+        ]
+    },
+    {
+        "id": "225e38f541cd1811",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 3170,
+        "y": 160,
+        "wires": [
+            [
+                "2dc1ddf88c450844"
+            ]
+        ]
+    },
+    {
+        "id": "fe58b74239771f3d",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "persist Kulturbüro News on Orion",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 4840,
+        "y": 140,
+        "wires": [
+            [
+                "48fcad5f92bf1c19"
+            ]
+        ]
+    },
+    {
+        "id": "eb0c2b56c715d727",
+        "type": "split",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "25",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 3840,
+        "y": 80,
+        "wires": [
+            [
+                "4c3bf3acd6bc5ffa"
+            ]
+        ]
+    },
+    {
+        "id": "0d7b61a03d2ef424",
+        "type": "split",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "25",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 3830,
+        "y": 160,
+        "wires": [
+            [
+                "4c3bf3acd6bc5ffa"
+            ]
+        ]
+    },
+    {
+        "id": "86cf39655f863bd6",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set categories url ",
+        "rules": [
+            {
+                "t": "set",
+                "p": "url",
+                "pt": "msg",
+                "to": "links['wp:term'][0].href",
+                "tot": "msg"
+            }
+        ],
+        "x": 2978,
+        "y": 80,
+        "wires": [
+            [
+                "de558b0650ed66e1"
+            ]
+        ]
+    },
+    {
+        "id": "4fcc5674173d3d37",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Set Image url",
+        "rules": [
+            {
+                "t": "set",
+                "p": "imageUrls",
+                "pt": "msg",
+                "to": "links['wp:featuredmedia']",
+                "tot": "msg"
+            }
+        ],
+        "x": 2238,
+        "y": 80,
+        "wires": [
+            [
+                "34b7cd6eda75c0a6"
+            ]
+        ]
+    },
+    {
+        "id": "324d1cae73fd649e",
+        "type": "change",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set Author url",
+        "rules": [
+            {
+                "t": "set",
+                "p": "authorUrls",
+                "pt": "msg",
+                "to": "links.author",
+                "tot": "msg"
+            }
+        ],
+        "x": 1430,
+        "y": 80,
+        "wires": [
+            [
+                "3d88579b4bbb3dc4"
+            ]
+        ]
+    },
+    {
+        "id": "0ac6b4a0eabcc58a",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1210,
+        "y": 260,
+        "wires": [
+            [
+                "9689eb8e03812008"
+            ]
+        ]
+    },
+    {
+        "id": "2dbd526a2492bfd8",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "env": [
+            {
+                "name": "ORION_KEYCLOAK_CREDS",
+                "value": "{\"client_id\":\"api-access\",\"grant_type\":\"password\",\"scope\":\"api:read api:write api:delete\",\"username\":\"${FTP_CLIENT_URL}\",\"password\":\"env.get(FTP_CLIENT_URL)\",\"client_secret\":\"env.get(FTP_CLIENT_URL\"}",
+                "type": "json"
+            }
+        ],
+        "x": 390,
+        "y": 140,
+        "wires": [
+            [
+                "02414252ea9b5dfb"
+            ]
+        ]
+    },
+    {
+        "id": "02414252ea9b5dfb",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Set Access Token",
+        "func": "flow.set(\"bearer_token\", msg.headers.Authorization);\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 200,
+        "wires": [
+            [
+                "e41509b2a4624a17",
+                "44649d89cd68b2d3",
+                "463b6db83528ccfa",
+                "7b21167bfafb4249",
+                "5bb584c498668a5f"
+            ]
+        ]
+    },
+    {
+        "id": "fdd9d17e2ef402f4",
+        "type": "comment",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "News",
+        "info": "# ORION",
+        "x": 70,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "7b21167bfafb4249",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "GET Soest News V2",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://presse-service.de/api/Meldungen/GetMeldungenJSON?ips=1591&bcomplete=true&iClientID=22",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 700,
+        "y": 340,
+        "wires": [
+            [
+                "f4e310cf2b9b2ff7"
+            ]
+        ]
+    },
+    {
+        "id": "f4e310cf2b9b2ff7",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Transform to Entities",
+        "func": "const items = msg.payload;\nconst toBerlinTime = global.get('toBerlinTime');\n\nfunction mapNewsItem(element) {\n\n    if (!element.cUeberschrift || !element.cMeldung) {\n        return;\n    }\n\n    const categories = element.cRubriken\n        ? element.cRubriken.split(',').map(cat => ({ name: cat.trim() }))\n        : [];\n\n\n    let image = {};\n    if (element.Medien && element.Medien.length > 0) {\n        const firstImage = element.Medien[0];\n        image = {\n            url: firstImage.URL,\n            description: firstImage.Beschreibung,\n            copyright: firstImage.Copyright\n        };\n    }\n\n    let timestamp = parseInt(element.dMeldungsdatum.match(/\\d+/)[0], 10);\n    let pubDate = new Date(timestamp);\n    let isoPubDate = pubDate.toISOString().split('.')[0];\n\n    const authors = [{ name: \"Stadt Soest\" }];\n\n    return {\n        id: `soest-${element.ID}`,\n        type: \"post\",\n        source: \"Stadt Soest\",\n        content: element.cMeldung.trim(),\n        date: toBerlinTime(isoPubDate),\n        link: `https://www.presse-service.de/public/Single.aspx?iid=${element.ID}`,\n        modified: toBerlinTime(isoPubDate),\n        categories: categories,\n        title: element.cUeberschrift.trim() ?? \"\",\n        subtitle: element.cUnterueberschrift?.trim() && element.cTeaser\n            ? element.cUnterueberschrift.trim() + \"<p>\" + element.cTeaser + \"</p>\"\n            : element.cUnterueberschrift?.trim() || element.cTeaser || \"\",\n        image: image,\n        authors: authors\n    };\n}\n\nconst entities = items.map(mapNewsItem);\n\nmsg.payload = entities;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 340,
+        "wires": [
+            [
+                "0ac0be6d7122f6bb"
+            ]
+        ]
+    },
+    {
+        "id": "0ac0be6d7122f6bb",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1170,
+        "y": 340,
+        "wires": [
+            [
+                "db15a2fb3334c1e1"
+            ]
+        ]
+    },
+    {
+        "id": "a847e38cd5db657f",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set header",
+        "func": "msg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.headers = {\n    ...msg.headers,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/news',\n};\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1870,
+        "y": 340,
+        "wires": [
+            [
+                "8b31d8da7cc8fc9e"
+            ]
+        ]
+    },
+    {
+        "id": "8b31d8da7cc8fc9e",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "persist Soest News V2 on Orion",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 2110,
+        "y": 340,
+        "wires": [
+            [
+                "48fcad5f92bf1c19"
+            ]
+        ]
+    },
+    {
+        "id": "5bb584c498668a5f",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "SO IST SOEST",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://www.so-ist-soest.de/de/aktuelles/rss.php",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 640,
+        "y": 420,
+        "wires": [
+            [
+                "e1346c5742655132"
+            ]
+        ]
+    },
+    {
+        "id": "e1346c5742655132",
+        "type": "xml",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 790,
+        "y": 420,
+        "wires": [
+            [
+                "3a375e6340da08b0"
+            ]
+        ]
+    },
+    {
+        "id": "3a375e6340da08b0",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Transform to Entities",
+        "func": "const items = msg.payload.rss.channel[0].item\n\nfunction mapNewsItem(element) {\n\n    let images = [];\n    if (element.enclosure) {\n        images = element.enclosure.map(function (enc) {\n            return enc.$ || {};\n        });\n    }\n\n    const authors = [{ name: \"So ist Soest\" }];\n    \n     const categories = element.category \n        ? element.category.map(cat => ({name: cat}))\n        : [];\n\n    return {\n        id: encodeURIComponent(element.guid[0]),\n        type: \"post\",\n        source: \"So ist Soest\",\n        content: element.description[0],\n        date: new Date(element.pubDate[0]).toISOString(),\n        link: element.link[0] || \"\",\n        modified: new Date(element.pubDate[0]),\n        categories: categories,\n        title: element.title[0] ?? \"\",\n        image: images[0],\n        authors: authors\n    };\n}\n\nconst entities = items.map(mapNewsItem);\n\nmsg.payload = entities;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 420,
+        "wires": [
+            [
+                "cbbef00460e9eeb5"
+            ]
+        ]
+    },
+    {
+        "id": "cbbef00460e9eeb5",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1170,
+        "y": 420,
+        "wires": [
+            [
+                "4d3259b77d32f2d9"
+            ]
+        ]
+    },
+    {
+        "id": "9a0db872efca10af",
+        "type": "subflow:36c6598ad02a8ffd",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "toISODate",
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "2dbd526a2492bfd8"
+            ]
+        ]
+    },
+    {
+        "id": "2eff9e260ffb805b",
+        "type": "http request",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "persist So ist Soest News on Orion",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 2120,
+        "y": 420,
+        "wires": [
+            [
+                "48fcad5f92bf1c19"
+            ]
+        ]
+    },
+    {
+        "id": "fa9a5fcbb6cc603b",
+        "type": "function",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "set header",
+        "func": "msg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.headers = {\n    ...msg.headers,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/news',\n};\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1870,
+        "y": 420,
+        "wires": [
+            [
+                "2eff9e260ffb805b"
+            ]
+        ]
+    },
+    {
+        "id": "48fcad5f92bf1c19",
+        "type": "subflow:6a16a7a2a721f7cf",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 4900,
+        "y": 400,
+        "wires": [
+            [
+                "88d4d790d29eeb8c"
+            ]
+        ]
+    },
+    {
+        "id": "a1be091a01ebac92",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1630,
+        "y": 260,
+        "wires": [
+            [
+                "1a516d70a8f4cbf4"
+            ]
+        ]
+    },
+    {
+        "id": "8da1597812149413",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1630,
+        "y": 340,
+        "wires": [
+            [
+                "a847e38cd5db657f"
+            ]
+        ]
+    },
+    {
+        "id": "400c9d9877cd20ff",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1630,
+        "y": 420,
+        "wires": [
+            [
+                "fa9a5fcbb6cc603b"
+            ]
+        ]
+    },
+    {
+        "id": "4c3bf3acd6bc5ffa",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 4130,
+        "y": 120,
+        "wires": [
+            [
+                "438d696b509d8c99",
+                "ae6b3c135a1d4689"
+            ]
+        ]
+    },
+    {
+        "id": "9689eb8e03812008",
+        "type": "subflow:5585db6718294ff8",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1390,
+        "y": 260,
+        "wires": [
+            [
+                "a1be091a01ebac92"
+            ]
+        ]
+    },
+    {
+        "id": "db15a2fb3334c1e1",
+        "type": "subflow:5585db6718294ff8",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1370,
+        "y": 340,
+        "wires": [
+            [
+                "8da1597812149413"
+            ]
+        ]
+    },
+    {
+        "id": "4d3259b77d32f2d9",
+        "type": "subflow:5585db6718294ff8",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1370,
+        "y": 420,
+        "wires": [
+            [
+                "400c9d9877cd20ff"
+            ]
+        ]
+    },
+    {
+        "id": "ad2cd9faa808b461",
+        "type": "subflow:5585db6718294ff8",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1230,
+        "y": 80,
+        "wires": [
+            [
+                "324d1cae73fd649e"
+            ]
+        ]
+    },
+    {
+        "id": "534b1a810eece74d",
+        "type": "subflow:5585db6718294ff8",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "",
+        "x": 1230,
+        "y": 160,
+        "wires": [
+            [
+                "58b17d9d5788153d"
+            ]
+        ]
+    },
+    {
+        "id": "88d4d790d29eeb8c",
+        "type": "debug",
+        "z": "85acbfe7f6b3c6b7",
+        "name": "Log orion news response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 5190,
+        "y": 400,
+        "wires": []
+    }
+]

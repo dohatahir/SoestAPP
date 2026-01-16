@@ -1,0 +1,53 @@
+<div class="card p-4" [formGroup]="configForm">
+  <h2 class="text-xl font-bold mb-4">POIs Widget Konfiguration</h2>
+
+  <div class="grid grid-cols-1 gap-4">
+    <div class="mb-4">
+      <label for="categories" class="block font-medium mb-2">Kategorien</label>
+      <p-multiSelect
+        id="categories"
+        formControlName="categories"
+        [options]="categories"
+        placeholder="Kategorien auswählen"
+        appendTo="body"
+        class="w-full">
+      </p-multiSelect>
+      <small class="text-gray-500">Standardmäßig sind alle Kategorien ausgewählt.</small>
+    </div>
+
+    <div class="mb-4 mt-4">
+      <h3 class="text-lg font-medium mb-2">Filter Testen</h3>
+      <p class="text-gray-500 mb-2">
+        Klicken Sie auf den Button, um den aktuellen Filter zu testen und zu sehen, wie viele POIs
+        mit diesem Filter gefunden werden.
+      </p>
+      <div class="flex flex-col gap-2">
+        <p-button label="Filter testen" icon="pi pi-filter" (onClick)="testFilter()"> </p-button>
+        <div class="text-sm text-gray-500 mt-2">
+          <strong>Aktueller Filter: </strong>
+          @if (selectedCategories.length === categories.length) {
+            <code class="rounded"> Kein Filter (alle POIs werden angezeigt) </code>
+          }
+
+          @if (selectedCategories.length < categories.length) {
+            <code class="rounded">
+              <span>
+                Kategorien: {{ selectedCategories.length }} von {{ categories.length }} ausgewählt
+              </span>
+            </code>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-end">
+      <p-button
+        label="Konfiguration bestätigen"
+        icon="pi pi-check"
+        styleClass="p-button-success"
+        (onClick)="confirmConfiguration()">
+      </p-button>
+    </div>
+  </div>
+  <p-toast></p-toast>
+</div>

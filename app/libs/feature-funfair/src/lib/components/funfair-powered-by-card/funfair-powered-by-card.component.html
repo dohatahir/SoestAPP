@@ -1,0 +1,11 @@
+<div class="wms-card default-card" *transloco="let t">
+  <img alt="" [src]="poweredByContent.logo" />
+  <p [innerHTML]="t(poweredByContent.title)"></p>
+  <p [innerHTML]="t(poweredByContent.text)"></p>
+  <lib-custom-vertical-button
+    [buttonType]="customButtonType.link"
+    [colorScheme]="customButtonColorScheme.inherit"
+    [externalUrl]="poweredByContent.link"
+    [startIcon]="'open_in_new'"
+    [title]="tryParseHostname(poweredByContent.link)"></lib-custom-vertical-button>
+</div>

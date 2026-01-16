@@ -1,0 +1,128 @@
+[
+  {
+    "displayName": "Leckgadum",
+    "parkingType": "GARAGE",
+    "description": null,
+    "maximumAllowedHeight": "1.9m",
+    "priceDescription": {
+      "DE": "Erste Stunde: 0,50€, danach jede Stunde: 1,00€",
+      "EN": "First hour: €0.50, then each hour: €1.00"
+    },
+    "openingHoursSpecification": [
+      {
+        "dayOfWeek": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr"
+        ],
+        "opens": "08:00",
+        "closes": "20:30"
+      },
+      {
+        "dayOfWeek": [
+          "Sa"
+        ],
+        "opens": "08:00",
+        "closes": "18:30"
+      }
+    ],
+    "id": "1",
+    "type": "OffStreetParking",
+    "name": "PH Leckgadum",
+    "allowedVehicleType": [
+      "car"
+    ],
+    "totalSpotNumber": 250,
+    "availableSpotNumber": 132,
+    "occupiedSpotNumber": 118,
+    "occupancyModified": "2024-07-03T13:39:00.000Z",
+    "address": {
+      "addressCounty": "Germany",
+      "addressLocality": "Soest",
+      "addressRegion": "North Rhine-Westphalia",
+      "postalCode": "59494",
+      "streetAddress": "Dominikanerstraße",
+      "streetNr": "5"
+    },
+    "unclassifiedSlots": {
+      "totalSpotNumber": 250,
+      "availableSpotNumber": 132,
+      "occupiedSpotNumber": 118
+    },
+    "status": [
+      "open"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.102893,
+        51.574535
+      ]
+    }
+  },
+  {
+    "displayName": "Am Brüdertor",
+    "parkingType": "UNDERGROUND",
+    "description": null,
+    "maximumAllowedHeight": "1.9m",
+    "priceDescription": {
+      "DE": "Erste Stunde: 0,50€, danach jede Stunde: 1,00€",
+      "EN": "First hour: €0.50, then each hour: €1.00"
+    },
+    "openingHoursSpecification": [
+      {
+        "dayOfWeek": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr"
+        ],
+        "opens": "08:00",
+        "closes": "20:30"
+      },
+      {
+        "dayOfWeek": [
+          "Sa"
+        ],
+        "opens": "08:00",
+        "closes": "18:30"
+      }
+    ],
+    "id": "2",
+    "type": "OffStreetParking",
+    "name": "PH Isenacker 1",
+    "allowedVehicleType": [
+      "car"
+    ],
+    "totalSpotNumber": 61,
+    "availableSpotNumber": 23,
+    "occupiedSpotNumber": 38,
+    "occupancyModified": "2024-07-03T13:39:00.000Z",
+    "address": {
+      "addressCounty": "Germany",
+      "addressLocality": "Soest",
+      "addressRegion": "North Rhine-Westphalia",
+      "postalCode": "59494",
+      "streetAddress": "Brüder-Walburger-Wallstraße",
+      "streetNr": "5"
+    },
+    "unclassifiedSlots": {
+      "totalSpotNumber": 61,
+      "availableSpotNumber": 23,
+      "occupiedSpotNumber": 38
+    },
+    "status": [
+      "open"
+    ],
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        8.104741,
+        51.577056
+      ]
+    }
+  }
+]

@@ -1,0 +1,129 @@
+<ion-header
+  *transloco="let t"
+  [ngClass]="{
+    'ion-header-not-scrolled': !isScrolled,
+    'ion-header-is-scrolled': isScrolled,
+  }"
+  class="custom-header header-collapse-condense-inactive"
+  mode="ios"
+  style="view-transition-name: match-element">
+  <ion-toolbar
+    class="scrolled-toolbar ion-no-padding"
+    [ngClass]="{
+      'ion-toolbar-not-scrolled': !isScrolled,
+      'ion-toolbar-is-scrolled': isScrolled,
+    }"
+    mode="ios">
+    @if (showBackButton) {
+      <ion-buttons slot="start">
+        @if (backButtonClick.observed) {
+          <ion-button (click)="emitButtonClick()">
+            <lib-general-icon
+              [size]="iconFontSize.tiny"
+              [type]="iconType.materialSymbolsOutlined"
+              name="arrow_back_ios_new"
+              data-test="close-modal-back-button"></lib-general-icon>
+            {{ t('ui.back') }}
+          </ion-button>
+        } @else {
+          <ion-back-button
+            [attr.aria-hidden]="true"
+            [text]="t('ui.back')"
+            [defaultHref]="defaultHref"
+            data-test="back-button"></ion-back-button>
+        }
+      </ion-buttons>
+    }
+
+    @if (hasLogo && settingsPageRoute) {
+      <ion-buttons slot="start">
+        <a
+          [attr.aria-label]="t('ui.settings')"
+          [routerLink]="settingsPageRoute"
+          class="settings settings-left">
+          <lib-general-icon
+            [color]="iconColor.mainForeground"
+            [size]="iconFontSize.medium"
+            [type]="iconType.materialIconsOutlined"
+            name="tune"></lib-general-icon>
+        </a>
+      </ion-buttons>
+    }
+
+    <ion-title
+      [lang]="titleLang"
+      [ngClass]="{
+        title: true,
+        'content-font': useContentFont,
+        'ion-title-spacer': showBackButton,
+      }"
+      [translate]="titleLang === 'de' ? 'yes' : 'no'"
+      aria-level="1"
+      role="heading">
+      <ng-container>{{ pageTitle }}</ng-container>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      @if (hasLogo) {
+        <a [routerLink]="'/'" class="brand-link" aria-label="Home">
+          <img
+            class="brand-logo"
+            [src]="logoSrc!"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            fetchpriority="low" />
+        </a>
+      }
+
+      @if (!hasLogo && settingsPageRoute) {
+        <a [attr.aria-label]="t('ui.settings')" [routerLink]="settingsPageRoute" class="settings">
+          <lib-general-icon
+            [color]="iconColor.mainForeground"
+            [size]="iconFontSize.medium"
+            [type]="iconType.materialIconsOutlined"
+            name="tune"></lib-general-icon>
+        </a>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ng-container
+  [libViewTransition]="{
+    useActiveRoute: true,
+    single: true,
+  }">
+  <ion-content
+    #content
+    (ionScroll)="onContentScroll($event)"
+    *transloco="let t"
+    [fullscreen]="true"
+    [ngClass]="{ 'no-edge-spacing': removeEdgeSpacing }"
+    [scrollEvents]="true"
+    [style.--background]="'var(--layer1)'"
+    [style.background]="'var(--layer1)'"
+    [libTransitionName]="'container'">
+    <ion-header class="condensed-header" collapse="condense" mode="ios">
+      <ion-toolbar class="ion-no-padding">
+        <h1
+          [lang]="titleLang"
+          [ngClass]="{ 'condensed-title': true, 'content-font': useContentFont }"
+          [translate]="titleLang === 'de' ? 'yes' : 'no'"
+          aria-level="1"
+          [libTransitionName]="'title'">
+          {{ pageTitle }}
+          @if (lastUpdated) {
+            <span class="last-updated">
+              {{
+                t('for_you.updated', {
+                  time: (lastUpdated | localizedTimeDistancePipe | async),
+                })
+              }}
+            </span>
+          }
+        </h1>
+      </ion-toolbar>
+    </ion-header>
+    <ng-content></ng-content>
+  </ion-content>
+</ng-container>

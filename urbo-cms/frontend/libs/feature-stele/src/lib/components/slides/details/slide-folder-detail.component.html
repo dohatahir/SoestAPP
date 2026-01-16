@@ -1,0 +1,124 @@
+<div class="card p-4">
+  <div class="flex items-center justify-between mb-3">
+    <div>
+      <h2 class="text-xl font-semibold">
+        Slides verwalten
+        @if (folder?.name) {
+          <span class="opacity-70">– {{ folder!.name }}</span>
+        }
+      </h2>
+      @if (folder?.description) {
+        <div class="text-sm text-gray-600 mt-1 mb-4 whitespace-pre-line">
+          {{ folder!.description }}
+        </div>
+      }
+    </div>
+
+    <div class="flex gap-2">
+      <input
+        #fileInput
+        type="file"
+        multiple
+        accept="image/*,application/pdf,video/mp4"
+        (change)="onFilesSelected($event)"
+        class="hidden" />
+      <button pButton pRipple type="button" (click)="pickFiles()">
+        <i class="pi pi-upload mr-2"></i> Slide hochladen
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
+    @for (s of slides; track s.id; let i = $index) {
+      <div class="border rounded-md overflow-hidden">
+        <div class="flex justify-between items-center p-2 text-xs text-gray-500">
+          <span class="font-semibold">Slide {{ s.sortIndex + 1 }}</span>
+          <span class="break-all">{{ s.mediaFilename }}</span>
+        </div>
+        <div class="flex justify-center items-center" style="height: 160px">
+          @if (s.mediaType.startsWith('image/')) {
+            <img
+              [src]="s.url"
+              alt=""
+              class="object-contain max-h-full max-w-full"
+              style="max-width: 300px" />
+          } @else if (s.mediaType === 'application/pdf') {
+            <a [href]="s.url" target="_blank" class="text-blue-600 underline"> PDF öffnen </a>
+          } @else if (s.mediaType === 'video/mp4' || s.mediaType.startsWith('video/')) {
+            <video
+              [src]="s.url"
+              class="object-contain max-h-full max-w-full"
+              style="max-width: 300px"
+              muted
+              playsinline
+              controls></video>
+          } @else {
+            <span class="text-xs text-gray-500">Unbekanntes Medium</span>
+          }
+        </div>
+        <div class="p-2 flex justify-between">
+          <div class="flex gap-1">
+            <p-button icon="pi pi-arrow-left" [disabled]="i === 0" (onClick)="moveSlide(i, 'up')">
+            </p-button>
+            <p-button
+              icon="pi pi-arrow-right"
+              [disabled]="i === slides.length - 1"
+              (onClick)="moveSlide(i, 'down')">
+            </p-button>
+          </div>
+          <p-button severity="danger" icon="pi pi-trash" (onClick)="deleteSlide(s)"> </p-button>
+        </div>
+      </div>
+    }
+
+    @if (slides.length === 0) {
+      <div class="col-span-full text-center text-gray-500">Keine Slides im Ordner.</div>
+    }
+  </div>
+</div>
+
+<p-dialog
+  [(visible)]="pendingDialogVisible"
+  [modal]="true"
+  [style]="{ width: '800px', maxWidth: '95vw' }"
+  [dismissableMask]="true"
+  header="Vorgemerkte Slides ({{ pendingSlides.length }})">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    @for (p of pendingSlides; track p.mediaFilename + p.url) {
+      <div class="border rounded-md overflow-hidden">
+        <div class="p-2 text-xs text-gray-500 break-all">{{ p.mediaFilename }}</div>
+        <div class="flex justify-center items-center" style="height: 160px">
+          @if (p.mediaType.startsWith('image/')) {
+            <img
+              [src]="p.url"
+              alt=""
+              class="object-contain max-h-full max-w-full"
+              style="max-width: 300px" />
+          } @else if (p.mediaType === 'video/mp4' || p.mediaType.startsWith('video/')) {
+            <div class="flex justify-center items-center h-40 overflow-hidden">
+              <video
+                [src]="p.url"
+                class="max-w-full max-h-full object-contain"
+                muted
+                playsinline
+                controls></video>
+            </div>
+          } @else {
+            <span class="text-xs text-gray-500">Unbekanntes Medium</span>
+          }
+        </div>
+        <div class="p-2 flex justify-end">
+          <p-button severity="danger" icon="pi pi-trash" (onClick)="removePending($index)">
+          </p-button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-end gap-2">
+      <p-button class="p-button-text" (onClick)="discardPending()"> Verwerfen </p-button>
+      <p-button (onClick)="confirmAddSlides()"> Hinzufügen ({{ pendingSlides.length }}) </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

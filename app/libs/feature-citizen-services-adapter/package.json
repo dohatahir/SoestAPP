@@ -1,0 +1,14 @@
+{
+  "name": "@sw-code/urbo-citizen-services-adapter",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-backend-api": "workspace:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-feature-citizen-services": "workspace:",
+    "@sw-code/urbo-search-api": "workspace:",
+    "@sw-code/urbo-ui": "1.0.0",
+    "rxjs": "catalog:"
+  }
+}

@@ -1,0 +1,15 @@
+<p-card header="Ungemappte Kategorien">
+  <p class="mb-4">
+    Hier findest du alle Kategorien der Quellen, die noch nicht konsolidiert oder übersetzt wurden.
+  </p>
+  @for (group of unmappedSourceCategories; track group) {
+    <div class="mb-6">
+      <h4 class="font-semibold text-lg mb-2">{{ group.apiSource }}:</h4>
+      <div class="flex flex-wrap gap-2">
+        @for (name of group.names; track name) {
+          <p-tag rounded="true" [value]="name"></p-tag>
+        }
+      </div>
+    </div>
+  }
+</p-card>

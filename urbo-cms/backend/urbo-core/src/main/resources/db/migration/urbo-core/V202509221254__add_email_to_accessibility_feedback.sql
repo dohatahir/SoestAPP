@@ -1,0 +1,1 @@
+ALTER TABLE accessibility_feedback ADD COLUMN email TEXT;

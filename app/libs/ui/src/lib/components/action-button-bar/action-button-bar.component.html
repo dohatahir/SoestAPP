@@ -1,0 +1,13 @@
+<div [class.wrap]="wrap" class="icon-row">
+  @for (action of actions; track action.label) {
+    @if (isActionVisible(action)) {
+      <lib-custom-selectable-icon-text-button
+        [icon]="action.icon"
+        [text]="action.label"
+        [selected]="action.selected ?? false"
+        [applySelectionStyle]="true"
+        [linkUrl]="action.linkUrl"
+        (selectedChange)="handleClick(action)"></lib-custom-selectable-icon-text-button>
+    }
+  }
+</div>

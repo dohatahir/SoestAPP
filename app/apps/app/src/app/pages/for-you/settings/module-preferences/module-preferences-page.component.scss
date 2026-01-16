@@ -1,0 +1,115 @@
+ion-content,
+ion-list,
+ion-item,
+ion-list-header {
+  padding: 0;
+  margin: 0;
+  background: var(--layer1);
+  --background: var(--layer1);
+}
+
+.settings-section {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.section-title {
+  color: var(--Secondary-Foreground);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.section-divider {
+  align-self: stretch;
+  height: 0.0625rem;
+  opacity: 0.2;
+  background: var(--Main-Foreground);
+}
+
+.settings-items-container {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-item {
+  display: flex;
+  flex-direction: column;
+
+  &.last-item {
+    margin-bottom: 0;
+  }
+}
+
+.item-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.item-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item-title {
+  color: var(--Main-Foreground);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.item-description {
+  opacity: 0.8;
+  color: var(--Secondary-Foreground);
+  font-size: 1.0625rem;
+  font-weight: 450;
+}
+
+.item-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  ::ng-deep ion-toggle {
+    --handle-width: 1.25rem;
+    --handle-height: 1.25rem;
+    --background: rgba(0, 0, 0, 0.1);
+    --background-checked: var(--ion-color-primary, #3880ff);
+  }
+}
+
+.item-divider {
+  align-self: stretch;
+  height: 0.0625rem;
+  opacity: 0.2;
+  background: var(--Main-Foreground, rgba(0, 0, 0, 0.7));
+  margin: 0.25rem 0;
+}
+
+.loading-section {
+  padding: 1rem 0;
+}
+
+::ng-deep lib-checkbox-setting ion-label {
+  display: none;
+}

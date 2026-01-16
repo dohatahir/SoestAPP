@@ -1,0 +1,12 @@
+{
+  "name": "@sw-code/urbo-cms-file-api",
+  "version": "1.0.0-8661",
+  "private": false,
+  "peerDependencies": {},
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "app/libs/file-api"
+  }
+}

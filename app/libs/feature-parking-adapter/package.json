@@ -1,0 +1,12 @@
+{
+  "name": "@sw-code/urbo-parking-adapter",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-backend-api": "workspace:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-feature-parking": "workspace:",
+    "rxjs": "catalog:"
+  }
+}

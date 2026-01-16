@@ -1,0 +1,49 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('for_you.for_you_menu_title')"
+  class="ion-page">
+  <div class="content-spacing-medium-medium">
+    <div class="settings-section">
+      <div class="section-header">
+        <div class="section-title">{{ t('for_you.menu_tell_me_topics') }}</div>
+      </div>
+
+      @if (isLoadingModulePreferences) {
+        <div class="loading-section">
+          <lib-skeleton-settings [skeletonCount]="4"></lib-skeleton-settings>
+        </div>
+      }
+
+      @if (!isLoadingModulePreferences) {
+        <div class="settings-items-container">
+          @for (menuItemGroup of menuItemGroups; track menuItemGroup; let lastGroup = $last) {
+            <div class="settings-group">
+              @for (feature of menuItemGroup.menuItems; track feature; let last = $last) {
+                <div class="settings-item" [class.last-item]="last">
+                  <div class="item-content">
+                    <div class="item-text">
+                      <div class="item-title">{{ t(feature.title) }}</div>
+                    </div>
+                    <div class="item-toggle">
+                      <lib-checkbox-setting
+                        (checkedChange)="toggleChanged(feature, $event)"
+                        [checked]="toggleStates[feature.baseRoutingPath]"
+                        localizedTitle="">
+                      </lib-checkbox-setting>
+                    </div>
+                  </div>
+                  @if (!last) {
+                    <div class="item-divider"></div>
+                  }
+                </div>
+              }
+              @if (!lastGroup) {
+                <div class="item-divider"></div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</lib-condensed-header-layout>

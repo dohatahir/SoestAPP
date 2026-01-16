@@ -1,0 +1,30 @@
+{
+  "name": "app",
+  "dependencies": {
+    "@capacitor/ios": "../../node_modules/@capacitor/ios",
+    "@capacitor/android": "../../node_modules/@capacitor/android",
+    "@capacitor-community/file-opener": "../../node_modules/@capacitor-community/file-opener",
+    "@capacitor/app": "../../node_modules/@capacitor/app",
+    "@capacitor/app-launcher": "../../node_modules/@capacitor/app-launcher",
+    "@capacitor/browser": "../../node_modules/@capacitor/browser",
+    "@capacitor/clipboard": "../../node_modules/@capacitor/clipboard",
+    "@capacitor/core": "../../node_modules/@capacitor/core",
+    "@capacitor/device": "../../node_modules/@capacitor/device",
+    "@capacitor/filesystem": "../../node_modules/@capacitor/filesystem",
+    "@capacitor/geolocation": "../../node_modules/@capacitor/geolocation",
+    "@capacitor/keyboard": "../../node_modules/@capacitor/keyboard",
+    "@capacitor/local-notifications": "../../node_modules/@capacitor/local-notifications",
+    "@capacitor/network": "../../node_modules/@capacitor/network",
+    "@capacitor/preferences": "../../node_modules/@capacitor/preferences",
+    "@capacitor/screen-orientation": "../../node_modules/@capacitor/screen-orientation",
+    "@capacitor/share": "../../node_modules/@capacitor/share",
+    "capacitor-native-settings": "../../node_modules/capacitor-native-settings",
+    "capacitor-plugin-safe-area": "../../node_modules/capacitor-plugin-safe-area",
+    "cordova-plugin-calendar": "../../node_modules/cordova-plugin-calendar",
+    "@aparajita/capacitor-dark-mode": "../../node_modules/@aparajita/capacitor-dark-mode",
+    "@capawesome/capacitor-app-update": "../../node_modules/@capawesome/capacitor-app-update"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "../../node_modules/@capacitor/cli"
+  }
+}

@@ -1,0 +1,100 @@
+<div class="card card grid grid-cols-1 gap-3">
+  @if (selectedStele) {
+    <span for="title" class="font-bold text-xl">{{ title }}</span>
+
+    <form #steleForm="ngForm" class="flex flex-col grid grid-cols-1 gap-2">
+      <div class="flex flex-col">
+        <label for="name" class="text-sm font-medium mb-1">Name</label>
+        <input
+          id="name"
+          type="text"
+          pInputText
+          [(ngModel)]="selectedStele.name"
+          name="name"
+          #name="ngModel"
+          class="w-full"
+          [ngClass]="{
+            'p-invalid': name.invalid && (name.dirty || name.touched || formSubmitted),
+          }"
+          required />
+        @if (name.invalid && (name.dirty || name.touched || formSubmitted)) {
+          <small class="p-error"> Name ist erforderlich </small>
+        }
+      </div>
+      <div class="flex flex-col">
+        <label for="steleConfigurationId" class="text-sm font-medium mb-1">Konfiguration</label>
+        <p-select
+          id="steleConfigurationId"
+          [options]="configOptions"
+          [(ngModel)]="selectedStele.steleConfigurationId"
+          name="steleConfigurationId"
+          #steleConfigurationId="ngModel"
+          optionLabel="label"
+          optionValue="value"
+          [filter]="true"
+          filterBy="label"
+          [showClear]="false"
+          placeholder="Konfiguration auswählen"
+          class="w-full"
+          [ngClass]="{
+            'p-invalid':
+              steleConfigurationId.invalid &&
+              (steleConfigurationId.dirty || steleConfigurationId.touched || formSubmitted),
+          }"
+          appendTo="body"
+          required></p-select>
+        @if (
+          steleConfigurationId.invalid &&
+          (steleConfigurationId.dirty || steleConfigurationId.touched || formSubmitted)
+        ) {
+          <small class="p-error"> Konfiguration ist erforderlich </small>
+        }
+      </div>
+      <div class="flex flex-col md:flex-row md:space-x-4">
+        <div class="flex flex-col flex-1 mb-4 md:mb-0">
+          <label for="latitude" class="text-sm font-medium mb-1">Breitengrad</label>
+          <input
+            id="latitude"
+            type="number"
+            pInputText
+            [(ngModel)]="selectedStele.geolocation.latitude"
+            name="latitude"
+            #latitude="ngModel"
+            class="w-full"
+            [ngClass]="{
+              'p-invalid':
+                latitude.invalid && (latitude.dirty || latitude.touched || formSubmitted),
+            }"
+            required />
+          @if (latitude.invalid && (latitude.dirty || latitude.touched || formSubmitted)) {
+            <small class="p-error"> Breitengrad ist erforderlich </small>
+          }
+        </div>
+        <div class="flex flex-col flex-1">
+          <label for="longitude" class="text-sm font-medium mb-1">Längengrad</label>
+          <input
+            id="longitude"
+            type="number"
+            pInputText
+            [(ngModel)]="selectedStele.geolocation.longitude"
+            name="longitude"
+            #longitude="ngModel"
+            class="w-full"
+            [ngClass]="{
+              'p-invalid':
+                longitude.invalid && (longitude.dirty || longitude.touched || formSubmitted),
+            }"
+            required />
+          @if (longitude.invalid && (longitude.dirty || longitude.touched || formSubmitted)) {
+            <small class="p-error"> Längengrad ist erforderlich </small>
+          }
+        </div>
+      </div>
+    </form>
+  }
+
+  <div class="flex justify-end space-x-2">
+    <p-button label="Speichern" icon="pi pi-check" (onClick)="saveStele()"></p-button>
+  </div>
+</div>
+>

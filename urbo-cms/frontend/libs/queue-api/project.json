@@ -1,0 +1,29 @@
+{
+  "name": "queue-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/queue-api/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "project": "libs/queue-api/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/queue-api/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/queue-api/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

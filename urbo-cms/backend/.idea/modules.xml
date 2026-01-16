@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+    <component name="ProjectModuleManager">
+        <modules>
+            <module fileurl="file://$PROJECT_DIR$/.idea/modules/urbo-legal/urbo-cms.urbo-legal.main.iml" filepath="$PROJECT_DIR$/.idea/modules/urbo-legal/urbo-cms.urbo-legal.main.iml" />
+            <module fileurl="file://$PROJECT_DIR$/.idea/modules/urbo-legal/urbo-cms.urbo-legal.test.iml" filepath="$PROJECT_DIR$/.idea/modules/urbo-legal/urbo-cms.urbo-legal.test.iml" />
+            <module fileurl="file://$PROJECT_DIR$/.idea/modules/urbo-notification-subscription/urbo-cms.urbo-notification-subscription.test.iml" filepath="$PROJECT_DIR$/.idea/modules/urbo-notification-subscription/urbo-cms.urbo-notification-subscription.test.iml" />
+            <module fileurl="file://$PROJECT_DIR$/.idea/modules/urbo-stele/urbo-cms.urbo-stele.test.iml" filepath="$PROJECT_DIR$/.idea/modules/urbo-stele/urbo-cms.urbo-stele.test.iml" />
+            <module fileurl="file://$PROJECT_DIR$/.idea/modules/urbo-weather-client/urbo-cms.urbo-weather-client.test.iml" filepath="$PROJECT_DIR$/.idea/modules/urbo-weather-client/urbo-cms.urbo-weather-client.test.iml" />
+        </modules>
+    </component>
+</project>

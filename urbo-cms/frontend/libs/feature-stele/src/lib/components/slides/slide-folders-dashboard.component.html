@@ -1,0 +1,67 @@
+<urbo-cms-ui-table
+  [data]="folders"
+  [columns]="cols"
+  [paginator]="true"
+  [rows]="rows"
+  [totalRecords]="total"
+  [lazy]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [customActionTemplate]="customAction"
+  (createButtonClick)="openCreate()"
+  (pageChange)="onPageChange($event)"
+  (globalFilter)="onGlobalFilter($event)">
+</urbo-cms-ui-table>
+
+<ng-template #customAction let-item>
+  <div class="flex gap-1">
+    <p-button
+      rounded="true"
+      icon="pi pi-pencil"
+      severity="warn"
+      class="p-1"
+      (onClick)="openEdit(item)"></p-button>
+    <p-button
+      rounded="true"
+      icon="pi pi-images"
+      severity="warn"
+      class="p-1"
+      (onClick)="goToSlides(item)"></p-button>
+    <p-button icon="pi pi-trash" severity="danger" class="p-1" (onClick)="delete(item)"></p-button>
+  </div>
+</ng-template>
+
+<p-dialog
+  [(visible)]="dialogVisible"
+  [modal]="true"
+  [style]="{ width: '500px', maxWidth: '95vw' }"
+  [dismissableMask]="true"
+  header="{{ editing ? 'Ordner bearbeiten' : 'Ordner erstellen' }}">
+  <div class="flex flex-col gap-3">
+    <div>
+      <label for="name" class="text-sm font-medium mb-1 block">Name *</label>
+      <input
+        name="name"
+        type="text"
+        pInputText
+        [(ngModel)]="form.name"
+        maxlength="120"
+        class="w-full" />
+    </div>
+
+    <div>
+      <label for="description" class="text-sm font-medium mb-1 block">Beschreibung</label>
+      <textarea
+        name="description"
+        pInputTextarea
+        [(ngModel)]="form.description"
+        maxlength="500"
+        rows="3"
+        class="w-full"></textarea>
+    </div>
+
+    <div class="flex justify-end gap-2 mt-2">
+      <p-button (onClick)="dialogVisible = false"> Abbrechen </p-button>
+      <p-button (onClick)="save()">Speichern</p-button>
+    </div>
+  </div>
+</p-dialog>

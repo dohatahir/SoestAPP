@@ -1,0 +1,128 @@
+{
+  "back": "Zurück",
+  "settings": "Einstellungen",
+  "update": {
+    "message": "Eine neue Version der App ist verfügbar.",
+    "updateButton": "Jetzt aktualisieren"
+  },
+  "error-page-title": {
+    "not_found": "Nicht auffindbar",
+    "no_signal": "Kein Empfang"
+  },
+  "connectivity-error": {
+    "title_no_access": "Ich komme nicht an die Inhalte.",
+    "subtitle_no_access": "Überprüfe die Verbindung zum Internet.",
+    "try_again": "Nochmal versuchen"
+  },
+  "custom-settings-list": {
+    "activate_all": "Alle aktivieren",
+    "deactivate_all": "Alle deaktivieren"
+  },
+  "custom-modal-header": {
+    "discover": "Zurück",
+    "collapse": "Karte vergrößern",
+    "expand": "Karte verkleinern",
+    "placeholder_search": "Nach Orten suchen…"
+  },
+  "went-wrong-error": {
+    "title_no_access": "Etwas ist schiefgelaufen.",
+    "subtitle_no_access": "Ich gebe mein bestes, dir was zu zeigen. Dies könnte aber unvollständig oder veraltet sein. Überprüfe dein Internet.",
+    "try_again": "Nochmal versuchen"
+  },
+  "no-interests-selected": {
+    "title": "Nichts mehr übrig.",
+    "subtitle": "Ich konnte keine Inhalte finden, die deinen Interessen entsprechen. Wenn du hier Inhalte sehen willst, dann wähle mehr Interessen aus oder passe den Zeitraum an.",
+    "change_interests": "Interessen anpassen"
+  },
+  "show-more-button": {
+    "show-more": "Mehr"
+  },
+  "new-content-text": {
+    "getting_new_content": "Einen Moment, ich hole neue Inhalte…"
+  },
+  "copy_clipboard": "Link in die Zwischenablage kopiert",
+  "duration": {
+    "day": {
+      "one": "{{count}} Tag",
+      "other": "{{count}} Tage"
+    },
+    "time_range": "{{startTime}} Uhr - {{endTime}} Uhr.",
+    "start_time": "Startet um {{startTime}} Uhr.",
+    "long": "lang",
+    "ends_in": "Endet {{time}}",
+    "just_now": "in dieser Sekunde"
+  },
+  "maps_navigation": {
+    "choose_app_title": "Wie möchtest du diesen Ort ansehen?",
+    "choose_app_cancel": "Abbrechen",
+    "zoom_in": "Vergrößern",
+    "zoom_out": "Verkleinern",
+    "compass": "Kompass",
+    "find_my_location": "Mein Standort",
+    "apps": {
+      "apple_maps": "Apple Maps",
+      "google_maps": "Google Maps",
+      "waze": "Waze"
+    }
+  },
+  "under_construction": {
+    "content": "Dieser Bereich befindet sich noch im Aufbau. \n \n",
+    "notice": "Wir geben dir im \"Für Dich\" bescheid, sobald diese Funktionalität bereit ist."
+  },
+  "units": {
+    "meter": "{{value}} m",
+    "kilometer": "{{value}} km"
+  },
+  "date-time": {
+    "done": "Fertig",
+    "cancel": "Abbrechen"
+  },
+  "show_all": "Alle auflisten",
+  "alert": {
+    "cancel": "Abbrechen",
+    "open_settings": "Einstellungen öffnen",
+    "notification": {
+      "header": "Benachrichtigungsberechtigungen",
+      "message": "Um Benachrichtigungen zu aktivieren, erlaube bitte den Zugriff in deinen Geräteeinstellungen."
+    },
+    "location": {
+      "header": "Standortberechtigungen",
+      "message": "Für diese Funktion brauchen wir deine Standortberechtigung, erlaube bitte den Zugriff in deinen Geräteeinstellungen."
+    },
+    "calendar": {
+      "header": "Kalendarzugriff",
+      "message": "Für diese Funktion brauchen wir deine Kalenderberechtigung, erlaube bitte den Zugriff in deinen Geräteeinstellungen."
+    }
+  },
+  "install_as_app": {
+    "message": "Lade die {{appName}} für {{OS}}! Dort gibt es noch ein paar zusätzliche Funktionalitäten.",
+    "action": "App kostenlos laden"
+  },
+  "opening-times": {
+    "at": "Am {{date}} ",
+    "show_more": "Mehr anzeigen",
+    "show_less": "Weniger anzeigen",
+    "all_day": "ganztägig",
+    "opened_all_day": "Ganztägig geöffnet",
+    "next_special_opening_times": "Nächste Abweichungen",
+    "monday": "Montag",
+    "tuesday": "Dienstag",
+    "wednesday": "Mittwoch",
+    "thursday": "Donnerstag",
+    "friday": "Freitag",
+    "saturday": "Samstag",
+    "sunday": "Sonntag",
+    "to_time": " {{time}} Uhr",
+    "closed": "geschlossen"
+  },
+  "time-format": {
+    "end_of_day": "Tagesende"
+  },
+  "map-navigation-card": {
+    "map": "Karte"
+  },
+  "poi-list-container": {
+    "no_additional_info": "Keine Zusatzinfos",
+    "navigate": "Navigieren"
+  }
+}

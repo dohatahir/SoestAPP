@@ -1,0 +1,43 @@
+{
+  "module_name": "Neuigkeiten",
+  "module_name_singular": "Artikel",
+  "later": "Später",
+  "activate": "Aktivieren",
+  "dashboard": {
+    "main_headings": "Neuigkeiten",
+    "your_news": "Deine Neuigkeiten",
+    "your_headings": "Deine Rubriken",
+    "your_sources": "Deine Quellen"
+  },
+  "details": {
+    "module_header": "Neuigkeit",
+    "source": "Quelle",
+    "image": "Bild: {{copyrightHolder}}",
+    "share": {
+      "title": "Teilen",
+      "content": "Schau dir den Artikel „{{title}}” an:\n{{url}}"
+    },
+    "more_from_this_category": "Mehr aus dieser Rubrik",
+    "published_by": "Veröffentlicht von {{source}}."
+  },
+  "settings": {
+    "title": "Neuigkeiten Einstellungen",
+    "categories": "Rubriken",
+    "choose_categories": "Welche Themen bevorzugst du?",
+    "sources": "Quellen",
+    "choose_sources": "Welche Quellen bevorzugst du?"
+  },
+  "onboarding": {
+    "title": "Neuigkeiten",
+    "content": "Lokale Neuigkeiten verschiedener Quellen auf einen Blick."
+  },
+  "connectivity-error": {
+    "title_dashboard": "Ich komme nicht an die Neuigkeiten.",
+    "title_details": "Ich komme nicht an diesen Artikel.",
+    "title_settings": "Ich komme nicht an die Neuigkeiten-Einstellungen."
+  },
+  "not-found-error": {
+    "title": "Dieser Artikel scheint nicht mehr zu existieren. Hast du den richtigen Link?",
+    "content": "Es gibt nichts, was wir tun können, um das zu beheben. Ich zeige dir unten andere oft geteilte Nachrichten."
+  }
+}

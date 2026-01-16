@@ -1,0 +1,19 @@
+{
+  "name": "@sw-code/urbo-cms-feature-pois-widget",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@angular/forms": "catalog:",
+    "@sw-code/urbo-cms-feature-pois": ":workspace",
+    "rxjs": "catalog:",
+    "primeng": "catalog:",
+    "@sw-code/urbo-cms-ui": ":workspace"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-pois-widget"
+  }
+}

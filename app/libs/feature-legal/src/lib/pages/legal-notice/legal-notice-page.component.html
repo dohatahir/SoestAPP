@@ -1,0 +1,10 @@
+<lib-condensed-header-layout
+  [pageTitle]="legalNotice?.title ?? [] | translateLocalization"
+  [showBackButton]="true"
+  class="ion-page">
+  <div class="content-wrapper ion-no-padding flex-list-minor">
+    @if (legalNotice) {
+      <div [innerHtml]="legalNotice.content | translateLocalization"></div>
+    }
+  </div>
+</lib-condensed-header-layout>

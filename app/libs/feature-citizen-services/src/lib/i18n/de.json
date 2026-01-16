@@ -1,0 +1,32 @@
+{
+  "module_name": "Rathaus Online",
+  "module_name_singular": "Rathaus Online",
+  "later": "Später",
+  "activate": "Aktivieren",
+  "dashboard": {
+    "main_headings": "Rathaus Online",
+    "sub_headings": "Hier kannst du Online-Dienste des Soester Rathauses entdecken.",
+    "service_list": {
+      "recent": "Zuletzt geöffnet",
+      "popular": "Beliebt",
+      "contact": "Kontakt",
+      "general": "Was möchtest du tun?"
+    }
+  },
+  "connectivity-error": {
+    "title_dashboard": "Ich komme nicht an Online-Dienste.",
+    "title_details": "Ich komme nicht an den Online-Dienst."
+  },
+  "onboarding": {
+    "title": "Das Rathaus Online",
+    "content": "Erledige deine offiziellen Angelegenheiten direkt in der App."
+  },
+  "details_page": {
+    "start": "Starten",
+    "open_in_new_tab": "Als Website",
+    "share": {
+      "title": "Teilen",
+      "content": "Hier findest du den Online Service „{{title}}”:\n{{url}}"
+    }
+  }
+}

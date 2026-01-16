@@ -1,0 +1,32 @@
+<ng-template #poiListTemplate>
+  <lib-poi-list-container
+    [title]="feedItem.title"
+    [distance]="feedItem.distance"
+    [street]="feedItem.street"
+    (detailsClick)="navigateAccordingToMode()"
+    (navigateMapClick)="navigateMapClick()"></lib-poi-list-container>
+</ng-template>
+
+@if (poiWithDistanceId) {
+  <a
+    (click)="navigateAccordingToMode()"
+    (keydown.enter)="navigateAccordingToMode()"
+    tabindex="0"
+    [attr.aria-labelledby]="feedItem.id + '-title'"
+    [attr.aria-describedby]="feedItem.id + '-description'"
+    lang="de"
+    translate="yes">
+    <ng-container *ngTemplateOutlet="poiListTemplate"></ng-container>
+  </a>
+} @else {
+  <a
+    [routerLink]="routerLink ?? ['./map', feedItem.id]"
+    [href]="routerLink ?? './map' + feedItem.id"
+    tabindex="0"
+    [attr.aria-labelledby]="feedItem.id + '-title'"
+    [attr.aria-describedby]="feedItem.id + '-description'"
+    lang="de"
+    translate="yes">
+    <ng-container *ngTemplateOutlet="poiListTemplate"></ng-container>
+  </a>
+}

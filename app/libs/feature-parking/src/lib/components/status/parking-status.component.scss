@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+}
+
+ion-col,
+ion-row,
+ion-grid {
+  padding: 0;
+}
+
+.parking-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.3125rem;
+  align-self: stretch;
+}
+
+.parking-display-name {
+  background: transparent !important;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.parking-times {
+  color: var(--Secondary-Foreground, rgba(255, 255, 255, 0.65));
+  font-size: 0.9375rem;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4375rem var(--card-text-padding-horizontal, 0.9375rem) 0.625rem
+    var(--card-text-padding-horizontal, 0.9375rem);
+
+  gap: 0.3125rem;
+}
+
+.default-card-adjusted {
+  padding: 0;
+}
+
+.badge-unknown {
+  background: var(--Secondary-Background, rgba(0, 0, 0, 0.1));
+  color: var(--Main-Foreground);
+}
+
+.badge-negative {
+  background: var(--Error-Background);
+  color: var(--On-Error-Foreground);
+}
+
+.badge-high {
+  background: var(--Hint-Background);
+  color: var(--Main-Foreground);
+}
+
+.parking-state-content-main {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.3125rem;
+  flex: 1 0 0;
+  color: var(--Main-Foreground, #000);
+
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.parking-state-content-on-error {
+  @extend .parking-state-content-main;
+  color: var(--On-Error-Foreground, #fff);
+}

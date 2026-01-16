@@ -1,0 +1,68 @@
+@if (route || link) {
+  <a
+    [attr.aria-describedby]="contentId + '-description'"
+    [attr.aria-labelledby]="contentId + '-title'"
+    [routerLink]="route || undefined"
+    [queryParams]="routeQueryParams || undefined"
+    [href]="link || undefined"
+    lang="de"
+    tabindex="0"
+    translate="yes"
+    class="card">
+    <ng-container *ngTemplateOutlet="cardContent"></ng-container>
+  </a>
+} @else {
+  <button
+    [attr.aria-describedby]="contentId + '-description'"
+    [attr.aria-labelledby]="contentId + '-title'"
+    lang="de"
+    tabindex="0"
+    translate="yes"
+    class="card"
+    (click)="buttonClick.emit()">
+    <ng-container *ngTemplateOutlet="cardContent"></ng-container>
+  </button>
+}
+
+<ng-template #cardContent>
+  <ng-container [libViewTransition]="{ transitionId: elementId }">
+    <div class="card-container" [libTransitionName]="'container'">
+      <div class="text-container">
+        <h4
+          [id]="contentId + '-title'"
+          [innerHTML]="title"
+          aria-level="2"
+          lang="de"
+          translate="yes"
+          [libTransitionName]="'title'"></h4>
+
+        <div class="subtitle-container">
+          <p class="hint-regular">{{ subtitle }}</p>
+        </div>
+      </div>
+
+      @if (icon) {
+        <div class="icon-banner" [style.background-color]="iconBackgroundColor ?? 'transparent'">
+          <lib-general-icon
+            [name]="icon"
+            [color]="iconColor ?? iconColors.defaultInherit"
+            [size]="iconSizes.xxLarge"
+            [isFilled]="true"></lib-general-icon>
+        </div>
+      } @else if (imageUrl) {
+        <div class="image-banner">
+          <img
+            [height]="imageHeight"
+            [width]="imageWidth"
+            [src]="imageUrl"
+            [alt]="title"
+            class="card-image" />
+        </div>
+      } @else {
+        <div class="image-banner">
+          <img [src]="defaultImage" [alt]="title || ''" class="card-image" />
+        </div>
+      }
+    </div>
+  </ng-container>
+</ng-template>

@@ -1,0 +1,19 @@
+{
+  "name": "@sw-code/urbo-cms-feature-waste-widget",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@angular/forms": "catalog:",
+    "rxjs": "catalog:",
+    "primeng": "catalog:",
+    "@sw-code/urbo-cms-ui": ":workspace",
+    "@sw-code/urbo-cms-feature-waste": "file:../feature-waste"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-waste-widget"
+  }
+}

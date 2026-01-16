@@ -1,0 +1,89 @@
+<div class="p-4 flex flex-col gap-4 text-gray-900 dark:text-gray-100" [formGroup]="configForm">
+  <section class="flex flex-col gap-2">
+    <h3 class="text-lg font-semibold">Website-Widget konfigurieren</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Bitte geben Sie Titel, URL und optional ein Bild für die Webseite an.
+    </p>
+  </section>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="title" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+        Titel
+      </label>
+      <input
+        id="title"
+        type="text"
+        class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+        formControlName="title" />
+      @if (
+        configForm.get('title')?.invalid &&
+        (configForm.get('title')?.dirty || configForm.get('title')?.touched)
+      ) {
+        <p class="mt-1 text-xs text-red-500">Bitte einen Titel angeben.</p>
+      }
+    </div>
+
+    <div>
+      <label for="url" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+        URL
+      </label>
+      <input
+        id="url"
+        type="url"
+        class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+        formControlName="url" />
+      @if (
+        configForm.get('url')?.invalid &&
+        (configForm.get('url')?.dirty || configForm.get('url')?.touched)
+      ) {
+        <p class="mt-1 text-xs text-red-500">Bitte eine gültige URL angeben.</p>
+      }
+    </div>
+  </div>
+
+  <lib-media-picker
+    label="Bild (optional)"
+    [media]="image"
+    chooseLabel="Bild wählen"
+    helperText="Max. 1MB, Bildformate"
+    (upload)="onImageUpload($event)"
+    (remove)="onImageRemove()"></lib-media-picker>
+
+  @if (imageUploadInProgress) {
+    <div class="text-xs text-gray-500 dark:text-gray-400">Bild wird hochgeladen …</div>
+  }
+
+  <div
+    class="flex flex-col gap-3 border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-gray-50 dark:bg-gray-900/60">
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-200"> Website-Vorschau </span>
+      <span class="text-xs text-gray-500 dark:text-gray-400">
+        Vorschau basiert auf der aktuellen URL.
+      </span>
+    </div>
+
+    @if (safePreviewUrl) {
+      <div
+        class="border border-gray-200 dark:border-gray-700 rounded-md overflow-hidden bg-white dark:bg-gray-800 h-72">
+        <iframe
+          title="Website-Vorschau"
+          [src]="safePreviewUrl"
+          class="w-full h-full border-0"
+          referrerpolicy="no-referrer"></iframe>
+      </div>
+    } @else {
+      <div
+        class="h-72 border border-dashed border-gray-300 dark:border-gray-600 rounded-md flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+        Bitte geben Sie eine URL ein, um eine Vorschau zu laden.
+      </div>
+    }
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <p-button
+      label="Speichern"
+      (onClick)="confirmConfiguration()"
+      [disabled]="configForm.invalid"></p-button>
+  </div>
+</div>

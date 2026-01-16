@@ -1,0 +1,12 @@
+{
+  "name": "@sw-code/urbo-cms-feature-app-feedback-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-feature-app-feedback": ":workspace",
+    "@sw-code/urbo-cms-backend-api": ":workspace",
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@sw-code/urbo-cms-feature-parking-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-feature-parking": ":workspace",
+    "@sw-code/urbo-cms-backend-api": ":workspace",
+    "@sw-code/urbo-cms-core": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:",
+    "date-fns": "catalog:"
+  },
+  "sideEffects": false
+}

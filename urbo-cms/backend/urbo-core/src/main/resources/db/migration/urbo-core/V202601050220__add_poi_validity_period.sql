@@ -1,0 +1,2 @@
+ALTER TABLE poi ADD COLUMN IF NOT EXISTS valid_from timestamp NULL;
+ALTER TABLE poi ADD COLUMN IF NOT EXISTS valid_to timestamp NULL;

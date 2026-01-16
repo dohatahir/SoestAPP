@@ -1,0 +1,77 @@
+<ion-grid *transloco="let t">
+  <div class="filter-container">
+    <div class="title">{{ t('feature_events.dashboard.filter.title') }}</div>
+    <ion-segment
+      mode="ios"
+      class="button-container"
+      [(ngModel)]="selectedFilter"
+      (ionChange)="segmentChanged($event)">
+      <ion-segment-button [value]="eventFilterType.all" class="change-all-button" mode="ios">
+        {{ t('feature_events.dashboard.filter.all') }}
+      </ion-segment-button>
+      <ion-segment-button [value]="eventFilterType.today" class="change-all-button" mode="ios">
+        {{ t('feature_events.dashboard.filter.today') }}
+      </ion-segment-button>
+      <ion-segment-button [value]="eventFilterType.tomorrow" class="change-all-button" mode="ios">
+        {{ t('feature_events.dashboard.filter.tomorrow') }}
+      </ion-segment-button>
+      <ion-segment-button
+        class="change-all-button"
+        mode="ios"
+        [value]="eventFilterType.thisWeekend">
+        {{ t('feature_events.dashboard.filter.this_weekend') }}
+      </ion-segment-button>
+      <ion-segment-button [value]="eventFilterType.selectDays" class="change-all-button" mode="ios">
+        {{ t('feature_events.dashboard.filter.select_days') }}
+      </ion-segment-button>
+    </ion-segment>
+    @if (selectedFilter === eventFilterType.selectDays) {
+      <div>
+        <ion-col class="custom-date-range-container">
+          <ion-row class="day-selector-row">
+            <div class="day-selector-text">
+              {{ t('feature_events.dashboard.filter.from') }}
+            </div>
+            <div class="flexible-line"></div>
+            <ion-datetime-button datetime="customFromDate"></ion-datetime-button>
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="todayDate"
+                  presentation="date"
+                  id="customFromDate"
+                  [(ngModel)]="customFromDate"
+                  (ngModelChange)="onCustomDateChanged()"
+                  [formatOptions]="ionDatetimeFormatOptions"
+                  [showDefaultButtons]="true"
+                  [doneText]="t('ui.date-time.done')"
+                  [cancelText]="t('ui.date-time.cancel')"></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-row>
+          <ion-row class="day-selector-row">
+            <div class="day-selector-text">
+              {{ t('feature_events.dashboard.filter.to') }}
+            </div>
+            <div class="flexible-line"></div>
+            <ion-datetime-button datetime="customToDate"></ion-datetime-button>
+            <ion-modal [keepContentsMounted]="true">
+              <ng-template>
+                <ion-datetime
+                  [min]="customFromDate"
+                  presentation="date"
+                  id="customToDate"
+                  [(ngModel)]="customToDate"
+                  (ngModelChange)="onCustomDateChanged()"
+                  [formatOptions]="ionDatetimeFormatOptions"
+                  [showDefaultButtons]="true"
+                  [doneText]="t('ui.date-time.done')"
+                  [cancelText]="t('ui.date-time.cancel')"></ion-datetime>
+              </ng-template>
+            </ion-modal>
+          </ion-row>
+        </ion-col>
+      </div>
+    }
+  </div>
+</ion-grid>

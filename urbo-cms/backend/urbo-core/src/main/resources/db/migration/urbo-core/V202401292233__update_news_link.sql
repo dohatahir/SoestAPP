@@ -1,0 +1,2 @@
+ALTER TABLE News ALTER COLUMN link DROP NOT NULL;
+UPDATE News SET link = NULL WHERE link = '';

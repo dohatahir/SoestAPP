@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="colorPrimary">#F4F1EB</color>
+  <color name="colorPrimaryDark">#E5E0D8</color>
+  <color name="colorAccent">#BE0000</color>
+  <bool name="lightStatusBar">true</bool>
+  <bool name="lightNavigationBar">true</bool>
+</resources>

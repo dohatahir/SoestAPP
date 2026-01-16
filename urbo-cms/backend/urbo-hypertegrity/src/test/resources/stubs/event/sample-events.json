@@ -1,0 +1,106 @@
+[
+  {
+    "id": "dfx-28176",
+    "type": "Event",
+    "sourceApi": "Kalender Soest",
+    "about": {
+      "@type": "CreativeWork",
+      "dateCreated": "2023-09-05 15:54:12",
+      "dateModified": null
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Soest",
+      "postalCode": "59494",
+      "streetAddress": "Lütgen Grandweg 9a",
+      "adressRegion": null
+    },
+    "alternateName": null,
+    "areaServed": "Liebesleben Museum",
+    "category": [
+      "Führung"
+    ],
+    "contactPoint": {
+      "email": "info@liebesleben-museum.de"
+    },
+    "dateCreated": "2023-09-05T17:54:12.000+02:00",
+    "dateModified": "1970-01-01T01:00:00.000+01:00",
+    "deleted": false,
+    "description": "Das Liebesleben Museum in Soest ist ein einzigartiger Ort, der sich der Aufklärung und dem Dialog über Liebe, Sexualität, Gesundheit und mehr widmet. In einem alten Hochbunker werden vielfältige Themen wie Verhütung, Pubertät, Geschlechter, Schwangerschaft und Geburt auf wissenschaftliche, kulturelle und emotionale Weise behandelt. Die Ausstellungen sind interaktiv gestaltet, sodass Besucher ihr Wissen spielerisch testen und Neues entdecken können. Von der spannenden Geschichte von Beate Uhse bis zu aktuellen Diskussionen über Vorurteile und Toleranz bietet das Museum eine breite Palette an Themen. Es gibt auch Räume für Seminare und Veranstaltungen, was es zu einem lebendigen Ort des Lernens und der Gemeinschaft macht.",
+    "endDate": "2026-08-31T20:00:00.000+02:00",
+    "eventStatus": "scheduled",
+    "image": {
+      "@type": "ImageObject",
+      "contentUrl": "https://kalender-soest.de/images/dfx/124/290d6c53c2_IMG_1456-scaled.jpg",
+      "description": null,
+      "copyrightHolder": "© von Kendel Ventonda"
+    },
+    "location": {
+      "coordinates": [
+        51.5706817,
+        8.111789935
+      ]
+    },
+    "locationName": "Liebesleben Museum",
+    "name": "Offen für Besucher*innen",
+    "offers": null,
+    "slogan": null,
+    "source": "https://kalender-soest.de/?dfxid\\u003D28176",
+    "startDate": "2026-08-31T17:00:00.000+02:00",
+    "superEvent": "dfx-28419",
+    "title": "Offen für Besucher*innen",
+    "url": "https://kalender-soest.de/?dfxid\\u003D28176"
+  },
+  {
+    "id": "dfx-28307",
+    "type": "Event",
+    "sourceApi": "Kalender Soest",
+    "about": {
+      "@type": "CreativeWork",
+      "dateCreated": "2023-09-05 15:54:12",
+      "dateModified": null
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Soest",
+      "postalCode": "59494",
+      "streetAddress": "Lütgen Grandweg 9a",
+      "adressRegion": null
+    },
+    "alternateName": null,
+    "areaServed": "Liebesleben Museum",
+    "category": [
+      "Führung"
+    ],
+    "contactPoint": {
+      "email": "info@liebesleben-museum.de"
+    },
+    "dateCreated": "2023-09-05T17:54:12.000+02:00",
+    "dateModified": "1970-01-01T01:00:00.000+01:00",
+    "deleted": false,
+    "description": "Das Liebesleben Museum in Soest ist ein einzigartiger Ort, der sich der Aufklärung und dem Dialog über Liebe, Sexualität, Gesundheit und mehr widmet. In einem alten Hochbunker werden vielfältige Themen wie Verhütung, Pubertät, Geschlechter, Schwangerschaft und Geburt auf wissenschaftliche, kulturelle und emotionale Weise behandelt. Die Ausstellungen sind interaktiv gestaltet, sodass Besucher ihr Wissen spielerisch testen und Neues entdecken können. Von der spannenden Geschichte von Beate Uhse bis zu aktuellen Diskussionen über Vorurteile und Toleranz bietet das Museum eine breite Palette an Themen. Es gibt auch Räume für Seminare und Veranstaltungen, was es zu einem lebendigen Ort des Lernens und der Gemeinschaft macht.",
+    "endDate": "2025-05-28T20:00:00.000+02:00",
+    "eventStatus": "scheduled",
+    "image": {
+      "@type": "ImageObject",
+      "contentUrl": "https://kalender-soest.de/images/dfx/124/290d6c53c2_IMG_1456-scaled.jpg",
+      "description": null,
+      "copyrightHolder": "© von Kendel Ventonda"
+    },
+    "location": {
+      "coordinates": [
+        51.5706817,
+        8.111789935
+      ]
+    },
+    "locationName": "Liebesleben Museum",
+    "name": "Offen für Besucher*innen",
+    "offers": null,
+    "slogan": null,
+    "source": "https://kalender-soest.de/?dfxid\\u003D28307",
+    "startDate": "2025-05-28T17:00:00.000+02:00",
+    "superEvent": "dfx-28419",
+    "title": "Offen für Besucher*innen",
+    "url": "https://kalender-soest.de/?dfxid\\u003D28307"
+  }
+]

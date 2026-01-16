@@ -1,0 +1,185 @@
+<div class="ion-page">
+  <ion-header>
+    <lib-custom-modal-header
+      (backNavigationClick)="pop()"
+      [title]="poiWithDistance?.poi?.name ?? ''"
+      class="modal-header"></lib-custom-modal-header>
+  </ion-header>
+
+  <ion-content *transloco="let t" class="content">
+    <lib-separation-line></lib-separation-line>
+    <div
+      class="content-wrapper content-spacing-minor-minor flex-list-minor"
+      aria-live="polite"
+      aria-atomic="true">
+      @if (false) {
+        <lib-map-details-skeleton></lib-map-details-skeleton>
+      } @else {
+        @if (poiWithDistance) {
+          <div>
+            <h1 class="poi-name-title">{{ poiWithDistance.poi.name }}</h1>
+          </div>
+          <lib-action-button-bar
+            [actions]="[
+              {
+                icon: 'directions',
+                label: t('feature_funfair.poi_card.navigate'),
+                onClick: navigateToLocation.bind(this),
+              },
+              {
+                icon: 'open_in_new',
+                label: t('map.website'),
+                onClick: openPoiUrl.bind(this),
+                isVisible: !!poiWithDistance.poi.url,
+                linkUrl: poiWithDistance.poi.url,
+              },
+              {
+                icon: 'favorite',
+                label: t('feature_funfair.poi_card.save'),
+                isVisible: true,
+                selected: isBookmarked,
+                onClick: toggleBookmark.bind(this),
+              },
+              {
+                icon: 'share',
+                label: t('feature_funfair.poi_card.share'),
+                onClick: sharePoiLink.bind(this),
+                isVisible: true,
+              },
+            ]"></lib-action-button-bar>
+
+          <lib-separation-line mode="detailsContent"></lib-separation-line>
+
+          @if (poiWithDistance.poi.images.length > 0) {
+            <img
+              [src]="poiWithDistance.poi.images[0].highRes?.filename"
+              alt=""
+              aria-hidden="true"
+              class="rounded-image" />
+          }
+
+          @if (poiWithDistance.poi.description) {
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="'info'"
+                  [color]="iconColor.secondaryForeground"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('map.informations') }}</div>
+              </div>
+              <div class="content-section default-card">
+                <div class="content-col">
+                  <div class="content-text" [innerHtml]="poiWithDistance.poi.description"></div>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (poiWithDistance.poi.additionalAttributes?.has('StandNr')) {
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="'info'"
+                  [color]="iconColor.secondaryForeground"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('feature_funfair.map_details.booth_number') }}</div>
+              </div>
+              <div class="content-section default-card">
+                <div class="content-col">
+                  <div class="content-text">
+                    {{ poiWithDistance.poi.additionalAttributes?.get('StandNr') }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (
+            poiWithDistance.poi.accesbilityFeatures &&
+            poiWithDistance.poi.accesbilityFeatures.length > 0
+          ) {
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="'info'"
+                  [color]="iconColor.secondaryForeground"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('map.accessibility') }}</div>
+              </div>
+              <div class="content-section default-card">
+                <div class="content-col">
+                  @for (feature of poiWithDistance.poi.accesbilityFeatures; track feature) {
+                    <p class="content-text">- {{ feature }}</p>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (poiWithDistance.poi.location.street) {
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="'location_pin'"
+                  [color]="iconColor.secondaryForeground"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('map.address') }}</div>
+              </div>
+              <div class="content-section default-card">
+                <div class="content-col">
+                  <div class="content-text">{{ poiWithDistance.poi.location.street }},</div>
+                  <div class="content-text">
+                    {{ poiWithDistance.poi.location.postalCode }}
+                    {{ poiWithDistance.poi.location.city }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (poiWithDistance.poi.contactPoint.contactPerson) {
+            <div class="content-container">
+              <div class="header-section">
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="'id_card'"
+                  [color]="iconColor.secondaryForeground"
+                  [isFilled]="true"></lib-general-icon>
+                <div class="header-text">{{ t('map.contact') }}</div>
+              </div>
+              <div class="content-section default-card">
+                <div class="content-col">
+                  <div class="content-text">
+                    {{ poiWithDistance.poi.contactPoint.contactPerson }}
+                  </div>
+                  <a href="tel:{{ poiWithDistance.poi.contactPoint.phone }}" class="content-text">
+                    {{ poiWithDistance.poi.contactPoint.phone }}
+                  </a>
+                  <a
+                    href="mailto:{{ poiWithDistance.poi.contactPoint.email }}"
+                    class="content-text">
+                    {{ poiWithDistance.poi.contactPoint.email }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  </ion-content>
+</div>

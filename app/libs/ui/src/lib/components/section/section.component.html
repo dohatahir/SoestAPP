@@ -1,0 +1,16 @@
+@if (items.length > 0) {
+  <ion-row class="flex-list-feed-items">
+    <lib-feed-section-header [iconName]="icon" titleKey="{{ sectionTitle }}">
+    </lib-feed-section-header>
+
+    @for (item of items; track item) {
+      @if (item.visible$ ? (item.visible$ | async) : true) {
+        <ion-col [size]="12">
+          <ng-container *ngComponentOutlet="item.component"></ng-container>
+        </ion-col>
+      }
+    }
+  </ion-row>
+}
+
+<lib-skeleton-feed-loading-for-you [show]="items.length === 0"></lib-skeleton-feed-loading-for-you>

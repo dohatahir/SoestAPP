@@ -1,0 +1,1 @@
+alter table category_group add column icon_filename text;

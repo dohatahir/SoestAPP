@@ -1,0 +1,47 @@
+<p-card class="rounded-lg p-6">
+  <span class="text-surface-900 dark:text-surface-0 text-xl font-bold mb-6 block">
+    Neue Rolle erstellen
+  </span>
+  <div class="grid grid-cols-12 gap-4">
+    <div class="col-span-12 lg:col-span-2">
+      <div class="text-surface-900 dark:text-surface-0 font-medium text-xl mb-4">Rolle</div>
+      <p class="text-surface-600 dark:text-surface-200 leading-normal">
+        Gib unten die Details für die neue Rolle ein.
+      </p>
+    </div>
+    <div class="col-span-12 lg:col-span-10">
+      <form [formGroup]="roleForm" (ngSubmit)="onCreateRole()" class="grid grid-cols-12 gap-4">
+        <div class="col-span-12 mb-6">
+          <label for="name" class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            Rollenname
+          </label>
+          <input
+            id="name"
+            type="text"
+            pInputText
+            formControlName="name"
+            class="w-full p-2 border rounded" />
+        </div>
+        <div class="col-span-12 mb-6">
+          <label
+            for="permissions"
+            class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            Berechtigungen
+          </label>
+          <p-multiSelect
+            id="permissions"
+            [options]="permissions"
+            formControlName="permissions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Wähle Berechtigungen"
+            appendTo="body"
+            class="w-full"></p-multiSelect>
+        </div>
+        <div class="col-span-12">
+          <button pButton pRipple label="Rolle erstellen" class="w-auto mt-4"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</p-card>

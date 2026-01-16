@@ -1,0 +1,44 @@
+{
+  "module_name": "App Feedback",
+  "module_name_singular": "App Feedback",
+  "dashboard": {
+    "main_headings": "App Feedback",
+    "sub_headings": "Please tell us what we can improve.",
+    "feedback_header": "Your opinion about the app",
+    "feedback_subheader": "This short survey only takes 2 minutes. Your opinion counts!",
+    "feedback_button": "Provide feedback now",
+    "report_error_header": "Report a barrier or a programming error",
+    "report_error_subheader": "We have developed this app to the best of our knowledge to be accessible and error-free. Still having problems using the app? Please let us know.",
+    "report_error_button": "Report barrier or error"
+  },
+  "questionare": {
+    "main_headings": "Your opinion matters",
+    "sub_headings": "Thank you very much for trying it out! We have 6 short questions that would help us a lot. It's best to answer spontaneously and from the gut.",
+    "question_reason": "Reason (optional):",
+    "characters_available": "...{{characters_left}} characters left",
+    "alert": "Please select an option for every question to submit."
+  },
+  "issue-report": {
+    "main_headings": "Report a barrier or a programming error",
+    "sub_headings": "Give us a few key points where the problem is. Please indicate the steps we need to take to reproduce the problem. On which page is the problem? What is the expected result, and what actually happened?",
+    "characters_available": "...{{characters_left}} characters left",
+    "button_text": "Send Feedback",
+    "alert": "Please enter something in the text field to provide feedback.",
+    "attach_screenshot": "Add images",
+    "attachments": "Attachment(s)",
+    "submission_error": "An error occurred while submitting your feedback. Please try again."
+  },
+  "additional-actions": {
+    "thanks": "Thanks!",
+    "sub_headings": "Thank you for taking the time! Your feedback will be incorporated into the further development of this app. You can give feedback again at any time.",
+    "go_app": "Continue to the app",
+    "want_to_do_more_header": "Would you like to do more?",
+    "want_to_do_more_subheader": "If you are interested in contributing more feedback to the app, get in touch with stadtLABOR. \n\nYou can simply drop by every Wednesday 2-6 pm at {{address}} without an appointment.",
+    "want_to_do_more_address": "open {{address}}",
+    "want_to_do_more_call": "call {{number}}",
+    "want_to_do_more_mail": "mail {{email}}"
+  },
+  "connectivity-error": {
+    "title": "Unfortunately, you can't give us feedback without an internet connection."
+  }
+}

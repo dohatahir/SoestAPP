@@ -1,0 +1,134 @@
+name: URBO-CMS Frontend
+
+on:
+  push:
+    branches: [ 'main' ]
+    tags-ignore: [ '**' ]
+    paths:
+      - 'urbo-cms/frontend/**'
+      - 'urbo-cms/**/src/main/resources/static/**'
+      - '.github/workflows/cms-frontend.yml'
+  pull_request:
+    branches: [ 'main' ]
+    paths:
+      - 'urbo-cms/frontend/**'
+      - 'urbo-cms/**/src/main/resources/static/**'
+      - '.github/workflows/cms-frontend.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: write
+  packages: write
+  pull-requests: read
+  id-token: write
+
+env:
+  APP_NAME: urbo-cms-frontend
+  RELEASE_NAME: urbo-cms-frontend
+  RELEASE_NAMESPACE: urbo
+  WORKING_DIRECTORY: urbo-cms/frontend
+
+jobs:
+  build-test-lint:
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [ 'ci:lint', 'ci:format', 'ci:build', 'ci:test' ]
+    runs-on:
+      - runs-on=${{ github.run_id }}
+      - runner=2cpu-linux-x64
+    outputs:
+      releaseVersion: ${{ steps.gitversion.outputs.InformationalVersion }}
+    name: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup
+        uses: ./.github/actions/step-setup
+        with:
+          lock-file-path: ${{ env.WORKING_DIRECTORY }}/pnpm-lock.yaml
+          working-directory: ${{ env.WORKING_DIRECTORY }}
+
+      - name: Run ${{ matrix.target }}
+        run: pnpm run ${{ matrix.target }}
+
+      - name: Setup SonarQube
+        if: matrix.target == 'ci:test'
+        uses: warchant/setup-sonar-scanner@v8
+
+      - name: SonarQube Scan
+        if: matrix.target == 'ci:test'
+        run: |
+          sonar-scanner -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+
+      - name: Install GitVersion
+        if: contains('refs/heads/main', github.ref) && matrix.target == 'ci:build'
+        uses: gittools/actions/gitversion/setup@v3.1.1
+        with:
+          versionSpec: '6.0.0'
+
+      - name: GitVersion
+        if: contains('refs/heads/main', github.ref) && matrix.target == 'ci:build'
+        uses: gittools/actions/gitversion/execute@v3
+        id: gitversion
+        with:
+          useConfigFile: true
+
+      - name: Login to GitHub Container Registry
+        if: contains('refs/heads/main', github.ref) && matrix.target == 'ci:build'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        if: contains('refs/heads/main', github.ref) && matrix.target == 'ci:build'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.WORKING_DIRECTORY }}
+          push: true
+          tags: |
+            ghcr.io/sw-code/urbo/${{ env.APP_NAME }}:latest
+            ghcr.io/sw-code/urbo/${{ env.APP_NAME }}:${{ steps.gitversion.outputs.InformationalVersion }}
+
+      - name: Release packages
+        if: github.ref == 'refs/heads/main' && matrix.target == 'ci:build'
+        run: pnpm nx release --specifier=${{ steps.gitversion.outputs.InformationalVersion }} --yes
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy:
+    if: contains('refs/heads/main', github.ref)
+    needs: build-test-lint
+    runs-on:
+      - runs-on=${{ github.run_id }}
+      - runner=2cpu-linux-x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Helm Deploy
+        uses: WyriHaximus/github-action-helm3@v3
+        with:
+          exec: >-
+            helm repo add generic-helm-charts https://community-tooling.github.io/charts/ &&
+            helm repo update &&
+            helm upgrade ${{ env.RELEASE_NAME }} generic-helm-charts/generic \
+              --install \
+              --wait \
+              --atomic \
+              --namespace=${{ env.RELEASE_NAMESPACE }} \
+              --version 8.1.3 \
+              --values=${{ env.WORKING_DIRECTORY }}/kubernetes/values-prod.yml \
+              --set image.tag=${{ needs.build-test-lint.outputs.releaseVersion }}
+          kubeconfig: '${{ secrets.OTC_KUBE_CONFIG }}'
+          overrule_existing_kubeconfig: "true"

@@ -1,0 +1,29 @@
+@if (feedItemsInitialData && feedItems.length > 0) {
+  <ion-row class="flex-list-feed-items" *transloco="let t">
+    <lib-feed-section-header
+      [iconName]="iconName"
+      titleKey="{{ titleKey }}"
+      dataCy="feed-your-day-header"
+      [showButton]="feedItems.length > 0 && moreFeedItemsAvailable"
+      [buttonEndIcon]="'chevron_right'"
+      [buttonColorScheme]="customButtonColorScheme.strong"
+      [buttonHref]="getFeedUrl(feedCategory)"
+      [buttonTitle]="t('ui.show-more-button.show-more')">
+    </lib-feed-section-header>
+
+    @for (feedItem of feedItems.slice(0, 5); track feedItem) {
+      <ion-col
+        [size]="12"
+        aria-live="polite"
+        aria-atomic="true"
+        [attr.data-cy]="'feed-navigation-col'">
+        @if (feedItem.forYouComponent) {
+          <ng-container
+            *ngComponentOutlet="feedItem.forYouComponent; inputs: { feedItem: feedItem }" />
+        }
+      </ion-col>
+    }
+  </ion-row>
+}
+
+<lib-skeleton-feed-loading-for-you [show]="loadingFeedItems"></lib-skeleton-feed-loading-for-you>

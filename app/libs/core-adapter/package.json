@@ -1,0 +1,17 @@
+{
+  "name": "@sw-code/urbo-core-adapter",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": "catalog:",
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-backend-api": "workspace:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-feature-events": "workspace:",
+    "@sw-code/urbo-feature-news": "workspace:",
+    "@sw-code/urbo-file-api": "workspace:",
+    "@sw-code/urbo-search-api": "workspace:",
+    "photoswipe": "catalog:",
+    "rxjs": "catalog:"
+  }
+}

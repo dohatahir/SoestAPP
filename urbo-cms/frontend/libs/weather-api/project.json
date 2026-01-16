@@ -1,0 +1,29 @@
+{
+  "name": "weather-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/weather-api/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": {
+        "project": "libs/weather-api/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/weather-api/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/weather-api/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@if (goFullscreenOnTap()) {
+  <img
+    libLightbox
+    [images]="[
+      {
+        src: image().src,
+        width: image().width,
+        height: image().height,
+        alt: description(),
+        caption: description(),
+      },
+    ]"
+    [src]="currentImg().src"
+    [alt]="description()"
+    [width]="currentImg().width"
+    [height]="currentImg().height" />
+} @else {
+  <img
+    [src]="currentImg().src"
+    [alt]="description()"
+    [width]="currentImg().width"
+    [height]="currentImg().height" />
+}

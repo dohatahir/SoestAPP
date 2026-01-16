@@ -1,0 +1,20 @@
+<div class="p-4">
+  <h1 class="text-2xl font-bold mb-4">Stele Konfigurationen</h1>
+
+  <div>
+    <urbo-cms-ui-table
+      [data]="steleConfigurations"
+      [columns]="configCols"
+      [rows]="rows"
+      [totalRecords]="totalSteleConfigurations"
+      [paginator]="true"
+      [lazy]="true"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      (createButtonClick)="navigateToCreate()"
+      (pageChange)="onConfigPageChange($event)"
+      (edit)="navigateToEdit($event)"
+      (delete)="deleteConfig($event)"
+      (sortChange)="onConfigSort($event)"
+      (globalFilter)="onConfigSearch($event)"></urbo-cms-ui-table>
+  </div>
+</div>

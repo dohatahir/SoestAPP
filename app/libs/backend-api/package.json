@@ -1,0 +1,12 @@
+{
+  "name": "@sw-code/urbo-backend-api",
+  "version": "1.0.0",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "app/libs/backend-api"
+  },
+  "sideEffects": false,
+  "peerDependencies": {}
+}

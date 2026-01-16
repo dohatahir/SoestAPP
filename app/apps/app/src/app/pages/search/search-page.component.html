@@ -1,0 +1,106 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('search.main_title')"
+  [showBackButton]="false"
+  class="ion-page">
+  <div class="flex-list-subsections content-spacing-minor-minor">
+    @if (!isConnected) {
+      <lib-connectivity-error-handling-card
+        [show]="true"
+        [title]="
+          t('search.connectivity-error.title_dashboard')
+        "></lib-connectivity-error-handling-card>
+    } @else {
+      <ion-searchbar
+        mode="md"
+        type="search"
+        enterkeyhint="search"
+        [placeholder]="t('search.placeholder')"
+        [formControl]="searchControl"
+        (keydown.enter)="performSearch()"
+        [attr.data-cy]="'searchbar'"></ion-searchbar>
+
+      @if (isLoading) {
+        <app-search-skeleton></app-search-skeleton>
+      }
+
+      @if (!searchPerformed && !isLoading) {
+        <div>
+          @if ((lastSearchTerms$ | async)?.length !== 0) {
+            <div class="flex-list-menu-buttons">
+              <p class="last-searches">{{ t('search.last_search_result') }}</p>
+              @for (term of lastSearchTerms$ | async; track term) {
+                <div class="container-search-keywords default-card default-shadow">
+                  <div class="search-term-container">
+                    <button
+                      class="search-keyword-button"
+                      (click)="autoFillSearchTermAndSearch(term)">
+                      <lib-general-icon
+                        name="history"
+                        [type]="iconType.materialIconsOutlined"
+                        [size]="iconFontSize.large"></lib-general-icon>
+                      <ion-text class="search-keywords">{{ term }}</ion-text>
+                    </button>
+                    <button class="delete-button" (click)="deleteSearchTerm(term)">
+                      <lib-general-icon
+                        name="close"
+                        [type]="iconType.materialSymbolsOutlined"
+                        [size]="iconFontSize.medium"
+                        [color]="iconColor.mainForeground"></lib-general-icon>
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (searchPerformed && !hasSearchResults) {
+        <div class="no-results-message">
+          <div class="no-result-title">{{ t('search.no_result_title') }}</div>
+          <p>{{ t('search.no_result_sub_title') }}</p>
+        </div>
+      }
+
+      @if (feedItems; as moduleSearchResults) {
+        @for (moduleResult of moduleSearchResults; track moduleResult) {
+          @if (moduleResult.items.length > 0) {
+            <div class="flex-list-lines" aria-live="polite" aria-atomic="true">
+              <div class="module-header">
+                {{ t(moduleMap.get(moduleResult.moduleId)!) }}
+              </div>
+              @for (feedItem of moduleResult.items | slice: 0 : 3; track feedItem) {
+                <lib-custom-horizontal-button
+                  lang="de"
+                  translate="no"
+                  class="search-item"
+                  [buttonHref]="'./results/' + feedItem.moduleId + '/' + feedItem.id"
+                  [colorScheme]="customButtonColorScheme.strong"
+                  [buttonType]="customButtonType.link"
+                  [startIcon]="feedItem.icon"
+                  [endIcon]="'chevron_right'"
+                  [title]="feedItem.title"></lib-custom-horizontal-button>
+              }
+              @if (moduleResult.items.length > 3) {
+                <lib-custom-horizontal-button
+                  class="show-more-button"
+                  [endIcon]="'chevron_right'"
+                  [params]="{ searchTerm: searchControl.value }"
+                  [buttonHref]="'./results/' + moduleResult.moduleId"
+                  [colorScheme]="customButtonColorScheme.strong"
+                  [buttonType]="customButtonType.link"
+                  [title]="
+                    t('search.all_result_title', {
+                      moduleName: t(moduleMap.get(moduleResult.moduleId)!),
+                      count: moduleResult.total,
+                    })
+                  "></lib-custom-horizontal-button>
+              }
+            </div>
+          }
+        }
+      }
+    }
+  </div>
+</lib-condensed-header-layout>

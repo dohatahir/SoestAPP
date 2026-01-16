@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: OpenAPI definition
+  version: v1.0.0
+servers:
+  - url: 'http://localhost:7700'
+    description: meilisearch url
+
+paths:
+  '/indexes/steles/search':
+    post:
+      security:
+        - BearerAuth: [ ]
+      tags:
+        - Stele
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SteleResponse'
+
+  '/indexes/stele-configurations/search':
+    post:
+      security:
+        - BearerAuth: [ ]
+      tags:
+        - Stele
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SteleConfigurationResponse'
+
+components:
+  schemas:
+    SteleResponse:
+      $ref: './openapi-spec.yaml#/components/schemas/SteleResponse'
+
+    SteleConfigurationResponse:
+      $ref: './openapi-spec.yaml#/components/schemas/SteleConfigurationResponse'
+
+    SearchResponseDto:
+      $ref: '../../../../../urbo-core/src/main/resources/static/openapi-search-spec.yaml#/components/schemas/SearchResponseDto'
+
+    SearchRequestDto:
+      $ref: '../../../../../urbo-core/src/main/resources/static/openapi-search-spec.yaml#/components/schemas/SearchRequestDto'
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BearerAuth: [ ]

@@ -1,0 +1,32 @@
+{
+  "module_name": "Town Hall Online",
+  "module_name_singular": "Town Hall Online",
+  "later": "Later",
+  "activate": "Activate",
+  "dashboard": {
+    "main_headings": "Town Hall Online",
+    "sub_headings": "Here you can discover the online services of the Town Hall (Rathaus Online).",
+    "service_list": {
+      "recent": "Last opened",
+      "popular": "Popular",
+      "contact": "Contact",
+      "general": "What would you like to do?"
+    }
+  },
+  "connectivity-error": {
+    "title_dashboard": "I can't access the online services.",
+    "title_details": "I can't access the online service."
+  },
+  "onboarding": {
+    "title": "The Town Hall Online",
+    "content": "Deal with your official business directly in the app."
+  },
+  "details_page": {
+    "start": "Start",
+    "open_in_new_tab": "In Browser",
+    "share": {
+      "title": "Share",
+      "content": "You can find the online service „{{title}}” here:\n{{url}}"
+    }
+  }
+}

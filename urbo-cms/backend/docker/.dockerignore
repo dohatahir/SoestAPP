@@ -1,0 +1,57 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# IDE files
+.idea
+.vscode
+*.iml
+*.ipr
+*.iws
+
+# Build outputs
+build/
+**/build/
+.gradle/
+**/.gradle/
+*.jar
+*.war
+*.ear
+
+# Documentation
+*.md
+docs/
+
+# Test files
+**/test/
+**/tests/
+**/*Test.kt
+**/*Tests.kt
+**/*Test.java
+**/*Tests.java
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files (don't copy docker directory into itself)
+docker/
+
+# Node modules if any
+node_modules/
+
+# Other
+*.class
+*.pyc
+__pycache__/
+
+
+

@@ -1,0 +1,86 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_help.dashboard.main_headings')"
+  class="ion-page">
+  <div class="content-text content-spacing-small-large flex-list-subsections" id="mainHelp">
+    <div class="sub-header">
+      {{ t('feature_help.dashboard.sub_headings', { app_name: appName }) }}
+    </div>
+    <ion-row>
+      <ion-col>
+        <ion-list class="flex-list-subsections" lines="none">
+          <ion-item>
+            <lib-help-listing-item
+              [description]="
+                t('feature_help.dashboard.listing-1.description', { cityName: cityName })
+              "
+              [linkText]="
+                t('feature_help.dashboard.listing-1.link-text', {
+                  number: mainPhoneNumber,
+                })
+              "
+              [title]="t('feature_help.dashboard.listing-1.title')"
+              icon="phone"
+              [linkUrl]="mainPhoneNumberUrl"></lib-help-listing-item>
+          </ion-item>
+          <ion-item>
+            <lib-help-listing-item
+              [description]="t('feature_help.dashboard.listing-2.description')"
+              [linkText]="
+                t('feature_help.dashboard.listing-2.link-text', {
+                  number: secondaryPhoneNumber,
+                })
+              "
+              [title]="t('feature_help.dashboard.listing-2.title', { officeName: officeName })"
+              icon="phone"
+              [linkUrl]="secondaryPhoneNumberUrl"></lib-help-listing-item>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <ion-row class="flex-list-lines">
+      <h3>{{ t('feature_help.dashboard.listing-app-help.title') }}</h3>
+      <div class="description">
+        {{
+          t('feature_help.dashboard.listing-app-help.description', {
+            street: addressStreet,
+            supportCenterName: supportCenterName,
+            supportCenterHours: supportCenterHours,
+          })
+        }}
+      </div>
+      <ion-list class="flex-list-lines" lines="none">
+        <ion-item>
+          <lib-help-listing-item
+            [linkText]="
+              t('feature_help.dashboard.listing-app-help.location', {
+                street: addressStreet,
+              })
+            "
+            icon="location_on"
+            (linkClick)="navigateToHelpLocation()"></lib-help-listing-item>
+        </ion-item>
+        <ion-item>
+          <lib-help-listing-item
+            [linkText]="
+              t('feature_help.dashboard.listing-app-help.phone', {
+                number: appSupportPhoneNumber,
+              })
+            "
+            icon="phone"
+            [linkUrl]="appSupportPhoneNumberUrl"></lib-help-listing-item>
+        </ion-item>
+        <ion-item>
+          <lib-help-listing-item
+            [linkText]="
+              t('feature_help.dashboard.listing-app-help.email', {
+                emailAddress: email,
+              })
+            "
+            icon="email"
+            [linkUrl]="'mailto:' + email"></lib-help-listing-item>
+        </ion-item>
+      </ion-list>
+    </ion-row>
+  </div>
+</lib-condensed-header-layout>

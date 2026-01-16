@@ -1,0 +1,1 @@
+ALTER TABLE parking_area ADD COLUMN accessible_total_spots INTEGER;

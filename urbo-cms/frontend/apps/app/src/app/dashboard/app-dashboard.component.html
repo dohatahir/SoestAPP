@@ -1,0 +1,60 @@
+@if (dashboardData.length > 0) {
+  <div class="flex flex-wrap justify-center gap-4">
+    @for (module of dashboardData; track module) {
+      @if (module.entityCount) {
+        <div class="flex-none w-40 h-40">
+          <button
+            class="w-full h-full flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-800 rounded-lg shadow transition transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+            (click)="navigateToModule(module.moduleName)">
+            <span class="font-semibold text-base">{{ module.moduleName }}</span>
+            <div class="mt-2">
+              <span class="text-3xl font-bold text-gray-900 dark:text-white">{{
+                module.entityCount
+              }}</span>
+            </div>
+            <div class="mt-1">
+              <i class="pi pi-arrow-right text-xs"></i>
+            </div>
+          </button>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <div class="flex flex-col items-center justify-center p-4">
+    <h2 class="text-lg font-bold">Keine Module geladen</h2>
+    <p class="text-sm mt-2">
+      Momentan sind keine Module aktiv. Das bedeutet, dass keine Inhalte oder Funktionen verfügbar
+      sind, bis Module hinzugefügt oder aktiviert werden.
+    </p>
+  </div>
+}
+
+@if (latestBugReports.length > 0) {
+  <div class="flex flex-col items-center justify-center gap-4 mt-8">
+    <h2 class="text-lg font-bold">Letzte Bug-Reports</h2>
+    <div class="w-full max-w-md">
+      <p-carousel
+        [value]="latestBugReports"
+        [numVisible]="1"
+        [numScroll]="1"
+        [circular]="true"
+        [autoplayInterval]="10000"
+        class="w-full">
+        <ng-template pTemplate="item" let-bugReport>
+          <div
+            class="w-full bg-white dark:bg-gray-800 rounded-lg shadow p-4 mx-auto cursor-pointer transition transform duration-200 hover:scale-105 active:scale-95"
+            style="height: 100px"
+            [routerLink]="bugReport.route">
+            <p class="text-sm cursor-pointer line-clamp-2">
+              {{ bugReport.answer }}
+            </p>
+            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+              {{ bugReport.createdAt | date: 'dd.MM.yyyy HH:mm' }}
+            </p>
+          </div>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </div>
+}

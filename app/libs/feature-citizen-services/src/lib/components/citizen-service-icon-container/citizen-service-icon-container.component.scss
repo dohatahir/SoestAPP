@@ -1,0 +1,20 @@
+.item-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-minor-min);
+}
+
+.item-title {
+  font-family: var(--Content-Font);
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-header-medium);
+  line-height: var(--text-size-header-medium);
+  font-weight: var(--text-weight-medium);
+  margin: 0;
+}
+
+button {
+  color: inherit;
+  background: inherit;
+  text-align: inherit;
+}

@@ -1,0 +1,37 @@
+<a
+  [routerLink]="['.', this.feedItem.baseRoutePath, this.feedItem.id]"
+  [routerDirection]="'forward'"
+  tabindex="0">
+  <div class="default-shadow default-card default-card-adjusted">
+    <ion-card *transloco="let t">
+      <ion-grid class="card-content">
+        <div class="header">
+          <ion-row class="header-top">
+            <ion-card-title>
+              <h3>{{ parkingArea.area.displayName }}</h3>
+            </ion-card-title>
+          </ion-row>
+          @if (parkingArea.distance) {
+            <p class="hint-regular">
+              {{
+                t('feature_parking.dashboard.range_distance', {
+                  distance:
+                    (parkingArea.distance | distanceFormat) +
+                    t(parkingArea.distance | unitTranslation),
+                })
+              }}
+            </p>
+          } @else {
+            <p class="hint-regular">
+              {{ parkingArea.area.address.street }}, {{ parkingArea.area.address.city }}
+              {{ parkingArea.area.address.postalCode }}
+            </p>
+          }
+        </div>
+      </ion-grid>
+    </ion-card>
+    <lib-bottom-section-parking-card
+      [parkingArea]="parkingArea"
+      [isForYouFeed]="true"></lib-bottom-section-parking-card>
+  </div>
+</a>

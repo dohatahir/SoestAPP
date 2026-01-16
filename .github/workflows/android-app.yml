@@ -1,0 +1,121 @@
+name: URBO App Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'main'
+    tags-ignore:
+      - '**'
+    paths:
+      - 'app/**'
+      - '.github/workflows/android-app.yml'
+  pull_request:
+    branches:
+      - 'main'
+    paths:
+      - 'app/**'
+      - '.github/workflows/android-app.yml'
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: read
+
+env:
+  APP_NAME: urbo-android-app
+  WORKING_DIRECTORY: app
+
+jobs:
+  build:
+    runs-on:
+      - runs-on=${{ github.run_id }}
+      - runner=2cpu-linux-x64
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIRECTORY }}/apps/app
+    steps:
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install GitVersion
+        uses: gittools/actions/gitversion/setup@v3.1.1
+        with:
+          versionSpec: '6.0.0'
+
+      - name: GitVersion
+        uses: GitTools/actions/gitversion/execute@v3.0.0
+        id: gitversion
+        with:
+          useConfigFile: true
+
+      - name: Replace about.json appVersion value
+        uses: tnikFi/json-file-transform@v1
+        with:
+          files: '${{ env.WORKING_DIRECTORY }}/projects/core/src/lib/assets/config/dynamic/about.json'
+          key-value-pairs: |
+            appVersion=${{ steps.gitversion.outputs.InformationalVersion }}             
+
+      - name: Setup
+        uses: ./.github/actions/step-setup
+
+      - name: Build and Sync Android App
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm nx build app --prod
+          pnpm run sync:android
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+
+      - name: Update gradle version for Android
+        uses: damienaicheh/update-android-version-gradle-action@v1.0.0
+        with:
+          build-gradle-path: ${{ env.WORKING_DIRECTORY }}/apps/app/android/app/build.gradle
+          version-code: ${{steps.gitversion.outputs.commitsSinceVersionSource}}
+          version-name: "${{steps.gitversion.outputs.major}}.${{steps.gitversion.outputs.minor}}.${{steps.gitversion.outputs.patch}}-${{steps.gitversion.outputs.commitsSinceVersionSource}}"
+          print-file: true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build with Gradle
+        run: ./gradlew bundleRelease
+        working-directory: ${{ env.WORKING_DIRECTORY }}/apps/app/android
+
+      - name: Download Google Play Keystore Secret
+        if: contains('refs/heads/main', github.ref)
+        uses: mobiledevops/secret-to-file-action@v1
+        with:
+          base64-encoded-secret: ${{ secrets.GOOGLE_PLAY_KEYSTORE_BASE64 }}
+          filename: "keystore"
+          is-executable: false
+          working-directory: ${{ env.WORKING_DIRECTORY }}/apps/app
+
+      - name: Sign the APK
+        if: contains('refs/heads/main', github.ref)
+        run: jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore keystore -storepass ${{ secrets.GOOGLE_PLAY_STOREPASS }} -keypass ${{ secrets.GOOGLE_PLAY_KEYPASS }} android/app/build/outputs/bundle/release/app-release.aab ${{ secrets.GOOGLE_PLAY_KEYALIAS }}
+
+      - uses: actions/upload-artifact@v4
+        if: contains('refs/heads/main', github.ref)
+        name: Upload app bundle
+        with:
+          name: app-bundle
+          path: ${{ env.WORKING_DIRECTORY }}/apps/app/android/app/build/outputs/bundle/release/app-release.aab
+
+      - uses: r0adkll/upload-google-play@v1
+        if: contains('refs/heads/main', github.ref)
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: de.soest.urbo.app
+          releaseFiles: ${{ env.WORKING_DIRECTORY }}/apps/app/android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed

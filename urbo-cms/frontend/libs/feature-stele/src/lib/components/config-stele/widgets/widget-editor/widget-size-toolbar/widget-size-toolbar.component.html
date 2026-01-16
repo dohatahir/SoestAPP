@@ -1,0 +1,49 @@
+<div class="widget-size-container">
+  <button
+    type="button"
+    class="size-button size-button-portrait"
+    [class.is-active]="widget.geometry === 'PORTRAIT'"
+    (click)="handleWidgetResize('PORTRAIT', $event)"
+    title="Resize to portrait widget">
+    <img
+      [src]="'assets/images/vertical-rectangle-resize-symbol.svg'"
+      alt="portrait resize symbol"
+      aria-hidden="true" />
+  </button>
+
+  <button
+    type="button"
+    class="size-button size-button-landscape"
+    [class.is-active]="widget.geometry === 'LANDSCAPE'"
+    (click)="handleWidgetResize('LANDSCAPE', $event)"
+    title="Resize to landscape widget">
+    <img
+      [src]="'assets/images/horizontal-rectangle-resize-symbol.svg'"
+      alt="landscape resize symbol"
+      aria-hidden="true" />
+  </button>
+
+  <button
+    type="button"
+    class="size-button size-button-square"
+    [class.is-active]="widget.geometry === 'SQUARE'"
+    (click)="handleWidgetResize('SQUARE', $event)"
+    title="Resize to square widget">
+    <img
+      [src]="'assets/images/square-resize-symbol.svg'"
+      alt="Square resize symbol"
+      aria-hidden="true" />
+  </button>
+
+  <button
+    type="button"
+    class="size-button size-button-large-square"
+    [class.is-active]="widget.geometry === 'LARGE_SQUARE'"
+    (click)="handleWidgetResize('LARGE_SQUARE', $event)"
+    title="Resize to large square widget">
+    <img
+      [src]="'assets/images/large-square-resize-symbol.svg'"
+      alt="Large square resize symbol"
+      aria-hidden="true" />
+  </button>
+</div>

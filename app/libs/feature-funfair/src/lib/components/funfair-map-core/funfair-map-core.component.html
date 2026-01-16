@@ -1,0 +1,67 @@
+@if (filteredGeoJSON$ | async; as filteredGeoJSON) {
+  <mgl-geojson-source [data]="filteredGeoJSON" id="filtered-geojson-source"></mgl-geojson-source>
+  <mgl-layer
+    (layerClick)="onClickFeature($event)"
+    [paint]="{
+      'fill-color': ['get', 'fillColor'],
+      'fill-opacity': ['get', 'fill-opacity'],
+    }"
+    id="filtered-geojson-fill-layer"
+    source="filtered-geojson-source"
+    type="fill"></mgl-layer>
+  <mgl-layer
+    (layerClick)="onClickFeature($event)"
+    [paint]="{
+      'line-color': ['get', 'stroke'],
+      'line-width': ['get', 'stroke-width'],
+      'line-opacity': ['get', 'stroke-opacity'],
+    }"
+    id="filtered-geojson-line-layer"
+    source="filtered-geojson-source"
+    type="line"></mgl-layer>
+}
+
+@if (filteredCentroidGeoJSON$ | async; as filteredCentroidGeoJSON) {
+  <mgl-geojson-source
+    [data]="filteredCentroidGeoJSON"
+    id="centroid-geojson-source"></mgl-geojson-source>
+  <mgl-layer
+    (layerClick)="onClickFeature($event)"
+    [filter]="['get', 'isDisabled']"
+    [layout]="{
+      'icon-image': ['concat', ['get', 'icon'], '-disabled'],
+      'icon-size': 1 / funfairConfig.map.pixelRatio,
+      'icon-allow-overlap': false,
+      'icon-ignore-placement': false,
+    }"
+    id="inactive-centroid-layer"
+    source="centroid-geojson-source"
+    type="symbol"></mgl-layer>
+  <mgl-layer
+    (layerClick)="onClickFeature($event)"
+    [filter]="['!', ['get', 'isDisabled']]"
+    [layout]="{
+      'icon-image': ['concat', ['get', 'icon'], ''],
+      'icon-size': 1 / funfairConfig.map.pixelRatio,
+      'icon-allow-overlap': hasDisabledIcons,
+      'icon-ignore-placement': hasDisabledIcons,
+    }"
+    id="active-centroid-layer"
+    source="centroid-geojson-source"
+    type="symbol"></mgl-layer>
+}
+
+@if (favoritesGeoJSON$ | async; as favoritesGeoJSON) {
+  <mgl-geojson-source [data]="favoritesGeoJSON" id="favorites-geojson-source"></mgl-geojson-source>
+  <mgl-layer
+    id="favorites-layer"
+    source="favorites-geojson-source"
+    type="symbol"
+    [layout]="{
+      'icon-image': ['get', 'icon'],
+      'icon-size': 1 / funfairConfig.map.pixelRatio,
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': true,
+    }">
+  </mgl-layer>
+}

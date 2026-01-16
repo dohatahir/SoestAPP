@@ -1,0 +1,90 @@
+{
+  "module_name": "Waste",
+  "module_name_singular": "Waste",
+  "waste_types": {
+    "WASTEPAPER": "Paper waste",
+    "YELLOW_BAG": "Yellow bag",
+    "BIOWASTE": "Organic waste",
+    "RESIDUAL_WASTE": "Residual waste",
+    "RESIDUAL_WASTE_4WEEKLY": "Residual waste",
+    "DIAPER_WASTE": "Diaper waste",
+    "CHRISTMAS_TREE": "Christmas tree pick-up"
+  },
+  "dashboard": {
+    "subheader": "I'll let you know as soon as you can take out the garbage.",
+    "next_dates": "Next dates",
+    "near_by": "Nearby",
+    "on_request": "On Request",
+    "services": "Services"
+  },
+  "on_request_card": {
+    "special_waste_title": "Special waste",
+    "special_waste_subTitle": "Collection by the “garbage truck“",
+    "infos_icon_title": "Info",
+    "call_icon_title": "Call"
+  },
+  "specify-area-card": {
+    "header": "Specify collection area",
+    "subheader": "This way I can notify you as soon as your waste is collected.",
+    "icon_text": "Specify area"
+  },
+  "waste-bin-card": {
+    "put_out_today": "Take out today",
+    "collection_tomorrow": "Will be picked up tomorrow",
+    "collection_today": "Will be picked up today",
+    "again_in": "Then {{days}} days later again",
+    "collection": "Waste collection"
+  },
+  "connectivity-error": {
+    "title_dashboard": "I can't access the next dates.",
+    "title_settings": "I can't access the street info."
+  },
+  "waste-settings-menu": {
+    "header": "Waste Settings",
+    "header_pick_ups": "Your pick up's",
+    "subheader_pick_ups": "I need this information to send you waste notifications or show you containers nearby.",
+    "current_location": "Current Location",
+    "pick_up_area": "Pickup area",
+    "street": "Street",
+    "individual_agreement_header": "Have you arranged an individual four-week emptying of the 80-liter residual waste garbage can with {{companyName}}?",
+    "individual_agreement_yes": "Yes",
+    "individual_agreement_no": "No (default)",
+    "search": "Search",
+    "header_notifications": "Notifications",
+    "the_day_before": "The day before",
+    "the_day_of_collection": "On the day of collection",
+    "at": "at",
+    "for_which_waste_type": "For which waste?",
+    "search_error": "Oops! Something went wrong with the search. Please check the connection to the internet and try again.",
+    "search_no_results": "No results found for the entered street. Please check the spelling or try another street name.",
+    "waste_type_error": "Oops! Unable to load waste types. Please try again later.",
+    "saving_local_storage_error": "Oops! Something went wrong while saving your settings. Please try again.",
+    "notifications_disabled_info": "<strong>Note:</strong> To activate notifications, please use our app from the App Store or add this site to your home screen."
+  },
+  "notifications": {
+    "wasteCollectionReminder": "{{wasteType}} will be picked up soon",
+    "reminderBody": "{{wasteType}} will be picked up on {{weekDay}}. "
+  },
+  "wasteTypes": {
+    "WASTEPAPER": "Wastepaper",
+    "YELLOW_BAG": "Yellow Bag",
+    "BIOWASTE": "Biowaste",
+    "RESIDUAL_WASTE": "Residual Waste",
+    "RESIDUAL_WASTE_14DAILY": "Residual Waste",
+    "RESIDUAL_WASTE_4WEEKLY": "Residual Waste",
+    "DIAPER_WASTE": "Diaper Waste",
+    "CHRISTMAS_TREE": "Christmas tree"
+  },
+  "nearby-recycling": {
+    "open": "Open",
+    "header": "Nearby",
+    "find_nearby": "Search for nearby disposal facilities?",
+    "permission_required": "For this I need access to your location.",
+    "no_results_nearby": "Unfortunately, no disposal facilities were found near you.",
+    "map_navigation_card": {
+      "title": "All locations",
+      "description": "Take a look at the map to see all disposal locations at a glance.",
+      "map": "Map"
+    }
+  }
+}

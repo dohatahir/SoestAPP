@@ -1,0 +1,7 @@
+@if (customMapButtonComponents && customMapButtonComponents.length > 0) {
+  <div class="button-container">
+    @for (component of customMapButtonComponents; track component) {
+      <ng-container *ngComponentOutlet="component"></ng-container>
+    }
+  </div>
+}

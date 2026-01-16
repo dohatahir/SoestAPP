@@ -1,0 +1,64 @@
+<div
+  class="relative rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+  <div class="flex items-start justify-between">
+    <h3 class="text-sm font-medium">{{ label }}</h3>
+  </div>
+
+  @if (media) {
+    <p-button
+      severity="danger"
+      [text]="true"
+      [rounded]="true"
+      [size]="'small'"
+      icon="pi pi-times"
+      class="!p-0 w-7 h-7 absolute right-2 top-2 transition hover:opacity-90"
+      (onClick)="remove.emit()">
+    </p-button>
+  }
+
+  <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+    <div>
+      <p-fileupload
+        [mode]="'basic'"
+        [accept]="'image/*,application/pdf,video/mp4'"
+        [maxFileSize]="maxFileSize"
+        [customUpload]="true"
+        [auto]="true"
+        [chooseLabel]="chooseLabel"
+        (uploadHandler)="upload.emit($event.files[0])">
+      </p-fileupload>
+      <small class="text-gray-500 block mt-2">{{ helperText }}</small>
+    </div>
+
+    <div class="flex md:justify-end">
+      <div
+        class="w-48 h-32 rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+        @if (media) {
+          @if (media.type.startsWith('image/')) {
+            <img
+              [src]="media.url"
+              [alt]="media.filename"
+              class="max-w-full max-h-full object-contain" />
+          } @else if (media.type === 'video/mp4') {
+            <video
+              [src]="media.url"
+              class="max-w-full max-h-full object-contain"
+              muted
+              playsinline
+              controls></video>
+          } @else {
+            <span class="text-xs text-gray-400">Nicht unterstütztes Medium</span>
+          }
+        } @else {
+          <span class="text-xs text-gray-400">Kein Medium ausgewählt</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (media?.filename) {
+    <div class="mt-2 text-xs text-gray-500 truncate">
+      {{ media?.filename }}
+    </div>
+  }
+</div>

@@ -1,0 +1,54 @@
+replicaCount: 1
+
+image:
+  repository: "ghcr.io/sw-code/urbo/urbo-cms-frontend"
+  pullPolicy: "IfNotPresent"
+  tag: "latest"
+
+ports:
+  - name: "http"
+    containerPort: 8080
+    protocol: "TCP"
+
+serviceAccount:
+  create: false
+
+ingress:
+  enabled: true
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    kubernetes.io/ingress.class: "nginx"
+    acme.cert-manager.io/http01-edit-in-place: "false"
+    cert-manager.io/issue-temporary-certificate: "true"
+  hosts:
+    - host: cms.urbo.digital
+      paths:
+        - path: /
+          pathType: Prefix
+          servicePortName: http
+  tls:
+    - hosts:
+        - "cms.urbo.digital"
+        - "www.cms.urbo.digital"
+      secretName: www.cms.urbo.digital-tls
+
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+  initialDelaySeconds: 20
+  periodSeconds: 10
+  timeoutSeconds: 1
+  successThreshold: 1
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  successThreshold: 1
+  failureThreshold: 3

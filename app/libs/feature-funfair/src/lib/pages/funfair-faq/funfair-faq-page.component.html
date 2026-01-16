@@ -1,0 +1,66 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_funfair.faq.title')"
+  [showBackButton]="true"
+  class="ion-page">
+  <div class="flex-list-medium">
+    <p class="hint-regular">{{ t('feature_funfair.faq.sub_title') }}</p>
+
+    @for (section of sections; track section; let i = $index) {
+      <div class="flex-list-minor">
+        <h2>{{ t(section.title) }}</h2>
+        <div class="default-card flex-list-minor">
+          <p class="hint-regular" [innerHTML]="t(section.content)"></p>
+          @if (section.boothNumber > 0) {
+            <lib-action-button-bar
+              [actions]="[
+                {
+                  label: t('feature_funfair.buttons.funfair_map'),
+                  icon: 'map',
+                  onClick: navigateToFunfairMap.bind(this, section.boothNumber, section.category),
+                },
+              ]"></lib-action-button-bar>
+          } @else if (section.linkUrl) {
+            <lib-action-button-bar
+              [actions]="[
+                {
+                  label: t('feature_funfair.buttons.in_browser'),
+                  icon: 'open_in_new',
+                  onClick: this.openUrl.bind(this, section.linkUrl),
+                },
+              ]"></lib-action-button-bar>
+          } @else if (section.pdfUrl) {
+            <lib-action-button-bar
+              [actions]="[
+                {
+                  label: t('feature_funfair.arrival_stay.special_timetable.timetable'),
+                  icon: 'open_in_new',
+                  onClick: openPDF.bind(this, section.pdfUrl),
+                },
+              ]"></lib-action-button-bar>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="flex-list-minor">
+      <h2 class="further-questions">
+        {{ t('feature_funfair.faq.further_questions.title') }}
+      </h2>
+      <div class="default-card flex-list-minor">
+        <p class="hint-regular">
+          {{ t('feature_funfair.faq.further_questions.sub_title') }}
+        </p>
+        <lib-action-button-bar
+          [actions]="[
+            {
+              label: t('feature_funfair.buttons.in_browser'),
+              icon: 'open_in_new',
+              linkUrl:
+                'https://www.so-ist-soest.de/de/veranstaltungen/herbst/allerheiligenkirmes/allgemeine-infos.php',
+            },
+          ]"></lib-action-button-bar>
+      </div>
+    </div>
+  </div>
+</lib-condensed-header-layout>

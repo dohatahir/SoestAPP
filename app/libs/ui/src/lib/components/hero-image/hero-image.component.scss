@@ -1,0 +1,5 @@
+img {
+  width: var(--img-width, 100%);
+  height: var(--img-height, auto);
+  border-radius: var(--card-corner-radius);
+}

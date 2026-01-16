@@ -1,0 +1,32 @@
+[
+    {
+        "id": "fbb5cda94df9d61f",
+        "type": "function",
+        "z": "3d0520edf9e79cf7",
+        "g": "a685d012c5cc8c68",
+        "name": "FTPS Client",
+        "func": "const dateRemotePath = '/abfuhrtermine-soest.csv';\nconst dateLocalPath = './abfuhrtermine-soest.csv';\n\nconst streetRemotePath = '/strassen-soest.csv';\nconst streetLocalPath = './strassen-soest.csv';\n\nconst { Client } = ftp\n\nasync function downloadFTPSFile() {\n    const client = new Client();\n\n    try {\n        await client.access({\n            host: env.get(\"WASTE_FTP_HOST\"),\n            user: env.get(\"WASTE_FTP_USER\"),\n            password: env.get(\"WASTE_FTP_PASSWORD\"),\n            secure: true,\n        });\n\n        await client.download(fs.createWriteStream(dateLocalPath), dateRemotePath);\n        await client.download(fs.createWriteStream(streetLocalPath), streetRemotePath);\n    } catch (err) {\n        node.error(\"Failed to download files:\", err);\n    } finally {\n        client.close();\n    }\n}\n\nawait downloadFTPSFile();\n\nreturn msg",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "\n\n",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "ftp",
+                "module": "basic-ftp"
+            },
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 350,
+        "y": 160,
+        "wires": [
+            [
+                "43bfe730a0ed7b2d"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,46 @@
+<div class="flex flex-col gap-4 p-2">
+  <div class="flex flex-col">
+    <label for="configName" class="text-sm font-medium mb-1">Name *</label>
+    <input
+      id="configName"
+      name="name"
+      type="text"
+      pInputText
+      [(ngModel)]="config.name"
+      #nameInput="ngModel"
+      required
+      maxlength="100"
+      [ngClass]="{
+        'p-invalid': nameInput.invalid && (nameInput.dirty || nameInput.touched || submitted),
+      }"
+      class="w-full" />
+
+    @if (nameInput.invalid && (nameInput.dirty || nameInput.touched || submitted)) {
+      <small class="text-red-500 mt-1">
+        @if (nameInput.errors?.['required']) {
+          <span>Name ist erforderlich.</span>
+        }
+        @if (nameInput.errors?.['maxlength']) {
+          <span>Name darf höchstens 100 Zeichen lang sein.</span>
+        }
+      </small>
+    }
+  </div>
+
+  <div class="flex flex-col">
+    <label for="orientation" class="text-sm font-medium mb-1">Format</label>
+
+    <p-selectButton
+      id="orientation"
+      [options]="orientationOptions"
+      name="displayOrientation"
+      [(ngModel)]="config.displayOrientation"
+      optionLabel="label"
+      optionValue="value">
+    </p-selectButton>
+
+    <small class="text-gray-500 mt-1">
+      Querformat erweitert den Widget-Editor auf 4 Spalten.
+    </small>
+  </div>
+</div>

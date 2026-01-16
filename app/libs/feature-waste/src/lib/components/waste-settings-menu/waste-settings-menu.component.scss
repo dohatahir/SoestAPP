@@ -1,0 +1,166 @@
+ion-col,
+ion-searchbar,
+ion-row,
+button {
+  margin: 0;
+  padding: 0;
+  --margin: 0;
+  --padding: 0;
+}
+
+ion-grid {
+  padding: var(--spacing-medium) 0;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+.header {
+  align-self: stretch;
+  color: var(--Main-Foreground, rgba(255, 255, 255, 0.9));
+  font-size: var(--text-size-header-small);
+  font-weight: var(--text-weight-bold);
+}
+
+.location-section-subheader {
+  align-self: stretch;
+  color: var(--Secondary-Foreground, rgba(255, 255, 255, 0.65));
+  font-size: var(--text-size-body-small);
+}
+
+.header-agreement {
+  color: var(--Main-Foreground, #000);
+  font-size: var(--text-size-body-small);
+  font-weight: var(--text-weight-bold);
+}
+
+ion-searchbar {
+  --border-radius: var(--pill-border-radius);
+  --height: 2rem;
+  padding: var(--spacing-small) var(--spacing-small) var(--spacing-small) var(--spacing-small);
+  --box-shadow: 0 0 0 var(--spacing-xx-small) var(--Main-Foreground); // simulated border
+  --background: transparent;
+  --placeholder-color: var(--Main-Foreground);
+  --placeholder-opacity: 1;
+  --icon-color: var(--Main-Foreground);
+  --placeholder-font-weight: var(--text-weight-regular);
+  overflow: visible;
+}
+
+ion-searchbar.searchbar-has-focus {
+  --placeholder-opacity: 0.4;
+}
+
+.search-item-list {
+  align-self: stretch;
+  border-radius: 0 0 var(--card-corner-radius) var(--card-corner-radius);
+  border-right: var(--spacing-xx-small) solid var(--Hint-Foreground);
+  border-bottom: var(--spacing-xx-small) solid var(--Hint-Foreground);
+  border-left: var(--spacing-xx-small) solid var(--Hint-Foreground);
+  overflow: hidden;
+  padding: var(--card-text-padding-vertical) var(--card-text-padding-horizontal);
+}
+
+.search-item-suggestion {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  text-align: left;
+}
+
+.search-item-suggestion:hover {
+  background: var(--Hint-Foreground);
+}
+
+.waste-type-container {
+  align-self: stretch;
+}
+
+.date-time-container {
+  align-items: center;
+  flex-direction: row;
+}
+
+.set-time-text {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  font-style: normal;
+  line-height: normal;
+}
+
+.notification-radio-group {
+  align-items: flex-start;
+}
+
+.waste-type-subheader {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  font-weight: var(--text-weight-bold);
+}
+
+ion-datetime-button::part(native) {
+  background: transparent;
+  border-radius: var(--pill-border-radius);
+  border: var(--spacing-xx-small) solid var(--Main-Foreground);
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  font-style: normal;
+  font-weight: var(--text-weight-medium);
+  line-height: normal;
+  display: flex;
+  padding: var(--spacing-x-small) var(--spacing-medium-small);
+  align-items: flex-start;
+  gap: var(--spacing-minor-min);
+}
+
+ion-datetime {
+  --wheel-fade-background-rgb: var(--Hint-Foreground);
+  background-color: var(--Hint-Foreground);
+}
+
+ion-radio {
+  display: block;
+  padding-right: 0;
+  --color-checked: var(--Main-Foreground);
+  --border-color: var(--Main-Foreground);
+}
+
+ion-radio::part(container) {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+}
+
+.search-bar-row {
+  position: relative;
+  width: 100%;
+}
+
+.search-bar-header {
+  position: absolute;
+  top: -5px;
+  left: 25px;
+  background: var(--layer1);
+  padding: 0 4px;
+  font-size: 0.75rem;
+  color: var(--Main-Foreground, rgba(255, 255, 255, 0.65));
+  z-index: 1;
+}
+
+.error-message {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  align-items: center;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.search-bar-section-header {
+  color: var(--Main-Foreground);
+  font-size: var(--text-size-body-small);
+  font-weight: var(--text-weight-bold);
+}

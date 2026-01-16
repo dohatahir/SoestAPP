@@ -1,0 +1,58 @@
+<div class="poi-list-container default-shadow" *transloco="let t">
+  <div class="header-container">
+    <div class="header-container-info">
+      <h4 class="title">{{ title }}</h4>
+      @if (shouldShowStreet()) {
+        <div class="street">{{ street }}</div>
+      }
+    </div>
+    <div class="header-container-actions">
+      <lib-custom-selectable-icon-text-button
+        (selectedChange)="
+          $event.preventDefault(); $event.stopPropagation(); navigateMapClick.emit()
+        "
+        [applySelectionStyle]="true"
+        [selected]="false"
+        [text]="t('ui.poi-list-container.navigate')"
+        icon="directions">
+      </lib-custom-selectable-icon-text-button>
+      @if (detailsClick.observers.length > 0) {
+        <lib-custom-selectable-icon-text-button
+          (selectedChange)="$event.preventDefault(); $event.stopPropagation(); detailsClick.emit()"
+          [applySelectionStyle]="true"
+          [selected]="false"
+          [text]="'Details'"
+          icon="chevron_right">
+        </lib-custom-selectable-icon-text-button>
+      }
+    </div>
+  </div>
+
+  <div class="infobar-container">
+    <lib-separation-line mode="detailsHeader"></lib-separation-line>
+
+    <div class="infobar-container-row">
+      @if (additionalInfo && iconKey) {
+        <div class="additional-info">
+          <lib-general-icon
+            [size]="iconFontSize.small"
+            [name]="iconKey"
+            [color]="iconColor.mainForeground"
+            [isFilled]="true"></lib-general-icon>
+          {{ additionalInfo }}
+        </div>
+      }
+      @if (distance) {
+        <div class="distance-container">
+          <span class="distance">{{
+            t(distance | unitTranslation, { value: distance | distanceFormat })
+          }}</span>
+          <lib-general-icon
+            [size]="iconFontSize.small"
+            [name]="getDistanceIcon(distance)"
+            [color]="iconColor.mainForeground"></lib-general-icon>
+        </div>
+      }
+    </div>
+  </div>
+</div>

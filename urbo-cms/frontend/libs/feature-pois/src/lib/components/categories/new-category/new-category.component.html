@@ -1,0 +1,48 @@
+<p-dialog
+  header="{{ categoryToEdit ? 'Kategorie aktualisieren' : 'Neue Kategorie erstellen' }}"
+  [(visible)]="displayDialog"
+  [modal]="true"
+  [style]="{ 'min-width': '40vw' }">
+  <form #categoryForm="ngForm" (ngSubmit)="createOrUpdate()">
+    <div class="flex items-center gap-4 mb-4">
+      <label class="font-semibold w-24" for="new_category_de" style="min-width: 9rem"
+        >Name (deutsch)</label
+      >
+      <input
+        class="flex-auto"
+        id="new_category_de"
+        name="new_category_de"
+        type="text"
+        pInputText
+        autocomplete="off"
+        [(ngModel)]="currentCategory.title.de"
+        required />
+    </div>
+    <div class="flex items-center gap-4 mb-4">
+      <label class="font-semibold w-24" for="new_category_en" style="min-width: 9rem"
+        >Name (englisch)</label
+      >
+      <input
+        class="flex-auto"
+        id="new_category_en"
+        name="new_category_en"
+        type="text"
+        pInputText
+        autocomplete="off"
+        [(ngModel)]="currentCategory.title.en"
+        required />
+    </div>
+    <div class="flex justify-end gap-2">
+      <p-button
+        label="Abbrechen"
+        icon="pi pi-times"
+        (click)="hideDialog()"
+        severity="secondary"></p-button>
+      <p-button
+        label="Speichern"
+        icon="pi pi-check"
+        type="submit"
+        [disabled]="!categoryForm.valid"></p-button>
+    </div>
+  </form>
+</p-dialog>

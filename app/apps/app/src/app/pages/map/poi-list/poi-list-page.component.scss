@@ -1,0 +1,57 @@
+* {
+  background: var(--layer1);
+  --background: var(--layer1);
+  --color: var(--Main-Foreground);
+  color: var(--Main-Foreground);
+}
+
+.content-wrapper {
+  padding: var(--spacing-minor);
+}
+
+.poi-list-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+
+  border-radius: var(--card-corner-radius, 1.25rem);
+  border: 2px solid var(--Hint-Foreground, rgba(0, 0, 0, 0.05));
+  background: var(--layer1, #fff);
+}
+
+span {
+  color: var(--Main-Foreground);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.poi-name {
+  color: var(--Main-Foreground, #fff);
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: 1 0 0;
+}
+
+.distance {
+  color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.7));
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.arrow {
+  color: var(--Main-Foreground);
+  font-size: 1.875rem;
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+.title {
+  font-family: var(--Map-Font);
+  font-size: 2rem;
+  font-weight: 700;
+}

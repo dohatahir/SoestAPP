@@ -1,0 +1,128 @@
+{
+  "back": "Back",
+  "settings": "Settings",
+  "update": {
+    "message": "A new version of the app is available.",
+    "updateButton": "Update now"
+  },
+  "error-page-title": {
+    "not_found": "Not found",
+    "no_Signal": "No Signal"
+  },
+  "connectivity-error": {
+    "title_no_access": "I can't access the content.",
+    "subtitle_no_access": "Check the connection to the internet.",
+    "try_again": "Try again"
+  },
+  "custom-modal-header": {
+    "discover": "Back",
+    "collapse": "Enlarge map",
+    "expand": "Reduce map",
+    "placeholder_search": "Search for places..."
+  },
+  "custom-settings-list": {
+    "activate_all": "Enable all",
+    "deactivate_all": "Disable all"
+  },
+  "went-wrong-error": {
+    "title_no_access": "Something went wrong.",
+    "subtitle_no_access": "I'll do my best to show you something. However, this may be incomplete or out of date. Check your internet.",
+    "try_again": "Try again"
+  },
+  "no-interests-selected": {
+    "title": "Nothing left.",
+    "subtitle": "I couldn't find any content that matches your interests. If you want to see content here, select more interests or adjust the period.",
+    "change_interests": "Adjust interests"
+  },
+  "show-more-button": {
+    "show-more": "Show more"
+  },
+  "new-content-text": {
+    "getting_new_content": "Just a moment, I'll get some new content…"
+  },
+  "copy_clipboard": "Link copied to clipboard",
+  "duration": {
+    "day": {
+      "one": "{{count}} day",
+      "other": "{{count}} days"
+    },
+    "time_range": "{{startTime}} - {{endTime}}.",
+    "start_time": "Starts at {{startTime}}.",
+    "long": "long",
+    "ends_in": "Ends {{time}}",
+    "just_now": "just now"
+  },
+  "maps_navigation": {
+    "choose_app_title": "How do you want to view this location?",
+    "choose_app_cancel": "Cancel",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "compass": "Compass",
+    "find_my_location": "My location",
+    "apps": {
+      "apple_maps": "Apple Maps",
+      "google_maps": "Google Maps",
+      "waze": "Waze"
+    }
+  },
+  "under_construction": {
+    "content": "This area is still under construction.",
+    "notice": "We will let you know in \"For you\" as soon as this functionality is ready."
+  },
+  "units": {
+    "meter": "{{value}} m",
+    "kilometer": "{{value}} km"
+  },
+  "date-time": {
+    "done": "Done",
+    "cancel": "Cancel"
+  },
+  "show_all": "List all",
+  "alert": {
+    "cancel": "Cancel",
+    "open_settings": "Open Settings",
+    "notification": {
+      "header": "Notification Permissions",
+      "message": "To enable notifications, please allow them in your device settings."
+    },
+    "location": {
+      "header": "Location permissions",
+      "message": "For this function we need your location permission, please allow them in your device settings."
+    },
+    "calendar": {
+      "header": "Calendar permissions",
+      "message": "For this function we need your calendar permission, please allow them in your device settings."
+    }
+  },
+  "install_as_app": {
+    "message": "Download the {{appName}} for {{OS}}! There are a few additional functions there.",
+    "action": "Download app for free"
+  },
+  "opening-times": {
+    "next_special_opening_times": "Upcoming changes",
+    "show_more": "Show more",
+    "show_less": "Show less",
+    "all_day": "all day",
+    "opened_all_day": "Open all day",
+    "at": "On {{date}} ",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
+    "to_time": " {{time}}",
+    "closed": "closed"
+  },
+  "time-format": {
+    "end_of_day": "End of day "
+  },
+  "map-navigation-card": {
+    "map": "Map"
+  },
+  "poi-list-container": {
+    "no_additional_info": "No additional info",
+    "navigate": "Navigate"
+  }
+}

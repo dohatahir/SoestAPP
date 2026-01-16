@@ -1,0 +1,53 @@
+<div class="flex flex-wrap gap-2 items-end mb-6">
+  <div class="flex flex-col widget-type-input">
+    <label for="widget-type" class="text-sm font-medium mb-1">Typ *</label>
+    <p-select
+      id="widget-type"
+      [options]="availableWidgetTypes"
+      [(ngModel)]="widgetType"
+      placeholder="Widget-Typ auswählen"
+      [style]="{ width: '100%' }">
+    </p-select>
+    @if (availableWidgetTypes.length === 0) {
+      <small class="text-gray-500">Keine Widget-Typen registriert</small>
+    }
+  </div>
+  <div class="button-container ml-auto flex gap-2">
+    <button
+      pButton
+      pRipple
+      type="button"
+      class="p-button-md"
+      aria-label="Quadratisches Widget hinzufügen"
+      title="Quadratisches Widget hinzufügen"
+      [disabled]="!canAddWidget"
+      (click)="addWidget('SQUARE')">
+      <i class="pi pi-plus"></i>
+      Quadrat
+    </button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      class="p-button-md"
+      aria-label="Hochformat-Widget hinzufügen"
+      title="Hochformat-Widget hinzufügen"
+      [disabled]="!canAddWidget"
+      (click)="addWidget('PORTRAIT')">
+      <i class="pi pi-plus"></i>
+      Hochformat
+    </button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      class="p-button-md"
+      aria-label="Querformat-Widget hinzufügen"
+      title="Querformat-Widget hinzufügen"
+      [disabled]="!canAddWidget"
+      (click)="addWidget('LANDSCAPE')">
+      <i class="pi pi-plus"></i>
+      Querformat
+    </button>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+@if (activityFeedItems.length > 0) {
+  <ion-row class="flex-list-feed-items">
+    <lib-feed-section-header
+      type="secondary"
+      iconName="auto_awesome"
+      titleKey="for_you.your_day"
+      dataCy="feed-your-day-header">
+    </lib-feed-section-header>
+    @if (activityFeedItems) {
+      @for (activityFeedItem of activityFeedItems; track activityFeedItem) {
+        <ion-col
+          [attr.data-cy]="'feed-your-day-col'"
+          [size]="12"
+          aria-atomic="true"
+          aria-live="polite">
+          @if (activityFeedItem.forYouComponent) {
+            <ng-container
+              *ngComponentOutlet="
+                activityFeedItem.forYouComponent;
+                inputs: { feedItem: activityFeedItem, routeToModule: true }
+              " />
+          }
+        </ion-col>
+      }
+    }
+  </ion-row>
+}
+<lib-skeleton-feed-loading-for-you [show]="loadingFeedItems"></lib-skeleton-feed-loading-for-you>

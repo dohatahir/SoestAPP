@@ -1,0 +1,103 @@
+<div class="flex flex-col gap-4 p-2">
+  <div class="flex flex-col">
+    <label for="slideDuration" class="text-sm font-medium mb-1"> Anzeigedauer (Sekunden) * </label>
+    <input
+      id="slideDuration"
+      name="slideDuration"
+      type="number"
+      pInputText
+      [(ngModel)]="config.screensaver.slideDurationSeconds"
+      #slideDurationInput="ngModel"
+      required
+      min="1"
+      [ngClass]="{
+        'p-invalid':
+          slideDurationInput.invalid &&
+          (slideDurationInput.dirty || slideDurationInput.touched || submitted),
+      }"
+      class="w-full" />
+
+    @if (
+      slideDurationInput.invalid &&
+      (slideDurationInput.dirty || slideDurationInput.touched || submitted)
+    ) {
+      <small class="text-red-500 mt-1">
+        @if (slideDurationInput.errors?.['required']) {
+          <span>Anzeigedauer ist erforderlich.</span>
+        }
+        @if (slideDurationInput.errors?.['min']) {
+          <span>Anzeigedauer muss mindestens 1 Sekunde betragen.</span>
+        }
+      </small>
+    }
+  </div>
+
+  <div class="flex flex-col">
+    <fieldset class="w-full">
+      <div class="flex justify-between items-center mb-2">
+        <legend class="block text-sm font-medium">Ordnerauswahl *</legend>
+        @if (!config.screensaver.selections || config.screensaver.selections.length === 0) {
+          <small id="selectionsHelp" class="text-red-500">
+            Mindestens ein Ordner ist erforderlich.
+          </small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-3">
+        @for (sel of config.screensaver.selections; track sel.folderId; let i = $index) {
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+            <div class="md:col-span-6">
+              <label class="text-xs text-gray-500" [attr.for]="'folder-' + i"> Ordner </label>
+              <select
+                class="w-full p-inputtext"
+                [id]="'folder-' + i"
+                [name]="'folder-' + i"
+                [ngModel]="sel.folderId"
+                (ngModelChange)="onFolderIdChange(i, $event)"
+                aria-describedby="selectionsHelp">
+                @for (f of availableFolders; track f) {
+                  <option [value]="f.id">
+                    {{ f.name }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <div class="md:col-span-3">
+              <label class="text-xs text-gray-500" [attr.for]="'take-' + i"> Anzahl Bilder </label>
+              <input
+                type="number"
+                class="w-full p-inputtext"
+                [id]="'take-' + i"
+                [name]="'take-' + i"
+                [ngModel]="sel.takeCount"
+                (ngModelChange)="onTakeCountChange(i, $event)"
+                min="1"
+                aria-describedby="selectionsHelp" />
+            </div>
+
+            <div class="md:col-span-3 flex items-center justify-end gap-2">
+              <p-button
+                class="p-button-text"
+                (onClick)="onMoveUp(i)"
+                [disabled]="i === 0"
+                icon="pi pi-arrow-up">
+              </p-button>
+              <p-button
+                icon="pi pi-arrow-down"
+                class="p-button-text"
+                (onClick)="onMoveDown(i)"
+                [disabled]="i === config.screensaver.selections.length - 1">
+              </p-button>
+              <p-button severity="danger" icon="pi pi-trash" (onClick)="onRemove(i)"> </p-button>
+            </div>
+          </div>
+        }
+
+        <div>
+          <p-button icon="pi pi-plus" (onClick)="onOpenFolderPicker()"></p-button>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>

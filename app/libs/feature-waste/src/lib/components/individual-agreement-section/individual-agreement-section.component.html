@@ -1,0 +1,20 @@
+<div [ngClass]="{ disabled: !collectionAreaId }" class="flex-list-minor-min" *transloco="let t">
+  <div class="header-agreement">
+    {{
+      t('feature_waste.waste-settings-menu.individual_agreement_header', {
+        companyName: companyName,
+      })
+    }}
+  </div>
+  <ion-radio-group
+    class="flex-list-minor-min"
+    [(ngModel)]="residualIndividualAgreement"
+    (ionChange)="updateIndividualAgreement($event)">
+    <ion-radio mode="md" labelPlacement="end" alignment="start" justify="start" [value]="false">
+      {{ t('feature_waste.waste-settings-menu.individual_agreement_no') }}
+    </ion-radio>
+    <ion-radio mode="md" labelPlacement="end" alignment="start" justify="start" [value]="true">
+      {{ t('feature_waste.waste-settings-menu.individual_agreement_yes') }}
+    </ion-radio>
+  </ion-radio-group>
+</div>

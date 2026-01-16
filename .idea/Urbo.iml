@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/app/.nx" />
+      <excludeFolder url="file://$MODULE_DIR$/app/.verdaccio" />
+      <excludeFolder url="file://$MODULE_DIR$/app/coverage" />
+      <excludeFolder url="file://$MODULE_DIR$/app/jest_cache" />
+      <excludeFolder url="file://$MODULE_DIR$/app/libs/backend-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/app/libs/file-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/app/libs/search-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/app/reports" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/.kotlin" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/buildSrc/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/buildSrc/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-adapter/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-app/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-command-api/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-command/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-common/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-core/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-hypertegrity/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-image-processing-client/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-queue/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-s3-adapter/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-s3/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-search-indexer/build" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/backend/urbo-search-meilisearch/build" />
+      <excludeFolder url="file://$MODULE_DIR$/app/projects" />
+      <excludeFolder url="file://$MODULE_DIR$/app/libs/ui/coverage" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/auth-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/backend-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/file-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/queue-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/search-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/stele-api/src/lib/generated" />
+      <excludeFolder url="file://$MODULE_DIR$/urbo-cms/frontend/libs/stele-search-api/src/lib/generated" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

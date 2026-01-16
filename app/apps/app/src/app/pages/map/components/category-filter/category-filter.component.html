@@ -1,0 +1,130 @@
+<div *transloco="let t" class="ion-page">
+  <ion-header>
+    <lib-custom-modal-header
+      [filterPage]="true"
+      (searchChange)="onSearchChange($event)"
+      (toggleSearch)="handleSearchState($event)"
+      [title]="t('map.category_filter.title')"></lib-custom-modal-header>
+  </ion-header>
+  <ion-content class="content flex-list-medium minor-margin-top">
+    @if (mode === 'normal') {
+      <lib-separation-line></lib-separation-line>
+    }
+    @if (specialTitleKey) {
+      <div class="ion-segment-container">
+        <ion-segment
+          scrollable="true"
+          [value]="mode"
+          (ionChange)="onModeSegmentChange($event)"
+          [mode]="'ios'">
+          <ion-segment-button [mode]="'ios'" value="normal">
+            <div class="button-container">
+              <lib-general-icon
+                class="check-icon"
+                [size]="iconFontSize.medium"
+                [type]="iconType.materialIconsOutlined"
+                [name]="'location_city'"></lib-general-icon>
+              <ion-label>{{ cityName }}</ion-label>
+            </div>
+          </ion-segment-button>
+
+          <ion-segment-button [mode]="'ios'" value="special">
+            <div class="button-container">
+              @if (specialIcon) {
+                <lib-general-icon
+                  class="check-icon"
+                  [size]="iconFontSize.medium"
+                  [type]="iconType.materialIconsOutlined"
+                  [name]="specialIcon"></lib-general-icon>
+                <ion-label>{{ t(specialTitleKey) }}</ion-label>
+              }
+            </div>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+    }
+
+    <div
+      [class]="
+        mode === 'normal' && !isConnected
+          ? 'connectivity-error-container'
+          : 'connectivity-error-container hidden'
+      ">
+      <lib-connectivity-error-handling-card
+        [show]="mode === 'normal' && !isConnected"></lib-connectivity-error-handling-card>
+    </div>
+
+    <div class="filter-button-container">
+      <div class="filter-button-row scrollable" libDragScroll>
+        @for (groupCategories of getGroupedCategories(); track groupCategories.group.id) {
+          <div class="filter-cell">
+            <app-filter-button
+              [selected]="isGroupSelected(groupCategories)"
+              [title]="groupCategories.group.getLocalizedName(translateService.getActiveLang())"
+              [iconConfig]="{
+                icon: groupCategories.group.icon,
+                color: groupCategories.group.color,
+              }"
+              (toggleSelection)="toggleFilter(groupCategories)">
+            </app-filter-button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="groups-container" [ngClass]="{ 'groups-container': mode === 'special' }">
+      @if (favouritesComponents.length && mode === 'special') {
+        <div class="favourites-container">
+          @for (favCmp of favouritesComponents; track i; let i = $index) {
+            <ng-container *ngComponentOutlet="favCmp"></ng-container>
+          }
+        </div>
+      }
+
+      @for (groupCategories of getGroupedCategories(); track i; let i = $index) {
+        @if (mode === 'normal') {
+          <div>&nbsp;</div>
+        }
+        <div class="content-wrapper flex-list-minor-min">
+          <p
+            class="title"
+            [attr.aria-label]="
+              groupCategories.group.getLocalizedName(translateService.getActiveLang())
+            ">
+            {{ groupCategories.group.getLocalizedName(translateService.getActiveLang()) }}
+          </p>
+          <div class="flex-list-small">
+            @for (category of groupCategories.categories; track category.id) {
+              <lib-custom-horizontal-button
+                [startIconHexColor]="getCategoryIconColor(category, groupCategories.group)"
+                (buttonClick)="selectCategory(category)"
+                [colorScheme]="customButtonColorScheme.strong"
+                [buttonType]="customButtonType.button"
+                [startIcon]="category.icon"
+                [endIcon]="'chevron_right'"
+                [attr.aria-label]="category.getLocalizedName(translateService.getActiveLang())"
+                [title]="category.getLocalizedName(translateService.getActiveLang())">
+              </lib-custom-horizontal-button>
+            }
+          </div>
+        </div>
+
+        @if (filterImages && mode === 'special') {
+          @let imgSrc = getFilterImageForIndex(i);
+          @if (imgSrc) {
+            <div class="image-container" [class.first-image]="i === 0">
+              <img [src]="imgSrc" alt="" />
+            </div>
+          }
+        }
+      }
+      @if (disclaimerComponents.length && mode === 'special') {
+        <div class="favourites-container">
+          @for (disclamimerComponent of disclaimerComponents; track i; let i = $index) {
+            <ng-container *ngComponentOutlet="disclamimerComponent"></ng-container>
+          }
+        </div>
+      }
+    </div>
+  </ion-content>
+</div>

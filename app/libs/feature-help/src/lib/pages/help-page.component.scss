@@ -1,0 +1,47 @@
+ion-row,
+ion-card {
+  padding: 0;
+  margin: 0;
+  --margin: 0;
+  --padding-top: 0;
+  --padding-left: 0;
+}
+
+.sub-header {
+  color: var(--Secondary-Foreground);
+  font-size: var(--text-size-body-small);
+}
+
+ion-item {
+  --inner-padding-start: 0;
+  --padding-start: 0;
+  --min-height: 0;
+}
+
+h3,
+h4 {
+  font-weight: bold;
+}
+
+.description {
+  font-size: var(--text-size-body-small);
+}
+
+a {
+  color: inherit;
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-minor-min);
+}
+
+h3,
+p,
+h4,
+a,
+ion-list,
+ion-item {
+  color: var(--Main-Foreground);
+  background: var(--layer1);
+  --color: var(--Main-Foreground);
+  --background: var(--layer1);
+}

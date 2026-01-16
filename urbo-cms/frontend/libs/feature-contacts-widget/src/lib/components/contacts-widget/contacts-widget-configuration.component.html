@@ -1,0 +1,114 @@
+<div class="p-4 flex flex-col gap-4 text-gray-900 dark:text-gray-100" [formGroup]="configForm">
+  <section class="flex flex-col gap-2">
+    <h3 class="text-lg font-semibold">Kontakte-Widget konfigurieren</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      Bitte Kontakte auswählen und die Reihenfolge per Drag & Drop festlegen.
+    </p>
+  </section>
+
+  @if (loadingContacts) {
+    <div class="text-sm text-gray-500 dark:text-gray-400">Kontakte werden geladen …</div>
+  } @else {
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div
+        class="flex flex-col border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-white dark:bg-gray-900/60 h-[420px]">
+        <div class="flex items-center justify-between mb-2 shrink-0">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Alle Kontakte</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">{{
+            availableContacts.length
+          }}</span>
+        </div>
+
+        <div class="flex-1 overflow-hidden">
+          <p-orderList
+            class="block h-full [&_.p-orderlist-controls]:hidden"
+            [pt]="{
+              controls: { style: { display: 'none' } },
+            }"
+            [value]="availableContacts"
+            [dragdrop]="false"
+            scrollHeight="100%"
+            filterBy="name"
+            filterPlaceholder="Suchen…">
+            <ng-template pTemplate="item" let-c>
+              <div
+                class="grid grid-cols-[1fr_auto] items-center gap-3 w-full px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">{{ c.name }}</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {{ c.number || c.mobileNumber || c.email || '—' }}
+                  </div>
+                </div>
+
+                <p-button
+                  label="Hinzufügen"
+                  icon="pi pi-plus"
+                  size="small"
+                  class="shrink-0"
+                  (onClick)="addContact(c)">
+                </p-button>
+              </div>
+            </ng-template>
+          </p-orderList>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col border border-gray-200 dark:border-gray-700 rounded-lg p-3 bg-white dark:bg-gray-900/60 h-[420px]">
+        <div class="flex items-center justify-between mb-2 shrink-0">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-200">Ausgewählt</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">{{
+            selectedContacts.length
+          }}</span>
+        </div>
+
+        <div class="flex-1 min-h-0">
+          <p-orderList
+            class="block h-full"
+            [style]="{ height: '100%' }"
+            [value]="selectedContacts"
+            [dragdrop]="true"
+            scrollHeight="100%">
+            <ng-template pTemplate="item" let-c>
+              <div
+                class="grid grid-cols-[1fr_auto] items-center gap-3 w-full px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">{{ c.name }}</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
+                    {{ c.number || c.mobileNumber || c.email || '—' }}
+                  </div>
+                </div>
+
+                <p-button
+                  label="Entfernen"
+                  icon="pi pi-minus"
+                  severity="secondary"
+                  size="small"
+                  class="shrink-0"
+                  (onClick)="removeContact(c)">
+                </p-button>
+              </div>
+            </ng-template>
+          </p-orderList>
+        </div>
+
+        @if (
+          configForm.get('contactIds')?.invalid &&
+          (configForm.get('contactIds')?.dirty || configForm.get('contactIds')?.touched)
+        ) {
+          <p class="mt-2 text-xs text-red-500 leading-5">
+            Bitte mindestens einen Kontakt auswählen.
+          </p>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="flex gap-2 justify-end">
+    <p-button
+      label="Speichern"
+      (onClick)="confirmConfiguration()"
+      [disabled]="configForm.invalid || loadingContacts">
+    </p-button>
+  </div>
+</div>

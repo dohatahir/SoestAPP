@@ -1,0 +1,62 @@
+<div class="content">
+  @if (specialCapacityItems.length > 0) {
+    <ng-container>
+      <ion-row
+        class="bottom-row-accessibility-adjusted"
+        [ngClass]="{
+          'three-caps': specialCapacityItems.length === 3,
+          'bottom-row-accessibility': isForYouFeed,
+          'bottom-row-accessibility-adjusted': !isForYouFeed,
+        }"
+        *transloco="let t">
+        @if (specialCapacityItems.length < 3) {
+          @for (cap of specialCapacityItems; track cap) {
+            <div class="parking-info">
+              <lib-general-icon
+                [name]="cap.icon"
+                [size]="iconFontSize.smallMedium"
+                [type]="iconType.materialSymbolsOutlined"
+                [color]="cap.color"
+                [fontWeight]="iconFontWeight.big"></lib-general-icon>
+              <p class="hint-regular">
+                {{ t(cap.labelKey) }}
+              </p>
+            </div>
+          }
+        }
+        @if (specialCapacityItems.length === 3) {
+          <ng-container>
+            <div class="parking-icons-row">
+              @for (cap of specialCapacityItems; track cap) {
+                <lib-general-icon
+                  [name]="cap.icon"
+                  [size]="iconFontSize.smallMedium"
+                  [type]="iconType.materialSymbolsOutlined"
+                  [color]="cap.color"
+                  [fontWeight]="iconFontWeight.big"></lib-general-icon>
+              }
+            </div>
+            <div class="parking-accessibility-display-name">{{ specialCapsText }}</div>
+          </ng-container>
+        }
+      </ion-row>
+    </ng-container>
+  }
+  <ion-row
+    *transloco="let t"
+    [ngClass]="backgroundClasses"
+    class="bottom-row"
+    [class.bottom-row-adjusted]="!isForYouFeed">
+    <div class="parking-info">
+      <lib-general-icon
+        [name]="parkingArea.parkingIcon"
+        [size]="iconFontSize.smallMedium"
+        [type]="iconType.materialSymbolsOutlined"
+        [fontWeight]="iconFontWeight.big"></lib-general-icon>
+      <p class="hint-regular">
+        {{ t(parkingArea.parkingTypeTranslationKey) }}
+      </p>
+    </div>
+    <lib-parking-status [parking]="parkingArea.area"></lib-parking-status>
+  </ion-row>
+</div>

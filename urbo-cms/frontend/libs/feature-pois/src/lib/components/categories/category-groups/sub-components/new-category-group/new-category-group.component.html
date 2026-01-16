@@ -1,0 +1,50 @@
+<p-dialog
+  header="{{
+    groupCategoryToEdit ? 'Gruppen-Kategorie aktualisieren' : 'Neue Gruppen-Kategorie erstellen'
+  }}"
+  [(visible)]="displayDialog"
+  [modal]="true"
+  [style]="{ width: '50vw' }">
+  <form #groupCategoryForm="ngForm" (ngSubmit)="createOrUpdate()">
+    <div class="flex items-center gap-4 mb-4">
+      <label class="font-semibold w-24" for="new_group_category_de" style="min-width: 9rem"
+        >Name (deutsch)</label
+      >
+      <input
+        class="flex-auto"
+        id="new_group_category_de"
+        name="new_group_category_de"
+        type="text"
+        pInputText
+        autocomplete="off"
+        [(ngModel)]="currentGroupCategory.title.de"
+        required />
+    </div>
+    <div class="flex items-center gap-4 mb-4">
+      <label class="font-semibold w-24" for="new_group_category_en" style="min-width: 9rem"
+        >Name (englisch)</label
+      >
+      <input
+        class="flex-auto"
+        id="new_group_category_en"
+        name="new_group_category_en"
+        type="text"
+        pInputText
+        autocomplete="off"
+        [(ngModel)]="currentGroupCategory.title.en"
+        required />
+    </div>
+    <div class="flex justify-end gap-2">
+      <p-button
+        label="Abbrechen"
+        icon="pi pi-times"
+        (click)="hideDialog()"
+        severity="secondary"></p-button>
+      <p-button
+        label="Speichern"
+        icon="pi pi-check"
+        type="submit"
+        [disabled]="!groupCategoryForm.valid"></p-button>
+    </div>
+  </form>
+</p-dialog>

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "id1",
+    "title": "\\u003CHello\\u003E",
+    "description": "\\u0022Sample\\u0022 description",
+    "url": "http://sample.com\\u003B"
+  },
+  {
+    "id": "id2",
+    "title": "Another \\u003CService\\u003E",
+    "description": "Simple description",
+    "url": "http://example.com"
+  }
+]

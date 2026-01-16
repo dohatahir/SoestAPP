@@ -1,0 +1,29 @@
+<ion-col class="flex-list-feed-items">
+  @if (feedItemsInitialData) {
+    <lib-feed-section-header
+      iconName="autorenew"
+      titleKey="{{ titleKey }}"
+      dataCy="feed-your-day-header"
+      [showButton]="false">
+    </lib-feed-section-header>
+    <ion-row class="flex-list-feed-items content-row">
+      @if (subtitleKey) {
+        <ion-row>
+          <div class="content-subtitle">{{ subtitleKey }}</div>
+        </ion-row>
+      }
+      @for (feedItem of feedItems; track feedItem) {
+        <ion-col
+          [size]="12"
+          aria-live="polite"
+          aria-atomic="true"
+          [attr.data-cy]="'feed-infinite-col'">
+          @if (feedItem.forYouComponent) {
+            <ng-container
+              *ngComponentOutlet="feedItem.forYouComponent; inputs: { feedItem: feedItem }" />
+          }
+        </ion-col>
+      }
+    </ion-row>
+  }
+</ion-col>

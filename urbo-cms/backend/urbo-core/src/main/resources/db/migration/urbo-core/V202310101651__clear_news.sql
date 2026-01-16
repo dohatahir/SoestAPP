@@ -1,0 +1,1 @@
+TRUNCATE news_categories, news_authors, news CASCADE;

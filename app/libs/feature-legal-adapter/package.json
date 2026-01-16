@@ -1,0 +1,12 @@
+{
+  "name": "@sw-code/urbo-legal-adapter",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-feature-legal": "workspace:",
+    "@sw-code/urbo-legal-api": "workspace:",
+    "rxjs": "catalog:"
+  }
+}

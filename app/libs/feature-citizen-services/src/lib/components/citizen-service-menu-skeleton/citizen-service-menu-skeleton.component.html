@@ -1,0 +1,7 @@
+<div class="flex-list-minor">
+  @for (_ of [].constructor(skeletonCount); track $index; let i = $index) {
+    <div>
+      <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+    </div>
+  }
+</div>

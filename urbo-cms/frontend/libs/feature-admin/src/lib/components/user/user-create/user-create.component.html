@@ -1,0 +1,73 @@
+<div class="card">
+  <span class="text-surface-900 dark:text-surface-0 text-xl font-bold mb-6 block">
+    Erstelle Benutzer
+  </span>
+  <div class="grid grid-cols-12 gap-2">
+    <div class="col-span-12 lg:col-span-2">
+      <div class="text-surface-900 dark:text-surface-0 font-medium text-xl mb-4">Benutzer</div>
+      <p class="text-surface-600 dark:text-surface-200 leading-normal">
+        Gib unten die Details für den neuen Benutzer ein.
+      </p>
+    </div>
+    <div class="col-span-12 lg:col-span-10">
+      <form [formGroup]="userForm" (ngSubmit)="onCreateUser()" class="grid grid-cols-12 gap-2">
+        <div class="col-span-12 mb-6">
+          <label
+            for="firstName"
+            class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            Vorname
+          </label>
+          <input
+            id="firstName"
+            type="text"
+            pInputText
+            formControlName="firstName"
+            class="w-full p-2 border rounded" />
+        </div>
+        <div class="col-span-12 mb-6">
+          <label for="lastName" class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            Nachname
+          </label>
+          <input
+            id="lastName"
+            type="text"
+            pInputText
+            formControlName="lastName"
+            class="w-full p-2 border rounded" />
+        </div>
+        <div class="col-span-12 mb-6">
+          <label for="email" class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            E-mail
+          </label>
+          <input
+            id="email"
+            type="email"
+            pInputText
+            formControlName="email"
+            class="w-full p-2 border rounded" />
+        </div>
+        <div class="col-span-12 mb-6">
+          <label for="roles" class="font-medium text-surface-900 dark:text-surface-0 block mb-1">
+            Rollen
+          </label>
+          <p-multiSelect
+            id="roles"
+            [options]="roles"
+            formControlName="roles"
+            optionLabel="name"
+            optionValue="name"
+            placeholder="Wähle Rollen aus"
+            appendTo="body"
+            class="w-full"></p-multiSelect>
+        </div>
+        <div class="col-span-12">
+          <p-button
+            (onClick)="onCreateUser()"
+            pRipple
+            label="Benutzer erstellen"
+            class="w-auto mt-4"></p-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

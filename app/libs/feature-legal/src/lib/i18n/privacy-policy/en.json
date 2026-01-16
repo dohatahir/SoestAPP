@@ -1,0 +1,22 @@
+{
+  "module_name": "Privacy Policy",
+  "module_name_singular": "Privacy Policy",
+  "dashboard": {
+    "main_headings": "Privacy Policy",
+    "settings": {
+      "title": "Share statistics with {{cityName}}",
+      "subtitle": "By sharing your usage statistics, we can take your individual needs into account when developing the {{appName}}. For example, the app will record which subpages you visit frequently and which you visit less frequently.",
+      "subtitle-2": "We never pass on data to third parties; all data remains with the city of {{cityName}}. The data is processed exclusively to improve the app.",
+      "app-tracking": "Share usage statistics"
+    },
+    "clear_data": {
+      "button_label": "Clear Data",
+      "confirm_header": "Confirm Deletion",
+      "confirm_message": "Do you want to clear all user data? This action cannot be undone.",
+      "confirm_cancel": "Cancel",
+      "confirm_clear": "Clear Data",
+      "success": "All data has been successfully cleared.",
+      "error": "Failed to clear user data."
+    }
+  }
+}

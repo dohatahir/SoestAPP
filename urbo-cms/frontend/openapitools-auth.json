@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.10.0",
+    "generators": {
+      "v1.0": {
+        "output": "./libs/auth-api/src/lib/generated",
+        "inputSpec": "../backend/urbo-user-management/src/main/resources/static/user-management-openapi-spec.yaml",
+        "generatorName": "typescript-angular",
+        "additionalProperties": {
+          "withInterfaces": true,
+          "apiModulePrefix": "Auth",
+          "modelFileSuffix": ".model",
+          "providedIn": "none",
+          "serviceSuffix": "ApiClient",
+          "serviceFileSuffix": ".apiClient"
+        }
+      }
+    }
+  }
+}

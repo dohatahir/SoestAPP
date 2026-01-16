@@ -1,0 +1,40 @@
+<ng-container *transloco="let t">
+  <ion-header>
+    <lib-custom-modal-header
+      [focusSearchOnInit]="true"
+      [filterPage]="true"
+      [searchTerm]="searchTerm"
+      (searchChange)="performSearch($event)"
+      [title]="t('map.category_filter.title')"></lib-custom-modal-header>
+  </ion-header>
+  <ion-content>
+    <div class="flex-list-minor">
+      <h2>
+        @if (this.searchResult) {
+          {{
+            t('feature_funfair.map.search.result', {
+              count: this.searchResult.length,
+            })
+          }}
+        } @else if (!searchActive) {
+          {{ t('feature_funfair.map.search.atoz') }}
+        }
+      </h2>
+
+      @for (poi of displayedPois; track poi) {
+        <lib-fun-fair-poi-card
+          [isFromSearch]="true"
+          [poiWithDistanceId]="poi.id"
+          [categoryName]="poi.categoryName"
+          [title]="poi.title"
+          [street]="poi.street || ''"
+          [poiWithDistance]="poi.poiWithDistance">
+        </lib-fun-fair-poi-card>
+      }
+
+      <ion-infinite-scroll #infiniteScroll (ionInfinite)="loadData($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    </div>
+  </ion-content>
+</ng-container>

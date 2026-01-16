@@ -1,0 +1,13 @@
+{
+  "name": "@sw-code/urbo-waste-adapter",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "@sw-code/urbo-backend-api": "workspace:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-feature-waste": "workspace:",
+    "@sw-code/urbo-search-api": "workspace:",
+    "rxjs": "catalog:"
+  }
+}

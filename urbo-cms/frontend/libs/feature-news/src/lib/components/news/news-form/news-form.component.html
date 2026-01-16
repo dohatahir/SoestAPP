@@ -1,0 +1,175 @@
+<div class="card grid grid-cols-1 gap-3" [formGroup]="newsForm">
+  <div>
+    <label for="title" class="block font-medium">Titel</label>
+    <input
+      id="title"
+      type="text"
+      pInputText
+      formControlName="title"
+      class="w-full p-2 border rounded"
+      translate="no" />
+    @if (newsForm.get('title')?.invalid && newsForm.get('title')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('title')?.errors?.['required']) {
+          <div>Titel ist erforderlich.</div>
+        }
+        @if (newsForm.get('title')?.errors?.['maxlength']) {
+          <div>Titel darf maximal 200 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="subtitle" class="block font-medium">Untertitel</label>
+    <input
+      id="subtitle"
+      type="text"
+      pInputText
+      formControlName="subtitle"
+      class="w-full p-2 border rounded"
+      translate="no" />
+    @if (newsForm.get('subtitle')?.invalid && newsForm.get('subtitle')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('subtitle')?.errors?.['maxlength']) {
+          <div>Untertitel darf maximal 400 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="content" class="block font-medium">Inhalt</label>
+    <textarea
+      id="content"
+      pTextarea
+      formControlName="content"
+      class="w-full p-2 border rounded"
+      translate="no"></textarea>
+    @if (newsForm.get('content')?.invalid && newsForm.get('content')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('content')?.errors?.['required']) {
+          <div>Inhalt ist erforderlich.</div>
+        }
+        @if (newsForm.get('content')?.errors?.['maxlength']) {
+          <div>Inhalt darf maximal 20.000 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="source" class="block font-medium">Quelle</label>
+    <p-select
+      id="source"
+      formControlName="source"
+      [options]="newsSources"
+      [editable]="true"
+      placeholder="Wähle oder gebe eine Quelle ein"
+      appendTo="body"
+      class="w-full">
+    </p-select>
+    @if (newsForm.get('source')?.invalid && newsForm.get('source')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('source')?.errors?.['required']) {
+          <div>Quelle ist erforderlich.</div>
+        }
+        @if (newsForm.get('source')?.errors?.['maxlength']) {
+          <div>Quelle darf maximal 200 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="link" class="block font-medium">Link</label>
+    <input
+      id="link"
+      type="text"
+      pInputText
+      formControlName="link"
+      class="w-full p-2 border rounded"
+      translate="no" />
+    @if (newsForm.get('link')?.invalid && newsForm.get('link')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('link')?.errors?.['pattern']) {
+          <div>Bitte geben Sie eine gültige URL ein.</div>
+        }
+        @if (newsForm.get('link')?.errors?.['maxlength']) {
+          <div>Link darf maximal 500 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="fileUpload" class="block font-medium">Bild hochladen</label>
+    <div class="flex items-center">
+      <div class="flex-grow">
+        <urbo-cms-ui-file-upload
+          id="fileUpload"
+          (fileSelected)="onFileSelected($event)"></urbo-cms-ui-file-upload>
+      </div>
+      @if (!selectedFile) {
+        <div class="ml-4">
+          @if (newsData?.image) {
+            <img
+              [src]="newsData!!.image!! | image"
+              [alt]="altDescription"
+              class="max-w-[150px] max-h-[150px] p-2" />
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div>
+    <label for="categoryIds" class="block font-medium">Kategorien</label>
+    <p-multiSelect
+      id="categoryIds"
+      formControlName="categoryIds"
+      [options]="categories"
+      optionLabel="label"
+      optionValue="value"
+      appendTo="body"
+      placeholder="Wähle Kategorien"
+      class="w-full"></p-multiSelect>
+    @if (newsForm.get('categoryIds')?.invalid && newsForm.get('categoryIds')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('categoryIds')?.errors?.['required']) {
+          <div>Wählen Sie mindestens eine Kategorie aus.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="authors" class="block font-medium">Autor</label>
+    <input
+      id="authors"
+      type="text"
+      pInputText
+      formControlName="authors"
+      placeholder="Enter author name"
+      class="w-full p-2 border rounded"
+      translate="no" />
+    @if (newsForm.get('authors')?.invalid && newsForm.get('authors')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (newsForm.get('authors')?.errors?.['maxlength']) {
+          <div>Autor darf maximal 100 Zeichen lang sein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="flex justify-end space-x-2">
+    <p-button
+      type="button"
+      label="Bestätigen"
+      (onClick)="onSubmit(newsForm)"
+      [disabled]="newsForm.invalid"
+      class="flex-1"></p-button>
+    <!-- Debug: Show form state -->
+    <div style="display:none;">Form valid: {{ newsForm.valid }}, CategoryIds: {{ newsForm.get('categoryIds')?.value | json }}</div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col">
+    <div class="text-xl font-semibold">Kontakte</div>
+    <div class="text-sm text-surface-600">Verwalte Kontakte für die Stele.</div>
+  </div>
+
+  <urbo-cms-ui-table
+    [data]="filtered()"
+    [columns]="columns"
+    [paginator]="true"
+    [rows]="20"
+    [lazy]="true"
+    [visibleSearch]="true"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    (globalFilter)="search.set($event)"
+    (createButtonClick)="openCreate()"
+    (edit)="openEdit($event)"
+    (delete)="confirmDelete($event)">
+  </urbo-cms-ui-table>
+</div>
+
+<p-dialog
+  [visible]="dialogOpen()"
+  (visibleChange)="dialogOpen.set($event)"
+  [modal]="true"
+  [closable]="true"
+  [dismissableMask]="true"
+  [style]="{ width: '44rem', maxWidth: '95vw' }"
+  [header]="editingId() ? 'Kontakt bearbeiten' : 'Kontakt erstellen'">
+  <form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="save()">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <label for="name" class="text-sm font-medium">Ansprechpartner</label>
+        <input id="name" pInputText class="w-full" formControlName="name" translate="no" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <div class="text-sm text-red-600">Name ist erforderlich.</div>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="shortDescription" class="text-sm font-medium">Bezeichnung</label>
+        <textarea
+          id="shortDescription"
+          pInputTextarea
+          class="w-full"
+          rows="1"
+          formControlName="shortDescription"
+          translate="no"></textarea>
+
+        @if (form.controls.shortDescription.touched && form.controls.shortDescription.invalid) {
+          <div class="text-sm text-red-600">
+            @if (form.controls.shortDescription.errors?.['required']) {
+              Bezeichnung ist erforderlich.
+            } @else if (form.controls.shortDescription.errors?.['maxlength']) {
+              Bezeichnung ist zu lang (max. 200 Zeichen).
+            }
+          </div>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="number" class="text-sm font-medium">Telefon</label>
+        <input id="number" pInputText class="w-full" formControlName="number" translate="no" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="mobileNumber" class="text-sm font-medium">Mobil</label>
+        <input id="mobileNumber" pInputText class="w-full" formControlName="mobileNumber" translate="no" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="email" class="text-sm font-medium">E-Mail</label>
+        <input id="email" pInputText class="w-full" formControlName="email" translate="no" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <div class="text-sm text-red-600">Bitte eine gültige E-Mail-Adresse angeben.</div>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="office" class="text-sm font-medium">Büro</label>
+        <input id="office" pInputText class="w-full" formControlName="office" translate="no" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="officeTimes" class="text-sm font-medium">Sprechzeiten</label>
+        <input id="officeTimes" pInputText class="w-full" formControlName="officeTimes" translate="no" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="description" class="text-sm font-medium">Beschreibung</label>
+      <textarea
+        id="description"
+        pInputTextarea
+        class="w-full"
+        rows="4"
+        formControlName="description"
+        translate="no"></textarea>
+    </div>
+
+    <div class="flex items-center justify-end gap-2">
+      <p-button
+        label="Abbrechen"
+        severity="secondary"
+        type="button"
+        (onClick)="closeDialog()"></p-button>
+      <p-button type="submit" label="Speichern" [disabled]="loading()"></p-button>
+    </div>
+  </form>
+</p-dialog>

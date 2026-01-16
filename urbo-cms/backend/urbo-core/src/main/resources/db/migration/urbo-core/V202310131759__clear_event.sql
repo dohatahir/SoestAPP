@@ -1,0 +1,1 @@
+TRUNCATE event, event_categories CASCADE;

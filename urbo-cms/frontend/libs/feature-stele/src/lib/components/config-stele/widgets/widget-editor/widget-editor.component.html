@@ -1,0 +1,51 @@
+@if (widgets.length) {
+  <div #gridContainer class="widget-grid" [style.grid-template-columns]="gridTemplateColumns">
+    @for (widget of widgets; track widget.id) {
+      <div
+        cdkDrag
+        [cdkDragBoundary]="'.widget-grid'"
+        (cdkDragMoved)="onDragMove($event, widget)"
+        (cdkDragEnded)="onDragEnd($event, widget)"
+        class="widget"
+        [ngStyle]="getWidgetGridStyle(widget)">
+        <button
+          type="button"
+          class="widget-remove-button"
+          title="Remove widget"
+          aria-label="Remove widget"
+          (click)="triggerWidgetRemoval(widget, $event)">
+          ×
+        </button>
+
+        @if (hasConfigComponent(widget.type)) {
+          <button
+            type="button"
+            class="widget-configure-button"
+            title="Widget konfigurieren"
+            aria-label="Widget konfigurieren"
+            (click)="configureWidget(widget, $event)">
+            <i class="pi pi-cog"></i>
+          </button>
+        }
+
+        <div class="widget-size-toolbar">
+          <lib-widget-size-toolbar
+            [widget]="widget"
+            [widgets]="widgets"
+            [columnCount]="columnCount"
+            [anchoredWidgetPositions]="anchoredWidgetPositions"
+            (sizeChange)="updateLayoutAfterWidgetResize($event, widget.id)">
+          </lib-widget-size-toolbar>
+        </div>
+        <div class="widget-content" cdkDragHandle>
+          <span class="badge">{{ widget.type }}</span>
+        </div>
+      </div>
+    }
+    @if (placementPreview) {
+      <div class="placement-preview" [ngStyle]="constructPreviewGridStyle()"></div>
+    }
+  </div>
+} @else {
+  <p class="text-gray-500 dark:text-gray-400">Noch keine Widgets hinzugefügt.</p>
+}

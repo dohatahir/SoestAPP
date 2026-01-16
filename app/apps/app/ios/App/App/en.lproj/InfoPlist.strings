@@ -1,0 +1,4 @@
+NSLocationWhenInUseUsageDescription = "This app requires access to your location to provide navigation and location-based services while the app is in use.";
+NSCalendarsUsageDescription = "Write access to the calendar is required to add appointments. No calendar data is read in.";
+NSPhotoLibraryUsageDescription = "This app requires access to your photo library to attach screenshots for feedback.";
+NSCameraUsageDescription = "This app requires access to your camera to take photos for feedback.";

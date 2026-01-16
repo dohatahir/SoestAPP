@@ -1,0 +1,138 @@
+<div class="card">
+  <p-table
+    #dt
+    class="custom-gridlines"
+    [value]="data"
+    [paginator]="paginator"
+    [rows]="rows"
+    [totalRecords]="totalRecords"
+    [lazy]="lazy"
+    [rowHover]="true"
+    [globalFilterFields]="globalFilterFields"
+    (onPage)="onPageChange($event)"
+    (onSort)="onSort($event)">
+    <ng-template pTemplate="caption">
+      <div class="flex justify-between items-center">
+        @if (visibleDateRangeFilter) {
+          <p-datePicker
+            [(ngModel)]="rangeDates"
+            [showIcon]="true"
+            [showButtonBar]="true"
+            [view]="'date'"
+            [selectionMode]="'range'"
+            [minDate]="today"
+            [placeholder]="'Zeitraum auswählen'"
+            (onClose)="onDateRangeChange()"
+            (onClear)="onDateRangeChange()"></p-datePicker>
+        }
+        @if (visibleSearch) {
+          <p-icon-field>
+            <p-inputicon class="pi pi-search" />
+            <input
+              pInputText
+              type="text"
+              (input)="onGlobalFilter($event, dt)"
+              placeholder="Suche..."
+              class="pl-10 pr-4 py-2 border rounded w-full" />
+          </p-icon-field>
+        }
+
+        @if (filterOptions.length > 0) {
+          <p-select
+            [options]="filterOptions"
+            [(ngModel)]="selectedFilter"
+            placeholder="Filter"
+            (onChange)="onFilterChange()">
+          </p-select>
+        }
+
+        @if (createButtonClick.observed) {
+          <urbo-cms-ui-create-button
+            [permission]="createPermission"
+            (create)="createButtonClick.emit()"
+            style="align-self: flex-end">
+          </urbo-cms-ui-create-button>
+        }
+      </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+      <tr>
+        @for (col of columns; track col) {
+          <th id="header" [pSortableColumn]="col.sortable ? col.field : ''">
+            {{ col.header }}
+            @if (col.sortable) {
+              <p-sortIcon [field]="col.field"></p-sortIcon>
+            }
+          </th>
+        }
+        @if (view.observed || edit.observed || delete.observed || customActionTemplate) {
+          <th id="actions">Actions</th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-rowData>
+      <tr>
+        @for (col of columns; track col) {
+          <td>
+            @if (col.type === 'link') {
+              <a
+                [href]="rowData[col.field]"
+                title="Open Link"
+                target="_blank"
+                class="url-cell"
+                pTooltip="{{ rowData[col.field] }}"
+                tooltipPosition="top">
+                <i class="pi pi-external-link icon-link"></i>
+              </a>
+            } @else {
+              <span
+                [urboCmsUiTableCellRenderer]="col.type"
+                [rowData]="rowData"
+                [field]="col.field"></span>
+            }
+          </td>
+        }
+        @if (view.observed || edit.observed || delete.observed || customActionTemplate) {
+          <td>
+            <div class="flex flex-nowrap justify-start items-center">
+              @if (view.observed) {
+                <urbo-cms-ui-view-button
+                  [data]="rowData"
+                  [permission]="viewPermission"
+                  (view)="view.emit($event)">
+                </urbo-cms-ui-view-button>
+              }
+              @if (highlight.observed) {
+                <urbo-cms-ui-highlight-button
+                  [data]="rowData"
+                  [permission]="highlightPermission"
+                  (highlight)="highlight.emit($event)">
+                </urbo-cms-ui-highlight-button>
+              }
+              @if (edit.observed) {
+                <urbo-cms-ui-edit-button
+                  [data]="rowData"
+                  [permission]="editPermission"
+                  (edit)="edit.emit($event)">
+                </urbo-cms-ui-edit-button>
+              }
+              @if (delete.observed) {
+                <urbo-cms-ui-delete-button
+                  [data]="rowData"
+                  [permission]="deletePermission"
+                  (delete)="delete.emit($event)">
+                </urbo-cms-ui-delete-button>
+              }
+              @if (customActionTemplate) {
+                <ng-container
+                  *ngTemplateOutlet="customActionTemplate; context: { $implicit: rowData }">
+                </ng-container>
+              }
+            </div>
+          </td>
+        }
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

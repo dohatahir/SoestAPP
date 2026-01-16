@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.10.0",
+    "generators": {
+      "v1.0": {
+        "output": "./libs/stele-search-api/src/lib/generated",
+        "inputSpec": "../backend/urbo-stele/src/main/resources/static/openapi-search-spec.yaml",
+        "generatorName": "typescript-angular",
+        "additionalProperties": {
+          "withInterfaces": true,
+          "apiModulePrefix": "SteleSearch",
+          "modelFileSuffix": ".model",
+          "providedIn": "none",
+          "serviceSuffix": "SearchApiClient",
+          "serviceFileSuffix": ".apiClient"
+        }
+      }
+    }
+  }
+}

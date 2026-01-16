@@ -1,0 +1,264 @@
+* {
+  --background: var(--layer1);
+  --color: var(--Main-Foreground);
+  color: var(--Main-Foreground);
+}
+
+.minor-margin-top {
+  margin-top: var(--spacing-medium);
+}
+
+.title {
+  font-family: var(--Map-Font);
+  color: var(--Secondary-Foreground);
+  font-size: var(--text-size-body);
+  font-weight: 519;
+}
+
+ion-list {
+  background: unset;
+  padding: 0;
+  margin: 0;
+}
+
+.content {
+  --background: var(--layer1-2);
+  --padding-bottom: var(--spacing-medium);
+}
+
+.content-wrapper {
+  margin: 0 var(--display-edge-spacing) 0 var(--display-edge-spacing);
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-content::part(scroll) {
+  padding-top: 0 !important;
+}
+
+.filter-button-container {
+  display: flex;
+  padding: var(--spacing-minor-min, 0.625rem) 0 0;
+  align-items: center;
+  gap: 0.625rem;
+  align-self: stretch;
+  justify-content: center;
+
+  & > div {
+    padding: 0 var(--spacing-minor, 0.9375rem) 0;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.connectivity-error-container {
+  padding: var(--spacing-minor-min, 0.625rem) var(--spacing-minor, 0.9375rem) 0;
+}
+
+.filter-button-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5625rem;
+  width: 100%;
+  height: 100%;
+
+  ::ng-deep .is-open & {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.625rem;
+    justify-items: stretch;
+  }
+
+  .filter-cell {
+    border-radius: var(--card-corner-radius, 1.25rem);
+    box-shadow: var(--default-shadow-pressed);
+
+    &:has([data-selected='false']) {
+      box-shadow: var(--default-shadow);
+    }
+  }
+}
+
+.filter-button-row {
+  ::ng-deep :not(.is-open) & {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 3.125rem !important;
+    margin-bottom: -3rem;
+    padding-top: 1rem !important;
+    margin-top: -1rem;
+    cursor: grab;
+    scrollbar-width: none;
+
+    &.dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.filter-button-row app-filter-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.filter-button-row.expanded app-filter-button {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.group-categories-separatation-line {
+  padding: 0 var(--spacing-minor-min);
+}
+
+::ng-deep lib-custom-horizontal-button .custom-button-text {
+  font-family: var(--Map-Font);
+}
+
+.image-container {
+  width: 100%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--spacing-minor) * -1);
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+
+  &.first-image {
+    contain: paint;
+    background-image: linear-gradient(
+      to bottom,
+      oklab(from #daa85e l a b / 0%) 49%,
+      oklab(from #daa85e l a b / 3%) 59%,
+      oklab(from #daa85e l a b / 10%) 83%,
+      oklab(from #daa85e l a b / 33%) 100%
+    );
+    @media (prefers-color-scheme: light) {
+      background-image: linear-gradient(
+        to bottom,
+        oklab(from #a17f4d l a b / 0%) 58%,
+        oklab(from #a17f4d l a b / 25%) 90%
+      );
+    }
+  }
+
+  @media (prefers-color-scheme: light) {
+    img {
+      filter: drop-shadow(1px 3px 7px hsl(0 0% 0% / 25%))
+        drop-shadow(0.5px 0px 1px hsl(0 0% 0% / 33%));
+    }
+  }
+}
+
+.groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-minor);
+}
+
+.favourites-container {
+  padding: var(--spacing-minor-min, 0.625rem) var(--spacing-minor, 0.9375rem) 0;
+}
+
+.ion-segment-container {
+  padding: var(--spacing-minor-min, 0.625rem) var(--spacing-minor, 0.9375rem) 0;
+}
+
+ion-segment {
+  border-radius: var(--card-corner-radius, 1.25rem);
+  background: var(--layer4, #000);
+}
+
+.ion-segment-container ion-segment {
+  --background: var(--color-button-primary-normal, #fff);
+  border-radius: var(--card-corner-radius, 1.25rem);
+  padding: 0.25rem;
+
+  --indicator-height: 0;
+  --indicator-color: transparent;
+  --indicator-box-shadow: none;
+  --indicator-transition: none;
+}
+
+.ion-segment-container ion-segment::part(indicator) {
+  border-radius: var(--card-corner-radius, 1.25rem);
+}
+
+.ion-segment-container ion-segment-button {
+  --background: transparent;
+  --color: var(--Secondary-Foreground, #6a6a6a);
+  border-radius: var(--card-corner-radius, 1.25rem);
+  min-height: 2rem;
+  padding: 0 0.875rem;
+  font-family: var(--Map-Font);
+  font-size: 1.0625rem;
+  font-weight: 453;
+  line-height: 140%;
+  letter-spacing: 0.01381rem;
+  min-width: auto;
+
+  &:before {
+    margin-left: -3px;
+    margin-right: -3px;
+  }
+}
+
+.ion-segment-container ion-segment-button.segment-button-checked {
+  --color: var(--layer4);
+}
+
+.ion-segment-container
+  ion-segment-button.segment-button-checked
+  .button-container
+  lib-general-icon {
+  --color: var(--layer4);
+  color: var(--layer4, #fff);
+}
+
+.ion-segment-container ion-segment-button .button-container lib-general-icon {
+  color: var(--Taskbar-Highlight-Fill);
+}
+
+.ion-segment-container ion-segment-button.segment-button-checked .button-container ion-label {
+  color: var(--layer4, #fff);
+
+  font-family: var(--Map-Font);
+  font-size: 1.0625rem;
+  font-style: normal;
+  font-weight: 636;
+  line-height: 140%;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3125rem;
+  flex: 1 0 0;
+}
+
+ion-segment-button::part(indicator-background) {
+  background: var(--Taskbar-Highlight-Fill);
+  border-radius: var(--card-corner-radius, 1.25rem);
+}

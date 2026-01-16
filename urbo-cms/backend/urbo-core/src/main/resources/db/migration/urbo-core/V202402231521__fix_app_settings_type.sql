@@ -1,0 +1,2 @@
+ALTER TABLE accessibility_feedback ALTER environment_app_settings TYPE TEXT;
+ALTER TABLE feedback_submission ALTER environment_app_settings TYPE TEXT;

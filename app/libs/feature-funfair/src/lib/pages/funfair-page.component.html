@@ -1,0 +1,30 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_funfair.module_page.title')"
+  class="ion-page">
+  <div class="flex-list-medium">
+    <p class="hint-regular">{{ t('feature_funfair.module_page.sub_title') }}</p>
+    <div>
+      <p class="hint-bold color-secondary">{{ t('feature_funfair.module_page.your_funfair') }}</p>
+      <div class="flex-list-feed-items">
+        <lib-funfair-map-card></lib-funfair-map-card>
+        <lib-funfair-favorites-card></lib-funfair-favorites-card>
+      </div>
+    </div>
+
+    <div>
+      <p class="hint-bold color-secondary">{{ t('feature_funfair.module_page.opening_times') }}</p>
+      <lib-funfair-opening-times-card></lib-funfair-opening-times-card>
+    </div>
+
+    <div>
+      <lib-shared-navigation-list
+        class="exclude-view-transition"
+        [menuItemGroups]="menuItemGroups"></lib-shared-navigation-list>
+    </div>
+
+    <lib-funfair-powered-by-card></lib-funfair-powered-by-card>
+
+    <lib-funfair-disclaimer-card></lib-funfair-disclaimer-card>
+  </div>
+</lib-condensed-header-layout>

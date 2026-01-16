@@ -1,0 +1,1 @@
+ALTER TABLE event ADD COLUMN contact_point_name TEXT;

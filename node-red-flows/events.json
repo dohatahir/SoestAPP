@@ -1,0 +1,763 @@
+[
+    {
+        "id": "0fbf6070e695293e",
+        "type": "subflow",
+        "name": "With Orion Access Token",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0337b742de9e0e32"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1360,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0a66938e47bebd96",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "USERNAME",
+                "type": "env",
+                "value": "SOEST_APP_USERNAME"
+            },
+            {
+                "name": "PASSWORD",
+                "type": "env",
+                "value": "SOEST_APP_PASSWORD"
+            },
+            {
+                "name": "CLIENT_SECRET",
+                "type": "env",
+                "value": "SOEST_APP_CLIENT_SECRET"
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5bdde36c05df7806",
+        "type": "http request",
+        "z": "0fbf6070e695293e",
+        "name": "POST Bearer token",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 630,
+        "y": 140,
+        "wires": [
+            [
+                "2ccdcc71214e611a"
+            ]
+        ]
+    },
+    {
+        "id": "2ccdcc71214e611a",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "extract bearer token",
+        "func": "const response = JSON.parse(msg.payload);\nconst orion_access_token = response.access_token;\n\nmsg.payload = { token: orion_access_token };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            [
+                "0a66938e47bebd96"
+            ]
+        ]
+    },
+    {
+        "id": "0a66938e47bebd96",
+        "type": "change",
+        "z": "0fbf6070e695293e",
+        "name": "Set Authorization Header",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.Authorization",
+                "pt": "msg",
+                "to": "\"Bearer \" & payload.token",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "originalPayload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0337b742de9e0e32",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "Prepare POST and Save Original Payload",
+        "func": "msg.originalPayload = msg.payload;\n\nmsg.payload = {\n    \"client_id\": \"api-access\",\n    \"grant_type\": \"password\",\n    \"scope\": \"api:read api:write api:delete\",\n    \"username\": env.get(\"SOEST_APP_USERNAME\"),\n    \"password\": env.get(\"SOEST_APP_PASSWORD\"),\n    \"client_secret\": env.get(\"SOEST_APP_CLIENT_SECRET\")\n};\n\nmsg.url = env.get(\"ORION_AUTH_URL\")\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "5bdde36c05df7806"
+            ]
+        ]
+    },
+    {
+        "id": "2fdf64184fb295f0",
+        "type": "subflow",
+        "name": "Orion char encoder",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 62,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 524,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "cc6d9c40fb680715",
+        "type": "function",
+        "z": "2fdf64184fb295f0",
+        "name": "escape string attributes",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\ncleanEntity(msg.payload);\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 306,
+        "y": 126,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "36c6598ad02a8ffd",
+        "type": "subflow",
+        "name": "toBerlinTime",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "260ddeb516e9a234"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 360,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "260ddeb516e9a234",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "260ddeb516e9a234",
+        "type": "function",
+        "z": "36c6598ad02a8ffd",
+        "name": "toISODate",
+        "func": "const {DateTime } = luxon;\n\nfunction convertToBerlinTime(dateInput) {\n    if (!dateInput) return null;\n    const parsedDate = DateTime.fromISO(dateInput, { zone: 'Europe/Berlin' });\n    if (!parsedDate.isValid) throw new Error(`Invalid date input: ${dateInput}`);\n    return parsedDate.toISO();\n}\n\nglobal.set('toBerlinTime', convertToBerlinTime);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "luxon",
+                "module": "luxon"
+            }
+        ],
+        "x": 210,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b79ae4097c497c4b",
+        "type": "tab",
+        "label": "Soest App - Events",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "02ee892d40da89e5",
+        "type": "group",
+        "z": "b79ae4097c497c4b",
+        "name": "Veranstaltungen",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "1bd02da87c7792b8",
+            "21c81a47c03d2e49",
+            "f3f89882696326d3",
+            "dd522c80e3948f19",
+            "f6169ab6c18dafdc",
+            "e22826d8b262eadb"
+        ],
+        "x": 28,
+        "y": 33,
+        "w": 1464,
+        "h": 594
+    },
+    {
+        "id": "1bd02da87c7792b8",
+        "type": "group",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "Get data",
+        "style": {
+            "label": true,
+            "stroke": "#d0e7f9",
+            "fill": "#d0e7f9"
+        },
+        "nodes": [
+            "77172a1f46d5b224",
+            "536f798840f31f82",
+            "8c78ed5cfdbb2321",
+            "2d982841bdc08620",
+            "bd259754db30e9aa"
+        ],
+        "x": 54,
+        "y": 59,
+        "w": 1052,
+        "h": 162
+    },
+    {
+        "id": "21c81a47c03d2e49",
+        "type": "group",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "Compare data and flag deleted events",
+        "style": {
+            "label": true,
+            "stroke": "#FFA500",
+            "fill": "#FFA500",
+            "label-position": "n",
+            "color": "#777777"
+        },
+        "nodes": [
+            "1e830a4278a35c8d",
+            "6d865dc24194976b",
+            "1fee573bf30cde5e",
+            "ae1d5604b874f958",
+            "d1d63b5ad5b0f8f7",
+            "789ae4a4a0a927ae",
+            "c9bc217c071c25ef"
+        ],
+        "x": 54,
+        "y": 259,
+        "w": 1412,
+        "h": 102
+    },
+    {
+        "id": "f3f89882696326d3",
+        "type": "group",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "Persist Data",
+        "style": {
+            "label": true,
+            "stroke": "#b0d7b1",
+            "fill": "#b0d7b1"
+        },
+        "nodes": [
+            "a9c852440814585e",
+            "969f534e4d8c10c7",
+            "3b41ec508470a79a",
+            "4fd6b27a3d55b028"
+        ],
+        "x": 654,
+        "y": 419,
+        "w": 572,
+        "h": 182
+    },
+    {
+        "id": "1e830a4278a35c8d",
+        "type": "join",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "accumulate": false,
+        "timeout": "",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 1170,
+        "y": 320,
+        "wires": [
+            [
+                "d1d63b5ad5b0f8f7"
+            ]
+        ]
+    },
+    {
+        "id": "77172a1f46d5b224",
+        "type": "http request",
+        "z": "b79ae4097c497c4b",
+        "g": "1bd02da87c7792b8",
+        "name": "GET Veranstaltungen",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://kalender-soest.de/api/kalender",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 720,
+        "y": 100,
+        "wires": [
+            [
+                "536f798840f31f82"
+            ]
+        ]
+    },
+    {
+        "id": "6d865dc24194976b",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "Set Initial Params",
+        "func": "flow.set('offset', 0);\nflow.set('entitiesFetched', []);\nlet orionServer = env.get(\"SC_ORION_SERVER\");\n\nmsg.headers = {\n    'Authorization': msg.headers.Authorization,\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/events',\n};\n\nmsg.limit = 500;\nmsg.offset = 0;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 170,
+        "y": 300,
+        "wires": [
+            [
+                "1fee573bf30cde5e"
+            ]
+        ]
+    },
+    {
+        "id": "1fee573bf30cde5e",
+        "type": "http request",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "Fetch Orion Entities",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://apim.5fswf.beispiel-stadt.de/gateway/fiware/ngsi/v2/entities?limit={{limit}}&offset={{offset}}&options=keyValues&options=count",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 390,
+        "y": 300,
+        "wires": [
+            [
+                "c9bc217c071c25ef"
+            ]
+        ]
+    },
+    {
+        "id": "ae1d5604b874f958",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "Check & Accumulate",
+        "func": "let entities = msg.payload; \nlet limit = msg.limit; \nlet offset = flow.get('offset') || 0;\nlet totalCount = flow.get('totalCount'); \nlet entitiesFetched = flow.get('entitiesFetched') || []; \n\nmsg.headers = {\n   'Authorization': msg.headers.Authorization,\n   'Fiware-Service': 'soest_dataspace',\n   'Fiware-ServicePath': '/events',\n};\n\nif (entities.length > 0) {\n    entitiesFetched = entitiesFetched.concat(entities);\n    flow.set('entitiesFetched', entitiesFetched);\n\n    if (entities.length === limit && offset + limit < totalCount) {\n        offset += limit;\n\n        if (offset + limit > totalCount) {\n            limit = totalCount - offset;\n        }\n\n        flow.set('offset', offset);\n        msg.offset = offset;\n        msg.limit = limit; \n        return [null, msg]; \n    }\n}\n\nmsg.payload = entitiesFetched;\nmsg.topic = \"orionApi\";\nreturn [msg, null];\n",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 300,
+        "wires": [
+            [
+                "1e830a4278a35c8d"
+            ],
+            [
+                "1fee573bf30cde5e"
+            ]
+        ]
+    },
+    {
+        "id": "536f798840f31f82",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "1bd02da87c7792b8",
+        "name": "Transform to Entities",
+        "func": "const items = msg.payload;\nconst toBerlinTime = global.get('toBerlinTime');\nconst entities = []\n\nfunction ensureFullDateTime(dateStr, defaultTime = \"23:59:59\") {\n    if (!dateStr) return null;\n    if (!dateStr.includes('T')) {\n\n        return `${dateStr}T${defaultTime}`;\n    }\n    return dateStr;\n}\n\n\nitems.forEach(function (item) {\n\n    if (!item.name || !item.url) {\n        return;\n    }\n\n    let categoryArray = [];\n\n    if (Array.isArray(item.keywords)) {\n        categoryArray.push(...item.keywords);\n    } else if (typeof item.keywords === \"object\") {\n        for (const key in item.keywords) {\n            categoryArray.push(item.keywords[key]);\n        }\n    }\n\n\n    const contactPoint = {\n        telephone: item.organizer.contactPoint.telephone,\n        email: item.organizer.contactPoint.email\n    };\n\n    const startDate = ensureFullDateTime(item.startDate, \"00:00:00\");\n    const rawEndDate = item.endDate;\n    const endDate = ensureFullDateTime(rawEndDate, \"23:59:59\");\n    const openEnd = !rawEndDate || !rawEndDate.includes('T');\n\n    entities.push({\n        \"superEvent\": item.superEvent,\n        \"id\": item.identifier,\n        \"type\": \"Event\",\n        \"name\": item.name,\n        \"alternateName\": item.alternateName,\n        \"seeAlso\": item.seeAlso,\n        \"locationName\": item.location.name,\n        \"areaServed\": item.location.name,\n        \"address\": item.location.address,\n        \"location\": {\n            \"coordinates\": [\n               item.location.latitude,\n               item.location.longitude   \n            ]\n        },\n        \"contactPoint\": contactPoint,\n        \"dateCreated\": toBerlinTime(new Date(item.about.dateCreated).toISOString()),\n        \"dateModified\": toBerlinTime(new Date(item.about.dateModified).toISOString()),\n        \"category\": categoryArray,\n        \"eventStatus\": item.eventStatus,\n        \"title\": item.name,\n        \"slogan\": item.alternateName,\n        \"startDate\": toBerlinTime(startDate),\n        \"endDate\": toBerlinTime(endDate),\n        \"openEnd\": openEnd,\n        \"source\": item.url,\n        \"url\": item.url,\n        \"image\": item.image[0],\n        \"description\": item.description,\n        \"subevent\": item.subevent,\n        \"offers\": item.offers,\n        \"about\": item.about,\n        \"deleted\": false\n    })\n});\n\nmsg.payload = entities\nmsg.topic = \"soestApi\"\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 100,
+        "wires": [
+            [
+                "1e830a4278a35c8d"
+            ]
+        ]
+    },
+    {
+        "id": "8c78ed5cfdbb2321",
+        "type": "inject",
+        "z": "b79ae4097c497c4b",
+        "g": "1bd02da87c7792b8",
+        "name": "POST",
+        "props": [],
+        "repeat": "7200",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "2d982841bdc08620",
+                "bd259754db30e9aa"
+            ]
+        ]
+    },
+    {
+        "id": "2d982841bdc08620",
+        "type": "subflow:36c6598ad02a8ffd",
+        "z": "b79ae4097c497c4b",
+        "g": "1bd02da87c7792b8",
+        "name": "toISODate",
+        "x": 330,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a9c852440814585e",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "f3f89882696326d3",
+        "name": "set header",
+        "func": "const payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nconst payloadString = JSON.stringify(payload);\n\nmsg.headers = {\n    'Authorization': msg.headers.Authorization,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/events',\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\nmsg.payload = payload;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 560,
+        "wires": [
+            [
+                "969f534e4d8c10c7"
+            ]
+        ]
+    },
+    {
+        "id": "969f534e4d8c10c7",
+        "type": "http request",
+        "z": "b79ae4097c497c4b",
+        "g": "f3f89882696326d3",
+        "name": "POST Events",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 940,
+        "y": 560,
+        "wires": [
+            [
+                "4fd6b27a3d55b028"
+            ]
+        ]
+    },
+    {
+        "id": "d1d63b5ad5b0f8f7",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "Compare and Flag",
+        "func": "var soestApi = msg.payload.soestApi;\nvar orionApi = msg.payload.orionApi;\n\nconst toBerlinTime = global.get('toBerlinTime');\n\nfunction ensureFullDateTime(dateStr, defaultTime = \"23:59:59\") {\n    if (!dateStr) return null;\n    if (!dateStr.includes('T')) {\n        return `${dateStr}T${defaultTime}`;\n    }\n    return dateStr;\n}\n\nvar soestApiMap = new Map(soestApi.map(entity => [entity.id, entity]));\n\nvar combinedEntities = new Map();\n\norionApi.forEach(entity => {\n    const soestEntity = soestApiMap.get(entity.id);\n    const isDeleted = !soestEntity;\n\n    const startDate = ensureFullDateTime(entity.startDate, \"00:00:00\");\n    const rawEndDate = entity.endDate;\n    const endDate = ensureFullDateTime(rawEndDate, \"23:59:59\");\n    const openEnd = !rawEndDate || !rawEndDate.includes('T');\n\n    const dateCreated = ensureFullDateTime(entity.dateCreated);\n    const dateModified = toBerlinTime(ensureFullDateTime(entity.dateModified));\n\n    const existingEntity = combinedEntities.get(entity.id);\n\n    const hasChanged =\n        !existingEntity ||\n        existingEntity.startDate !== toBerlinTime(startDate) ||\n        existingEntity.endDate !== toBerlinTime(endDate) ||\n        existingEntity.eventStatus !== (entity.eventStatus || \"unknown\") ||\n        existingEntity.dateModified !== dateModified ||\n        existingEntity.deleted !== isDeleted;\n\n    if (hasChanged) {\n        combinedEntities.set(entity.id, {\n            ...entity,\n            eventStatus: entity.eventStatus ? entity.eventStatus : \"unknown\",\n            startDate: toBerlinTime(startDate),\n            endDate: toBerlinTime(endDate),\n            openEnd: openEnd,\n            dateCreated: toBerlinTime(dateCreated),\n            dateModified: dateModified,\n            deleted: isDeleted,\n        });\n    }\n});\n\n\nsoestApi.forEach(entity => {\n    if (!combinedEntities.has(entity.id)) {\n        combinedEntities.set(entity.id, {\n            ...entity,\n            eventStatus: entity.eventStatus ? entity.eventStatus : \"unknown\",\n            startDate: toBerlinTime(ensureFullDateTime(entity.startDate, \"00:00:00\")),\n            endDate: toBerlinTime(ensureFullDateTime(entity.endDate, \"23:59:59\")),\n            openEnd: !entity.endDate || !entity.endDate.includes('T'),\n            dateCreated: toBerlinTime(ensureFullDateTime(entity.dateCreated)),\n            dateModified: entity.dateModified ? toBerlinTime(ensureFullDateTime(entity.dateModified)) : null,\n            deleted: false\n        });\n    }\n});\n\nmsg.payload = Array.from(combinedEntities.values());\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1350,
+        "y": 320,
+        "wires": [
+            [
+                "dd522c80e3948f19"
+            ]
+        ]
+    },
+    {
+        "id": "dd522c80e3948f19",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "",
+        "x": 190,
+        "y": 460,
+        "wires": [
+            [
+                "f6169ab6c18dafdc"
+            ]
+        ]
+    },
+    {
+        "id": "3b41ec508470a79a",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "b79ae4097c497c4b",
+        "g": "f3f89882696326d3",
+        "name": "",
+        "x": 790,
+        "y": 460,
+        "wires": [
+            [
+                "a9c852440814585e"
+            ]
+        ]
+    },
+    {
+        "id": "789ae4a4a0a927ae",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "",
+        "x": 750,
+        "y": 300,
+        "wires": [
+            [
+                "ae1d5604b874f958"
+            ]
+        ]
+    },
+    {
+        "id": "bd259754db30e9aa",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "b79ae4097c497c4b",
+        "g": "1bd02da87c7792b8",
+        "name": "",
+        "x": 470,
+        "y": 180,
+        "wires": [
+            [
+                "6d865dc24194976b",
+                "77172a1f46d5b224"
+            ]
+        ]
+    },
+    {
+        "id": "4fd6b27a3d55b028",
+        "type": "debug",
+        "z": "b79ae4097c497c4b",
+        "g": "f3f89882696326d3",
+        "name": "debug 74",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "f6169ab6c18dafdc",
+        "type": "split",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "100",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 370,
+        "y": 460,
+        "wires": [
+            [
+                "e22826d8b262eadb"
+            ]
+        ]
+    },
+    {
+        "id": "e22826d8b262eadb",
+        "type": "delay",
+        "z": "b79ae4097c497c4b",
+        "g": "02ee892d40da89e5",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "5",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 560,
+        "y": 460,
+        "wires": [
+            [
+                "3b41ec508470a79a"
+            ]
+        ]
+    },
+    {
+        "id": "c9bc217c071c25ef",
+        "type": "function",
+        "z": "b79ae4097c497c4b",
+        "g": "21c81a47c03d2e49",
+        "name": "function 3",
+        "func": "flow.set('totalCount', parseInt(msg.headers['fiware-total-count'], 10))\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 300,
+        "wires": [
+            [
+                "789ae4a4a0a927ae"
+            ]
+        ]
+    }
+]

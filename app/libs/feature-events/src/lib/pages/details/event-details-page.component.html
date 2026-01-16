@@ -1,0 +1,263 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="this.event?.title ?? t(pageTitleKey)"
+  [useContentFont]="true"
+  class="ion-page"
+  titleLang="de">
+  @if (detailsLoadingComplete) {
+    <lib-event-details-skeleton></lib-event-details-skeleton>
+  }
+  @if (!detailsLoadingComplete) {
+    <ion-grid class="ion-no-padding flex-list-content-sections">
+      <div class="flex-list-subsections">
+        @if (!eventNotFound && !errorModule) {
+          @if (event) {
+            <ion-col class="flex-list-small event-date-info" size="12">
+              <div class="module-header">
+                {{ t('feature_events.details.module_header') }}
+              </div>
+              @if (eventOccurrence.status !== eventStatus.scheduled) {
+                <div class="status-container">
+                  <div
+                    class="status-content"
+                    [style.background-color]="
+                      (eventOccurrence.status | eventStatusStyles)?.backgroundColor
+                    ">
+                    <lib-event-status-content
+                      [status]="eventOccurrence.status"></lib-event-status-content>
+                  </div>
+                </div>
+              }
+              {{ eventOccurrence.start | localizedTimeDistancePipe: eventOccurrence.end | async }}
+              | {{ eventOccurrence.start | localizedFormatDate: 'PPPP' }}
+              @if (isEventDurationOneDayOrMore(eventOccurrence.start, eventOccurrence.end)) {
+                <div>
+                  {{ eventOccurrence.start | localizedDateDiffPipe: eventOccurrence.end }}.&nbsp;
+                </div>
+              }
+              <div>
+                {{ eventOccurrence.start | localizedTimeRange: eventOccurrence.end | async }}
+              </div>
+            </ion-col>
+            @let img = image();
+            @if (img) {
+              <ion-col class="flex-list-small" size="12">
+                <lib-hero-image
+                  [thumbnail]="thumbnail()"
+                  [image]="img"
+                  [description]="event.image?.description ?? ''"
+                  [goFullscreenOnTap]="true" />
+
+                @if (event.image?.description || event.image?.copyrightHolder) {
+                  <div class="image-sub-content">
+                    @if (event.image?.description) {
+                      <div class="image-description content-font" [lang]="'de'">
+                        {{ event.image?.description }}
+                      </div>
+                    }
+                    @if (event.image?.copyrightHolder) {
+                      <div class="image-copyright-holder">
+                        {{
+                          t('feature_events.details.image', {
+                            copyrightHolder: event.image?.copyrightHolder,
+                          })
+                        }}
+                      </div>
+                    }
+                  </div>
+                }
+              </ion-col>
+            }
+            <ion-row class="icon-row">
+              <lib-action-button-bar
+                [actions]="[
+                  {
+                    icon: 'favorite_border',
+                    selected: isBookmarkedEvent,
+                    label: t('feature_events.details.remind'),
+                    isVisible: true,
+                    onClick: bookmarkEvent.bind(this),
+                  },
+                  {
+                    icon: 'event',
+                    label: t('feature_events.details.register'),
+                    onClick: addEventToCalendar.bind(this),
+                    isVisible: true,
+                  },
+                  {
+                    icon: 'directions',
+                    label: t('feature_events.details.navigate'),
+                    onClick: navigateToLocation.bind(this),
+                    isVisible: event.coordinates !== undefined,
+                  },
+                  {
+                    icon: 'share',
+                    label: t('feature_events.details.share.title'),
+                    onClick: shareEvent.bind(this),
+                  },
+                  {
+                    icon: 'open_in_new',
+                    label: t('feature_events.details.source'),
+                    onClick: openEventUrl.bind(this),
+                    linkUrl: eventOccurrence.source,
+                  },
+                ]"></lib-action-button-bar>
+            </ion-row>
+            <ion-col
+              class="flex-list-small content-style content-text"
+              size="12"
+              lang="de"
+              translate="yes">
+              @if (event.subTitle) {
+                <p>
+                  <strong class="content-font">{{ event.subTitle }}</strong>
+                </p>
+              }
+              @if (event.description) {
+                <div
+                  [innerHTML]="event.description"
+                  class="no-content-margin content-font"
+                  libSafeExternalLinks></div>
+              }
+              @if (event.dateModified) {
+                <ion-col size="12">
+                  <div class="date-modified">
+                    {{
+                      t('feature_events.details.published', {
+                        timeAgo: event.dateModified | localizedTimeAgo,
+                      })
+                    }}
+                  </div>
+                </ion-col>
+              }
+
+              @if (event.apiSource) {
+                <ion-col size="12">
+                  <div class="date-modified">
+                    {{
+                      t('feature_events.details.api_source', {
+                        name: event.apiSource,
+                      })
+                    }}
+                  </div>
+                </ion-col>
+              }
+            </ion-col>
+            <ion-col class="flex-list-small" size="12">
+              <div class="location-title">
+                {{ t('feature_events.details.location') }}
+              </div>
+              <div>
+                @if (event.location?.locationName) {
+                  <div class="location-name" lang="de" translate="yes">
+                    {{ event.location?.locationName }}
+                  </div>
+                }
+                @if (this.event.toPrettyAddressString()) {
+                  <div class="location-address" lang="de" translate="yes">
+                    {{ this.event!.toPrettyAddressString() }}
+                  </div>
+                }
+              </div>
+            </ion-col>
+            <ion-col class="flex-list-small" size="12">
+              <div class="location-title">
+                {{ t('feature_events.details.pricing_title') }}
+              </div>
+              <div class="location-name">
+                {{ t('feature_events.details.pricing_hint') }}
+              </div>
+            </ion-col>
+            @if (event.occurrences.length > 1) {
+              <ion-col class="flex-list-lines" size="12">
+                <div class="times-title">
+                  {{ t('feature_events.details.other_times') }}
+                </div>
+                @for (
+                  occurrence of otherOccurrences.slice(0, 3);
+                  track occurrence;
+                  let i = $index
+                ) {
+                  <lib-custom-horizontal-button
+                    [routerLink]="['../', occurrence.id]"
+                    (buttonClick)="scrollToTop()"
+                    [colorScheme]="customButtonColorScheme.strong"
+                    [buttonType]="customButtonType.link"
+                    [endIcon]="'chevron_right'"
+                    [title]="getCombinedTitle(occurrence.start)"></lib-custom-horizontal-button>
+                }
+                @if (event.occurrences.length - 1 > 3) {
+                  <lib-custom-horizontal-button
+                    [routerLink]="'./occurrences'"
+                    [colorScheme]="customButtonColorScheme.strong"
+                    [buttonType]="customButtonType.link"
+                    [endIcon]="'chevron_right'"
+                    [title]="
+                      t('feature_events.details.show_all_times', {
+                        count: event.occurrences.length,
+                      }) + '…'
+                    "></lib-custom-horizontal-button>
+                }
+              </ion-col>
+            }
+          }
+        } @else {
+          <lib-connectivity-error-handling-card
+            [show]="!hasFeedItems"
+            [title]="
+              t('feature_events.connectivity-error.title_details')
+            "></lib-connectivity-error-handling-card>
+          <lib-details-not-found-error-handling-card
+            [content]="t('feature_events.not-found-error.content')"
+            [detailsId]="eventId!"
+            [hasFeedItems$]="hasFeedItems$"
+            [moduleInfo]="moduleInfo"
+            [title]="
+              t('feature_events.not-found-error.title')
+            "></lib-details-not-found-error-handling-card>
+        }
+      </div>
+      <div>
+        @if (hasFeedItems) {
+          <ion-row class="ion-justify-content-center flex-list-feed-items">
+            <div class="more-section">
+              {{ t('feature_events.details.more_from_this_category') }}
+            </div>
+            @for (feedItem of feedItems; track feedItem) {
+              <ion-col [size]="12">
+                @if (feedItem.cardComponent) {
+                  <ng-container
+                    *ngComponentOutlet="
+                      feedItem.cardComponent;
+                      inputs: {
+                        feedItem: feedItem,
+                        routerLink: ['../', feedItem.id],
+                        state: {
+                          excludeEventIds: excludedEvents.concat([feedItem.id]).join(','),
+                        },
+                      }
+                    "></ng-container>
+                }
+              </ion-col>
+            }
+            @if (!feedLoadingComplete) {
+              <ng-container class="ion-justify-content-center flex-list-feed-items">
+                @for (_ of [].constructor(7); track _; let i = $index) {
+                  <ion-col [size]="12">
+                    <lib-skeleton-feed-card></lib-skeleton-feed-card>
+                  </ion-col>
+                }
+                <lib-new-content-text></lib-new-content-text>
+              </ng-container>
+            }
+          </ion-row>
+        }
+        <ion-infinite-scroll
+          (ionInfinite)="loadMoreFeedItems($event)"
+          [disabled]="!moreContentAvailable">
+          <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+      </div>
+    </ion-grid>
+  }
+</lib-condensed-header-layout>

@@ -1,0 +1,15 @@
+{
+  "module_name": "Bürgerbeteiligung",
+  "module_name_singular": "Bürgerbeteiligung",
+  "dashboard": {
+    "main_headings": "Bürgerbeteiligung",
+    "main_subheadings": "Hier kannst du aktiv an der Gestaltung der Stadt {{cityName}} teilnehmen und deine Meinung & Ideen zu verschiedenen Themen einbringen.",
+    "DefectsIdeas": "Ideen & Mängel melden",
+    "DefectIdeasDescription": "Leite deine Mängel & Ideen direkt an die Stadt weiter:\n{{url}}",
+    "urbanDevelopmentPlans": "Bauleitpläne",
+    "urbanDevelopmentPlansDescription": "Informiere dich über aktuelle Bauleitpläne in {{cityName}} und gib deine Meinung dazu ab:\n{{url}}",
+    "start": "Starten",
+    "open_in_new_tab": "Als Website",
+    "share": "Teilen"
+  }
+}

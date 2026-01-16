@@ -1,0 +1,110 @@
+<div class="grid grid-cols-12 gap-4">
+  <div class="col-span-12 md:col-span-8">
+    <p-card class="shadow-lg rounded-lg">
+      <ng-template pTemplate="title">
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-xl">Kategorien</span>
+          <p-button
+            *urboCmsUiHasPermission="Permission.CategoryWrite"
+            icon="pi pi-plus"
+            severity="success"
+            (onClick)="showDialog()"
+            class="mt-2"></p-button>
+        </div>
+      </ng-template>
+      <p-accordion>
+        @for (category of categories; track category; let i = $index) {
+          <p-accordion-panel [value]="category.id || i" class="w-full">
+            <p-accordion-header>
+              {{ category.title.de }}
+            </p-accordion-header>
+            <p-accordion-content>
+              <form #f="ngForm" (ngSubmit)="updateCategory(category)" class="space-y-4">
+                <div>
+                  <label [for]="'title_de_' + i" class="block font-medium mb-1"
+                    >Name (deutsch)</label
+                  >
+                  <input
+                    [id]="'title_de_' + i"
+                    [name]="'title_de_' + i"
+                    type="text"
+                    pInputText
+                    [(ngModel)]="category.title.de"
+                    required
+                    class="w-full p-2 border rounded"
+                    translate="no" />
+                </div>
+                <div>
+                  <label [for]="'title_en_' + i" class="block font-medium mb-1"
+                    >Name (englisch)</label
+                  >
+                  <input
+                    [id]="'title_en_' + i"
+                    [name]="'title_en_' + i"
+                    type="text"
+                    pInputText
+                    [(ngModel)]="category.title.en"
+                    required
+                    class="w-full p-2 border rounded"
+                    translate="no" />
+                </div>
+                <div>
+                  <p-multiSelect
+                    [name]="'source_categories_' + i"
+                    [options]="allSourceCategories"
+                    [(ngModel)]="category.sourceCategories"
+                    [resetFilterOnHide]="true"
+                    [maxSelectedLabels]="99"
+                    placeholder="Wähle Quellkategorien"
+                    display="chip"
+                    [group]="true"
+                    optionGroupLabel="label"
+                    optionGroupChildren="items"
+                    appendTo="body"
+                    class="w-full">
+                    <ng-template let-group pTemplate="group">
+                      <div class="flex items-center">
+                        <span>{{ group.label }}</span>
+                      </div>
+                    </ng-template>
+                  </p-multiSelect>
+                </div>
+                <div class="flex justify-end items-center gap-2">
+                  @if (loading) {
+                    <p-progressSpinner class="w-12 h-12 mr-4"></p-progressSpinner>
+                  }
+                  <p-button
+                    *urboCmsUiHasPermission="Permission.CategoryDelete"
+                    label="Löschen"
+                    icon="pi pi-trash"
+                    severity="danger"
+                    (onClick)="confirmDeleteCategory(category)"
+                    [disabled]="loading">
+                  </p-button>
+                  <p-button
+                    *urboCmsUiHasPermission="Permission.CategoryWrite"
+                    label="Speichern"
+                    icon="pi pi-save"
+                    type="submit"
+                    severity="success"
+                    [disabled]="loading || !f.valid">
+                  </p-button>
+                </div>
+              </form>
+            </p-accordion-content>
+          </p-accordion-panel>
+        }
+      </p-accordion>
+      <p-confirmDialog></p-confirmDialog>
+    </p-card>
+
+    <urbo-cms-news-new-category
+      *urboCmsUiHasPermission="Permission.CategoryWrite"
+      (created)="loadContent()"></urbo-cms-news-new-category>
+  </div>
+
+  <div class="col-span-12 md:col-span-4" *urboCmsUiHasPermission="Permission.CategoryRead">
+    <urbo-cms-ui-unmapped-categories
+      [unmappedSourceCategories]="unmappedSourceCategories"></urbo-cms-ui-unmapped-categories>
+  </div>
+</div>

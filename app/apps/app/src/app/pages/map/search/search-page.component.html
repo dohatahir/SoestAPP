@@ -1,0 +1,56 @@
+<div class="ion-page" *transloco="let t">
+  <ion-header>
+    <lib-custom-modal-header
+      [focusSearchOnInit]="true"
+      [filterPage]="true"
+      [searchTerm]="searchTerm"
+      (searchChange)="performSearch($event)"
+      [title]="''"></lib-custom-modal-header>
+  </ion-header>
+
+  <ion-content>
+    <lib-separation-line></lib-separation-line>
+    <div class="content-wrapper">
+      <lib-notification-card
+        *libShowGeolocationRequest
+        [title]="t('map.location_permission_card.title')"
+        [titleColor]="'var(--Main-Foreground, #ffffff)'"
+        [subTitle]="t('map.location_permission_card.content')"
+        [subTitleColor]="'var(--Secondary-Foreground)'"
+        [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+        [buttons]="permissionButton"></lib-notification-card>
+
+      <h2>
+        {{ t('map.search.results', { count: poiFeedItems.length }) }}
+      </h2>
+
+      @if (!isLoading) {
+        <div class="flex-list-minor">
+          @if (displayedItems.length > 0) {
+            @for (poiWithDistance of displayedItems; track $index) {
+              <a>
+                <app-poi-card
+                  [fromSearch]="true"
+                  [categories]="categories"
+                  [poiWithDistanceId]="poiWithDistance.poi.id"
+                  [feedItem]="getPoiFeedItem(poiWithDistance)"></app-poi-card>
+              </a>
+            }
+            <ion-infinite-scroll #infiniteScroll (ionInfinite)="loadData($event)">
+              <ion-infinite-scroll-content></ion-infinite-scroll-content>
+            </ion-infinite-scroll>
+          }
+        </div>
+      } @else {
+        <div class="flex-list-minor">
+          @for (dummy of [].constructor(10); track $index) {
+            <div class="flex-row-text poi-list-container">
+              <ion-skeleton-text animated="" style="width: 80%; height: 25px"></ion-skeleton-text>
+              <ion-skeleton-text animated="" style="width: 60%; height: 15px"></ion-skeleton-text>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </ion-content>
+</div>

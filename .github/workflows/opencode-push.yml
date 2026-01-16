@@ -1,0 +1,32 @@
+name: Push to opencode
+on:
+  push:
+    branches:
+      - 'main'
+
+env:
+  GIT_USER: developers@swcode.io
+  GITLAB_REPO_URL: gitlab.opencode.de/stadt-soest/city-app/soest-city-app.git
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - name: Install Git LFS
+        run: git lfs install
+      - name: Fetch All LFS Objects
+        run: git lfs fetch --all
+      - name: Disconnect from github
+        run: git config --unset-all http.https://github.com/.extraheader
+      - name: Set up Git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "${{ env.GIT_USER }}"
+      - run: git remote add opencode https://oauth2:${{ secrets.OPENCODE_GITLAB_TOKEN }}@${{ env.GITLAB_REPO_URL }}
+      - name: Push to opencode
+        run: |
+          git push opencode

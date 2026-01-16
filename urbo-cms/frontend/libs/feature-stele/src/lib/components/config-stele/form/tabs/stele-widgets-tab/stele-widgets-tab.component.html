@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-4 p-2">
+  <div
+    class="rounded-md border border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900">
+    <lib-widget-action-bar [widgets]="widgets" (widgetCreation)="widgetCreation.emit($event)">
+    </lib-widget-action-bar>
+
+    <lib-widget-editor
+      [widgets]="widgets"
+      [columnCount]="columnCount"
+      [widgetConfigurations]="widgetConfigurations"
+      [steleConfigurationId]="steleConfigurationId"
+      (widgetListUpdate)="widgetListUpdate.emit($event)"
+      (widgetRemoval)="widgetRemoval.emit($event)"
+      (widgetConfigurationUpdate)="widgetConfigurationUpdate.emit($event)">
+    </lib-widget-editor>
+  </div>
+</div>

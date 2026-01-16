@@ -1,0 +1,17 @@
+@if (loading) {
+  <lib-citizen-service-menu-skeleton [skeletonCount]="8"></lib-citizen-service-menu-skeleton>
+} @else {
+  <div class="flex-list-menu-items" aria-live="polite" aria-atomic="true">
+    @for (tag of tags; track tag) {
+      <lib-custom-horizontal-button
+        [buttonHref]="'./category/' + tag.id"
+        [buttonType]="'link'"
+        colorScheme="strong"
+        [noPadding]="true"
+        startIcon="folder"
+        endIcon="chevron_right"
+        [title]="tag.localizedNames | translateLocalization">
+      </lib-custom-horizontal-button>
+    }
+  </div>
+}

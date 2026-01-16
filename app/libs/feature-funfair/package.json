@@ -1,0 +1,30 @@
+{
+  "name": "@sw-code/urbo-feature-funfair",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "app/libs/feature-funfair"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": "catalog:",
+    "@angular/core": "catalog:",
+    "@angular/forms": "catalog:",
+    "@angular/router": "catalog:",
+    "@capacitor/core": "catalog:",
+    "@capacitor/network": "catalog:",
+    "@ionic/angular": "catalog:",
+    "@jsverse/transloco": "catalog:",
+    "@maplibre/ngx-maplibre-gl": "catalog:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-ui": "workspace:",
+    "@turf/turf": "catalog:",
+    "date-fns-tz": "catalog:",
+    "geolib": "catalog:",
+    "maplibre-gl": "catalog:",
+    "photoswipe": "catalog:",
+    "rxjs": "catalog:",
+    "@types/geojson": "catalog:"
+  }
+}

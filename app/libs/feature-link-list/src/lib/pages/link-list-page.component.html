@@ -1,0 +1,44 @@
+<lib-condensed-header-layout *transloco="let t" [pageTitle]="t(config.pageTitle)" class="ion-page">
+  <ion-grid class="ion-no-padding flex-list-subsections" id="mainLinkList">
+    <p class="sub-header">
+      {{ t(config.pageSubtitle) }}
+    </p>
+    @for (link of config.links; track $index) {
+      <ion-row class="flex-list-minor">
+        <div class="flex-list-lines">
+          <div class="header-section">
+            {{ t(link.header) }}
+          </div>
+          <div class="subheader-section">
+            {{ t(link.description) }}
+          </div>
+        </div>
+        <lib-custom-vertical-button
+          class="custom-vertical-button"
+          [startIcon]="'arrow_forward'"
+          (buttonClick)="openLink($event, link.url)"
+          [buttonType]="customButtonType.link"
+          [colorScheme]="customButtonColorScheme.main"
+          [externalUrl]="link.url"
+          [title]="t('feature_link_list.dashboard.start')"></lib-custom-vertical-button>
+
+        <ion-row class="icon-row">
+          <lib-action-button-bar
+            [actions]="[
+              {
+                icon: 'open_in_new',
+                label: t('feature_link_list.dashboard.open_in_new_tab'),
+                onClick: openInBrowser.bind(this, link.url),
+                linkUrl: link.url,
+              },
+              {
+                icon: 'share',
+                label: t('feature_link_list.dashboard.share'),
+                onClick: shareLink.bind(this, $index),
+              },
+            ]"></lib-action-button-bar>
+        </ion-row>
+      </ion-row>
+    }
+  </ion-grid>
+</lib-condensed-header-layout>

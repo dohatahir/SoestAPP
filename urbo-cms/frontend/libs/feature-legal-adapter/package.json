@@ -1,0 +1,11 @@
+{
+  "name": "@sw-code/urbo-cms-feature-legal-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:",
+    "@sw-code/urbo-cms-feature-legal": "file:../feature-legal",
+    "@sw-code/urbo-cms-legal-api": "file:../legal-api"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,22 @@
+<div *transloco="let t" class="flex-list-subsections">
+  @for (group of menuItemGroups; track group) {
+    <div>
+      <p class="hint-bold">{{ t(group.category) }}</p>
+      <div class="flex-list-menu-items">
+        @for (menuItem of group.menuItems; track menuItem) {
+          <lib-custom-horizontal-button
+            lang="de"
+            translate="no"
+            class="search-item"
+            [buttonHref]="menuItem.baseRoutingPath"
+            colorScheme="strong"
+            buttonType="link"
+            fontScheme="default"
+            [startIcon]="menuItem.icon"
+            [endIcon]="'chevron_right'"
+            [title]="t(menuItem.title)"></lib-custom-horizontal-button>
+        }
+      </div>
+    </div>
+  }
+</div>

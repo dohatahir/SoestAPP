@@ -1,0 +1,34 @@
+<lib-condensed-header-layout
+  [pageTitle]="
+    'feature_events.details.all_times_overview_count'
+      | transloco: { count: event?.occurrences?.length || 0 }
+  "
+  [showBackButton]="true"
+  class="ion-page"
+  titleLang="de">
+  @if (event) {
+    @if (!detailsLoadingComplete) {
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          @if (event.occurrences.length > 1) {
+            <ion-col class="flex-list-medium" size="12">
+              <div class="event-title">{{ event.title }}</div>
+              <div class="flex-list-lines">
+                @for (eventOccurence of event.occurrences; track eventOccurence; let i = $index) {
+                  <lib-custom-horizontal-button
+                    [routerLink]="['../../', eventOccurence.id]"
+                    [colorScheme]="customButtonColorScheme.strong"
+                    [buttonType]="customButtonType.link"
+                    [endIcon]="'chevron_right'"
+                    [title]="
+                      eventOccurence.start | localizedFormatDate: 'PPPP'
+                    "></lib-custom-horizontal-button>
+                }
+              </div>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    }
+  }
+</lib-condensed-header-layout>

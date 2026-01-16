@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+}
+
+ion-col,
+ion-row,
+ion-grid {
+  padding: 0;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-small, 0.3125rem);
+  padding: var(--card-text-padding-vertical, 0.625rem) var(--card-text-padding-horizontal)
+    var(--card-text-padding-vertical, 0.625rem) var(--card-text-padding-horizontal, 0.9375rem);
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.header-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+ion-card-title {
+  color: var(--Main-Foreground, rgba(255, 255, 255, 0.9));
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: 0 0 100%;
+  max-width: 100%;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+.subtitle-content {
+  color: var(--Secondary-Foreground, rgba(0, 0, 0, 0.6));
+  font-size: 1rem;
+  font-weight: 600;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+.default-card-adjusted {
+  padding: 0;
+}
+
+ion-card {
+  border-bottom: 0 !important;
+  border-radius: var(--card-corner-radius) var(--card-corner-radius) 0 0 !important;
+}

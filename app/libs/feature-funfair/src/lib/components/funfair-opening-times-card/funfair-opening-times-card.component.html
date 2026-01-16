@@ -1,0 +1,10 @@
+@if (openingTimes) {
+  <div class="default-card flex-list-minor-min" *transloco="let t">
+    @for (timeKey of openingTimes; track timeKey) {
+      <div class="flex-list-minor opening-times">
+        <p class="hint-bold" [innerHtml]="t(timeKey + '.day')"></p>
+        <p class="hint-bold" [innerHtml]="t(timeKey + '.time')"></p>
+      </div>
+    }
+  </div>
+}

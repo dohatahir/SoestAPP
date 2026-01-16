@@ -1,0 +1,11 @@
+ion-card {
+  padding: 0;
+  margin: 0;
+  --margin: 0;
+  --padding-top: 0;
+  --padding-left: 0;
+}
+
+ion-grid {
+  padding: var(--content-subsection-spacing) 0 var(--content-subsection-spacing) 0;
+}

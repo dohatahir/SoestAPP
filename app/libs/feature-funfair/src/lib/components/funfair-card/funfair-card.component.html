@@ -1,0 +1,51 @@
+<a [routerLink]="['./', baseRoutingPath]" *transloco="let t; scope: 'feature_funfair'" class="card">
+  <div class="card-container">
+    @if (!countdownEnded) {
+      @for (key of ['days', 'hours', 'minutes', 'seconds']; track key) {
+        <div class="countdown-container">
+          @if (shouldDisplayUnit(key)) {
+            <div class="time-container">
+              <span class="countdown">{{ getCountdownValue(key) }}</span>
+              <p>{{ t('feature_funfair.countdown.' + key) }}</p>
+            </div>
+          }
+        </div>
+      }
+    } @else {
+      <p class="countdown-ended">
+        {{ t('feature_funfair.funfair-card.over') }}
+      </p>
+    }
+  </div>
+
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-soest"
+    src="/assets/feature-funfair/countdown/soest.svg" />
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-rollercoaster"
+    src="/assets/feature-funfair/countdown/rollercoaster.svg" />
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-ferris-wheel"
+    src="/assets/feature-funfair/countdown/ferris-wheel.svg" />
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-gradient-1"
+    src="/assets/feature-funfair/countdown/gradient-1.svg" />
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-gradient-2"
+    src="/assets/feature-funfair/countdown/gradient-2.svg" />
+  <img
+    aria-hidden="true"
+    alt=""
+    id="image-gradient-3"
+    src="/assets/feature-funfair/countdown/gradient-3.svg" />
+</a>

@@ -1,0 +1,13 @@
+<urbo-cms-ui-table
+  [data]="events"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [lazy]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [visibleDateRangeFilter]="true"
+  (pageChange)="onPage($event)"
+  (globalFilter)="onSearch($event)"
+  (view)="showEventDetails($event)"
+  (dateRangeFilterSelected)="onDateRangeFilterSelected($event)"></urbo-cms-ui-table>

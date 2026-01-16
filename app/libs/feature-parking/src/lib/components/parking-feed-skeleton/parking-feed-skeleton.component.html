@@ -1,0 +1,8 @@
+<ion-row class="ion-justify-content-center">
+  <ion-skeleton-text [animated]="true" class="content-title"></ion-skeleton-text>
+  @for (_ of [].constructor(4); track _; let i = $index) {
+    <ion-col class="flex-list-feed-items" size="12">
+      <lib-parking-feed-card-skeleton></lib-parking-feed-card-skeleton>
+    </ion-col>
+  }
+</ion-row>

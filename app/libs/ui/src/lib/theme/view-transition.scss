@@ -1,0 +1,83 @@
+:root {
+  --view-transition-duration-ms: 420;
+  --view-transition-duration: calc(var(--view-transition-duration-ms) * 1ms);
+  --view-transition-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+
+  @supports not (view-transition-name: 'test') {
+    --view-transition-timing-function: ease-in-out;
+  }
+}
+
+body.animating * {
+  box-shadow: none !important;
+  &.ion-page-invisible {
+    opacity: 1 !important;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--view-transition-duration);
+  animation-timing-function: var(--view-transition-timing-function);
+}
+
+::view-transition-group(root) {
+  animation-fill-mode: forwards;
+}
+
+::view-transition-old(root) {
+  animation-direction: var(--view-transition-direction, normal);
+  animation-name: out;
+}
+
+::view-transition-new(root) {
+  animation-direction: var(--view-transition-direction, normal);
+  animation-name: in;
+}
+
+::view-transition-old(.title) {
+  width: fit-content;
+  height: auto;
+}
+
+::view-transition-new(.title) {
+  width: fit-content;
+  height: auto;
+}
+
+::view-transition-old(.container) {
+  height: auto;
+  width: 100%;
+}
+
+::view-transition-new(.container) {
+  height: auto;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: unset !important;
+    transition: unset !important;
+    view-transition-name: unset !important;
+  }
+}
+
+@keyframes out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: -3;
+    scale: 0.9;
+  }
+}
+
+@keyframes in {
+  0% {
+    opacity: -3;
+    scale: 0.9;
+  }
+  100% {
+    opacity: 1;
+  }
+}

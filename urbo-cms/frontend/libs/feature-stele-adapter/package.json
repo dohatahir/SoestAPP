@@ -1,0 +1,18 @@
+{
+  "name": "@sw-code/urbo-cms-feature-stele-adapter",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "@sw-code/urbo-cms-feature-stele": ":workspace",
+    "@sw-code/urbo-cms-stele-api": ":workspace",
+    "@angular/core": "catalog:",
+    "rxjs": "catalog:",
+    "@sw-code/urbo-cms-file-api": ":workspace",
+    "@sw-code/urbo-cms-stele-search-api": ":workspace"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "cms/frontend/libs/feature-stele-adapter"
+  }
+}

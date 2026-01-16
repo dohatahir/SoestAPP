@@ -1,0 +1,14 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx/cache
+/.nx/workspace-data
+.angular
+apps/app/ios
+apps/app/android
+libs/search-api/src/lib/generated
+libs/backend-api/src/lib/generated
+libs/file-api/src/lib/generated
+pnpm-lock.yaml
+kubernetes
+apps/app/src/assets/feature-funfair/funfair.json

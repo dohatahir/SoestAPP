@@ -1,0 +1,18 @@
+@if (hasFavorites) {
+  <lib-content-card
+    *transloco="let t; scope: 'feature_funfair'"
+    [title]="
+      t('feature_funfair.feature_card.favorites_subtitle', {
+        count: favoritesSubtitle,
+      })
+    "
+    [contentId]="'funfair-favorite-for-you'"
+    [icon]="'favorite'"
+    [iconColor]="iconColor.overlayLighten"
+    [iconBackgroundColor]="'var(--color-accent-teal)'"
+    [subtitle]="favoritesContent"
+    (buttonClick)="buttonClicked()"
+    [routeQueryParams]="favoritesQueryParams">
+    >
+  </lib-content-card>
+}

@@ -1,0 +1,22 @@
+{
+  "module_name": "Datenschutz",
+  "module_name_singular": "Datenschutz",
+  "dashboard": {
+    "main_headings": "Datenschutz",
+    "settings": {
+      "title": "Teilen von Statistiken mit der Stadt {{cityName}}",
+      "subtitle": "Durch das Teilen deiner Nutzungsstatistiken können wir bei der Entwicklung der {{appName}} deine individuellen Bedürfnisse berücksichtigen. Die App wird dann beispielsweise festhalten, welche Unterseiten du häufig besuchst, und welche eher selten.",
+      "subtitle-2": "Niemals geben wir Daten an Dritte weiter; alle Daten bleiben bei der Stadt {{cityName}}. Die Daten werden ausschließlich zur Verbesserung der App verarbeitet.",
+      "app-tracking": "Nutzungsstatistiken teilen"
+    },
+    "clear_data": {
+      "button_label": "Daten löschen",
+      "confirm_header": "Löschung bestätigen",
+      "confirm_message": "Möchten Sie wirklich alle Benutzerdaten löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirm_cancel": "Abbrechen",
+      "confirm_clear": "Daten löschen",
+      "success": "Alle Daten wurden erfolgreich gelöscht.",
+      "error": "Fehler beim Löschen der Benutzerdaten."
+    }
+  }
+}

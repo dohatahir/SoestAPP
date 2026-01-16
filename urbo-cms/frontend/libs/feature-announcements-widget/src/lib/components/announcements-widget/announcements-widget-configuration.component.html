@@ -1,0 +1,224 @@
+<div class="p-4 flex flex-col gap-4 text-gray-900 dark:text-gray-100" [formGroup]="configForm">
+  <section class="flex items-center justify-between gap-3">
+    <div class="flex flex-col gap-2">
+      <h3 class="text-lg font-semibold">Mitteilungen-Widget konfigurieren</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Mehrere Mitteilungen anlegen, jeweils mit Text, Datum und Dateien.
+      </p>
+    </div>
+
+    <p-button
+      icon="pi pi-plus"
+      label="Mitteilung hinzufügen"
+      (onClick)="addAnnouncement()"></p-button>
+  </section>
+
+  <div formArrayName="announcements" class="flex flex-col gap-4">
+    @for (ctrl of announcementsArray.controls; track $index; let i = $index) {
+      <div
+        class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="font-medium">Mitteilung #{{ i + 1 }}</div>
+
+          <p-button
+            class="p-button-text p-button-danger"
+            icon="pi pi-trash"
+            label="Entfernen"
+            (onClick)="removeAnnouncement(i)"
+            [disabled]="announcementsArray.length === 1"></p-button>
+        </div>
+
+        <div class="flex flex-col gap-4" [formGroupName]="i">
+          <div>
+            <label
+              class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+              [attr.for]="'announcement-title-' + i">
+              Titel
+            </label>
+            <input
+              [id]="'announcement-title-' + i"
+              type="text"
+              class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+              formControlName="title" />
+            @if (
+              ctrl.get('title')?.invalid && (ctrl.get('title')?.dirty || ctrl.get('title')?.touched)
+            ) {
+              <p class="mt-1 text-xs text-red-500">Bitte einen Titel angeben.</p>
+            }
+          </div>
+
+          <div>
+            <label
+              class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+              [attr.for]="'announcement-text-' + i">
+              Text
+            </label>
+            <textarea
+              [id]="'announcement-text-' + i"
+              rows="4"
+              class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+              formControlName="text"></textarea>
+            @if (
+              ctrl.get('text')?.invalid && (ctrl.get('text')?.dirty || ctrl.get('text')?.touched)
+            ) {
+              <p class="mt-1 text-xs text-red-500">Bitte einen Text angeben.</p>
+            }
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                [attr.for]="'announcement-createdAt-' + i">
+                Erstellungsdatum
+              </label>
+              <input
+                [id]="'announcement-createdAt-' + i"
+                type="date"
+                class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                formControlName="createdAt" />
+            </div>
+
+            <div>
+              <label
+                class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                [attr.for]="'announcement-visibleUntil-' + i">
+                Anzeigen bis (optional)
+              </label>
+              <input
+                [id]="'announcement-visibleUntil-' + i"
+                type="date"
+                class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                formControlName="visibleUntil" />
+            </div>
+          </div>
+
+          @if (loadingPosterMedia) {
+            <div class="text-xs text-gray-500 dark:text-gray-400">Lade Aushänge-Medien …</div>
+          }
+
+          @if (availablePosterMedia(i).length) {
+            <div
+              class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-sm font-medium">
+                  Aushänge-Medien (aus dieser Stelenkonfiguration)
+                </h3>
+                <p-button
+                  size="small"
+                  label="Alle hinzufügen"
+                  icon="pi pi-plus"
+                  (onClick)="addAllPosterMedia(i)"></p-button>
+              </div>
+
+              <ul class="divide-y divide-gray-200 dark:divide-gray-800">
+                @for (m of availablePosterMedia(i); track m.url) {
+                  <li class="py-2 flex items-center gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="text-sm font-medium truncate">
+                        {{ m.name || m.originalFilename || m.filename }}
+                      </div>
+                      <div class="text-[11px] text-gray-500 truncate">{{ m.type }}</div>
+                    </div>
+                    <p-button
+                      size="small"
+                      icon="pi pi-plus"
+                      label="Hinzufügen"
+                      (onClick)="addPosterMedia(i, m)"></p-button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <lib-media-list-picker
+            label="Dateien"
+            [items]="itemsByIndex[i]"
+            chooseLabel="Datei hinzufügen"
+            helperText="PDF, JPG/JPEG, PNG, GIF, MP4"
+            [maxFileSize]="maxFileSize"
+            [accept]="accept"
+            (add)="onAdd(i, $event)"
+            (remove)="onRemove(i, $event)">
+          </lib-media-list-picker>
+
+          @if (uploadInProgressByIndex[i]) {
+            <div class="text-xs text-gray-500 dark:text-gray-400">Upload läuft …</div>
+          }
+
+          <div
+            class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-medium">Sortierung</h3>
+              <span class="text-xs text-gray-500"
+                >Klicken zum Selektieren, dann Buttons oder Drag&Drop</span
+              >
+            </div>
+
+            @if (itemsByIndex[i]?.length) {
+              <p-orderList
+                [value]="itemsByIndex[i]"
+                [dragdrop]="!isEditing(i)"
+                [metaKeySelection]="false"
+                dataKey="url"
+                [(selection)]="selectedItemsByIndex[i]"
+                [listStyle]="{ height: '220px' }"
+                (onReorder)="onItemsReordered(i, $event.value)">
+                <ng-template pTemplate="item" let-item let-index="index">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs text-gray-500 shrink-0">{{ index + 1 }}.</span>
+
+                      @if (editingUrlByIndex[i] === item.url) {
+                        <input
+                          type="text"
+                          class="w-full rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-sky-500"
+                          [value]="editValueByIndex[i]"
+                          (input)="onEditInput(i, $event)"
+                          (mousedown)="$event.stopPropagation()"
+                          (click)="$event.stopPropagation()"
+                          (keydown)="$event.stopPropagation()"
+                          (keydown.enter)="commitEdit(i)"
+                          (keydown.escape)="cancelEdit(i)"
+                          (blur)="commitEdit(i)"
+                          placeholder="Anzeigename" />
+                      } @else {
+                        <span class="text-sm font-medium truncate">
+                          {{ item.name || item.originalFilename || item.filename }}
+                        </span>
+                      }
+
+                      @if (editingUrlByIndex[i] !== item.url) {
+                        <p-button
+                          class="p-button-text p-button-sm shrink-0"
+                          icon="pi pi-pencil"
+                          (onClick)="startEdit(i, item)"
+                          title="Name bearbeiten"
+                          aria-label="Name bearbeiten">
+                        </p-button>
+                      }
+                    </div>
+
+                    <div class="text-[11px] text-gray-500 truncate">{{ item.type }}</div>
+                  </div>
+                </ng-template>
+              </p-orderList>
+            } @else {
+              <div
+                class="h-28 border border-dashed border-gray-300 dark:border-gray-700 rounded-md flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+                Bitte zuerst Dateien hinzufügen.
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <p-button
+      label="Speichern"
+      (onClick)="confirmConfiguration()"
+      [disabled]="configForm.invalid"></p-button>
+  </div>
+</div>

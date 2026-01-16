@@ -1,0 +1,25 @@
+{
+  "module_name": "Help",
+  "module_name_singular": "Help",
+  "dashboard": {
+    "main_headings": "Help",
+    "sub_headings": "Get help in municipal matters or get help with the {{app_name}}.",
+    "listing-1": {
+      "title": "Municipal concerns",
+      "description": "City of {{ cityName }}. From here, you will be directed anywhere.",
+      "link-text": "Call {{ number }}"
+    },
+    "listing-2": {
+      "title": "{{ officeName }}",
+      "description": "The city and municipal administration.",
+      "link-text": "Call {{ number }}"
+    },
+    "listing-app-help": {
+      "title": "Help with the app",
+      "description": "The {{ supportCenterName }} is happy to assist you. {{ supportCenterHours }}, you can simply drop by without an appointment at {{ street }}.",
+      "location": "Open {{ street }}",
+      "phone": "Call {{ number }}",
+      "email": "Email {{ emailAddress }}"
+    }
+  }
+}

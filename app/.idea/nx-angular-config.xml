@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="NxAngularConfigService" workspaceLocation="file://$PROJECT_DIR$/nx.json">
+    <projects>
+      <project name="app" file="file://$PROJECT_DIR$/apps/app/project.json" />
+      <project name="app-e2e" file="file://$PROJECT_DIR$/apps/app-e2e/project.json" />
+      <project name="backend-api" file="file://$PROJECT_DIR$/libs/backend-api/project.json" />
+      <project name="core" file="file://$PROJECT_DIR$/libs/core/project.json" />
+      <project name="core-adapter" file="file://$PROJECT_DIR$/libs/core-adapter/project.json" />
+      <project name="feature-app-feedback" file="file://$PROJECT_DIR$/libs/feature-app-feedback/project.json" />
+      <project name="feature-app-feedback-adapter" file="file://$PROJECT_DIR$/libs/feature-app-feedback-adapter/project.json" />
+      <project name="feature-citizen-participation" file="file://$PROJECT_DIR$/libs/feature-citizen-participation/project.json" />
+      <project name="feature-citizen-services" file="file://$PROJECT_DIR$/libs/feature-citizen-services/project.json" />
+      <project name="feature-citizen-services-adapter" file="file://$PROJECT_DIR$/libs/feature-citizen-services-adapter/project.json" />
+      <project name="feature-events" file="file://$PROJECT_DIR$/libs/feature-events/project.json" />
+      <project name="feature-events-adapter" file="file://$PROJECT_DIR$/libs/feature-events-adapter/project.json" />
+      <project name="feature-funfair" file="file://$PROJECT_DIR$/libs/feature-funfair/project.json" />
+      <project name="feature-help" file="file://$PROJECT_DIR$/libs/feature-help/project.json" />
+      <project name="feature-legal" file="file://$PROJECT_DIR$/libs/feature-legal/project.json" />
+      <project name="feature-legal-adapter" file="file://$PROJECT_DIR$/libs/feature-legal-adapter/project.json" />
+      <project name="feature-link-list" file="file://$PROJECT_DIR$/libs/feature-link-list/project.json" />
+      <project name="feature-news" file="file://$PROJECT_DIR$/libs/feature-news/project.json" />
+      <project name="feature-news-adapter" file="file://$PROJECT_DIR$/libs/feature-news-adapter/project.json" />
+      <project name="feature-onboarding" file="file://$PROJECT_DIR$/libs/feature-onboarding/project.json" />
+      <project name="feature-parking" file="file://$PROJECT_DIR$/libs/feature-parking/project.json" />
+      <project name="feature-parking-adapter" file="file://$PROJECT_DIR$/libs/feature-parking-adapter/project.json" />
+      <project name="feature-waste" file="file://$PROJECT_DIR$/libs/feature-waste/project.json" />
+      <project name="feature-waste-adapter" file="file://$PROJECT_DIR$/libs/feature-waste-adapter/project.json" />
+      <project name="file-api" file="file://$PROJECT_DIR$/libs/file-api/project.json" />
+      <project name="legal-api" file="file://$PROJECT_DIR$/libs/legal-api/project.json" />
+      <project name="search-api" file="file://$PROJECT_DIR$/libs/search-api/project.json" />
+      <project name="ui" file="file://$PROJECT_DIR$/libs/ui/project.json" />
+      <project name="urbo-nx" file="file://$PROJECT_DIR$/project.json" />
+    </projects>
+  </component>
+</project>

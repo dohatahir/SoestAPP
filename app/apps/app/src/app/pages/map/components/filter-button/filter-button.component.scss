@@ -1,0 +1,95 @@
+:host {
+  display: inline-block;
+  flex: 0 0 auto;
+  --unselected-icon-color: var(--Main-Foreground, rgba(0, 0, 0, 0.7));
+  margin: 0;
+
+  &[data-selected='false'] {
+    --category-icon-effective-color: var(--unselected-icon-color);
+
+    .text-frame {
+      font-weight: 453;
+      opacity: 0.9;
+    }
+  }
+
+  &[data-selected='true'] {
+    --category-icon-effective-color: var(--category-icon-color);
+
+    .text-frame {
+      font-weight: 636;
+    }
+  }
+}
+
+.filter-button-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  border-radius: var(--card-corner-radius, 1.25rem);
+  background: var(--layer4, #fff);
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  min-width: 6.25rem;
+  min-height: 4.25rem;
+
+  .check-icon {
+    color: var(--Main-Foreground, rgba(0, 0, 0, 0.7));
+    position: absolute;
+    top: 0.5625rem;
+    right: 0.6875rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content-frame {
+    height: 100%;
+    display: flex;
+    gap: 0.3125rem;
+    min-width: 6.25rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+
+    .icon-frame {
+      display: flex;
+      padding: 0 var(--spacing-minor, 0.9375rem);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: stretch;
+    }
+
+    .text-frame {
+      font-family: var(--Map-Font);
+      line-clamp: 2;
+      align-self: stretch;
+      overflow: hidden;
+      color: var(--Main-Foreground, rgba(0, 0, 0, 0.7));
+      text-align: center;
+      text-overflow: ellipsis;
+      word-break: break-word;
+      white-space: nowrap;
+      font-size: 1.0625rem;
+      font-style: normal;
+      line-height: 140%;
+    }
+  }
+}
+
+.custom-icon {
+  width: 1.5rem;
+  height: 1.75rem;
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-icon {
+    filter: brightness(0) invert(1);
+  }
+}

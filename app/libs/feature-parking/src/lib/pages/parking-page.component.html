@@ -1,0 +1,161 @@
+@if (fromMap) {
+  <div *transloco="let t" class="ion-page">
+    <ion-header>
+      <lib-custom-modal-header
+        (backNavigationClick)="pop()"
+        [title]="t('feature_parking.module_name')"
+        class="modal-header"></lib-custom-modal-header>
+    </ion-header>
+
+    <ion-content class="minor-margin-top">
+      <lib-separation-line></lib-separation-line>
+      <div class="content">
+        <h1 class="title">{{ t('feature_parking.module_name') }}</h1>
+        <div class="flex-list-medium">
+          @if (categorizedParkingData$ | async; as categorizedParkingData) {
+            <ion-grid
+              aria-atomic="true"
+              aria-live="polite"
+              class="content-wrapper ion-no-padding flex-list-medium">
+              @if (lastUpdated) {
+                <ion-text class="last-updated-text">
+                  {{
+                    t('feature_parking.dashboard.updated', {
+                      time: (lastUpdated | localizedTimeDistancePipe | async),
+                    })
+                  }}
+                </ion-text>
+              }
+              <lib-connectivity-error-handling-card
+                [show]="displayConnectivityError"
+                [title]="
+                  'feature_parking.dashboard.connectivity_error' | transloco
+                "></lib-connectivity-error-handling-card>
+              <ion-col *libShowGeolocationRequest size="12">
+                <lib-notification-card
+                  [title]="t('feature_parking.dashboard.find_nearby')"
+                  [titleColor]="'var(--Main-Foreground, #ffffff)'"
+                  [subTitle]="t('feature_parking.dashboard.permission_required')"
+                  [subTitleColor]="'var(--Secondary-Foreground)'"
+                  [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+                  [buttons]="permissionButton">
+                </lib-notification-card>
+              </ion-col>
+              @for (category of parkingCategories; track category) {
+                @if (getParkingAreasByCategory(category, categorizedParkingData.data).length > 0) {
+                  <ion-row class="ion-justify-content-center flex-list-feed-items">
+                    <div class="content-title">
+                      {{ t('feature_parking.dashboard.' + category) }}
+                    </div>
+                    @for (
+                      parkingArea of getParkingAreasByCategory(
+                        category,
+                        categorizedParkingData.data
+                      );
+                      track parkingArea
+                    ) {
+                      <ion-col size="12">
+                        <lib-parking-card
+                          [parkingArea]="parkingArea"
+                          [fromMap]="fromMap"
+                          [categoryName]="categoryName"
+                          [categories]="categories"
+                          [categoryId]="categoryId"></lib-parking-card>
+                      </ion-col>
+                    }
+                  </ion-row>
+                }
+              }
+              @if (categorizedParkingData.loading) {
+                <ion-row class="ion-justify-content-center flex-list-feed-items">
+                  @for (_ of [].constructor(2); track _) {
+                    <ion-col size="12">
+                      <lib-parking-feed-card-skeleton></lib-parking-feed-card-skeleton>
+                    </ion-col>
+                  }
+                </ion-row>
+              }
+            </ion-grid>
+          }
+        </div>
+      </div>
+    </ion-content>
+  </div>
+} @else {
+  <lib-condensed-header-layout
+    *transloco="let t"
+    [pageTitle]="t('feature_parking.module_name')"
+    class="ion-page">
+    <lib-refresher (ionRefresh)="doRefresh($event)"></lib-refresher>
+
+    @if (categorizedParkingData$ | async; as categorizedParkingData) {
+      <ion-grid aria-atomic="true" aria-live="polite" class="ion-no-padding flex-list-medium">
+        @if (lastUpdated) {
+          <ion-text class="last-updated-text">
+            {{
+              t('feature_parking.dashboard.updated', {
+                time: (lastUpdated | localizedTimeDistancePipe | async),
+              })
+            }}
+          </ion-text>
+        }
+        <lib-connectivity-error-handling-card
+          [show]="displayConnectivityError"
+          [title]="
+            'feature_parking.dashboard.connectivity_error' | transloco
+          "></lib-connectivity-error-handling-card>
+        <ion-col *libShowGeolocationRequest size="12">
+          <lib-notification-card
+            [title]="t('feature_parking.dashboard.find_nearby')"
+            [titleColor]="'var(--Main-Foreground, #ffffff)'"
+            [subTitle]="t('feature_parking.dashboard.permission_required')"
+            [subTitleColor]="'var(--Secondary-Foreground)'"
+            [backgroundColor]="'var(--Hint-Background, #1E4F5A)'"
+            [buttons]="permissionButton">
+          </lib-notification-card>
+        </ion-col>
+        @for (category of parkingCategories; track category) {
+          @if (getParkingAreasByCategory(category, categorizedParkingData.data).length > 0) {
+            <ion-row class="ion-justify-content-center flex-list-feed-items">
+              <div class="content-title">
+                {{ t('feature_parking.dashboard.' + category) }}
+              </div>
+              @for (
+                parkingArea of getParkingAreasByCategory(category, categorizedParkingData.data);
+                track parkingArea
+              ) {
+                <ion-col size="12">
+                  <lib-parking-card
+                    [parkingArea]="parkingArea"
+                    [fromMap]="fromMap"
+                    [categoryName]="categoryName"
+                    [categories]="categories"
+                    [categoryId]="categoryId"></lib-parking-card>
+                </ion-col>
+              }
+              @if (category === 'free') {
+                <ion-col size="12">
+                  <lib-map-navigation-card
+                    (buttonClick)="navigateToMap()"
+                    [content]="{
+                      title: t('feature_parking.dashboard.map_navigation_card.title'),
+                      description: t('feature_parking.dashboard.map_navigation_card.description'),
+                    }"></lib-map-navigation-card>
+                </ion-col>
+              }
+            </ion-row>
+          }
+        }
+        @if (categorizedParkingData.loading) {
+          <ion-row class="ion-justify-content-center flex-list-feed-items">
+            @for (_ of [].constructor(2); track _) {
+              <ion-col size="12">
+                <lib-parking-feed-card-skeleton></lib-parking-feed-card-skeleton>
+              </ion-col>
+            }
+          </ion-row>
+        }
+      </ion-grid>
+    }
+  </lib-condensed-header-layout>
+}

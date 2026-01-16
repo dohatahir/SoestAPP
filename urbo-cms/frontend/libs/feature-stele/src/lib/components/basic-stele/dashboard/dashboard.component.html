@@ -1,0 +1,20 @@
+<div class="p-4">
+  <h1 class="text-2xl font-bold mb-4">Stele</h1>
+
+  <div class="mb-8">
+    <urbo-cms-ui-table
+      [data]="steles"
+      [columns]="steleCols"
+      [rows]="rows"
+      [totalRecords]="totalSteles"
+      [paginator]="true"
+      [lazy]="true"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      (createButtonClick)="navigateToCreate()"
+      (pageChange)="onStelePageChange($event)"
+      (edit)="navigateToEdit($event)"
+      (delete)="deleteStele($event)"
+      (sortChange)="onSteleSort($event)"
+      (globalFilter)="onSearch($event)"></urbo-cms-ui-table>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+export { APP_FEEDBACK_MODULE_INFO } from './lib/feature-app-feedback.module';
+export { AppFeedbackAdapter } from './lib/app-feedback.adapter';
+export { FeedbackForm } from './lib/models/feedback-form.model';
+export { FeedbackSubmission } from './lib/models/feedback-submission.model';
+export { AccessibilityRequest } from './lib/models/accessibility-submission.model';
+export { FeatureAppFeedbackModule } from './lib/feature-app-feedback.module';
+export { FeedbackOption, FeedbackQuestion } from './lib/models/feedback-form.model';
+export { FeedbackComponent } from './lib/interfaces/feedback-component.interface';
+export { FEEDBACK_COMPONENTS } from './lib/tokens/feedback-components.token';
+export { FeedbackComponentsService } from './lib/services/feedback-components.service';

@@ -1,0 +1,118 @@
+version: 2
+registries:
+  urbo-registry:
+    type: maven-repository
+    url: https://maven.pkg.github.com/sw-code/urbo-registry
+    username: ""
+    password: ${{ secrets.SWCODE_PACKAGES_READER }}
+
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/urbo-cms/backend"
+    schedule:
+      interval: "daily"
+    rebase-strategy: "auto"
+    registries:
+      - urbo-registry    
+
+  - package-ecosystem: "npm"
+    directories:
+      - "app"
+      - "urbo-cms/frontend"
+    schedule:
+      interval: "daily"
+    rebase-strategy: "auto"
+    ignore:
+      - dependency-name: "@angular/*"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "@types/node"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "jest"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "jest-preset-angular"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "jest-environment-jsdom"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "@types/jest"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "eslint-plugin-cypress"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "eslint-config-prettier"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "eslint"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "cypress"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "@swc/helpers"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "@swc/core"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "@swc-node/register"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "typescript"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch" ]
+      - dependency-name: "@angular-devkit/build-angular"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "@angular-devkit/core"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "@angular-devkit/schematics"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+      - dependency-name: "@schematics/angular"
+        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+          - "rxjs"
+          - "^@angular-devkit/"
+          - "^@schematics/angular"
+        update-types:
+          - "patch"
+
+      nx:
+        patterns:
+          - "@nx/*"
+          - "nx"
+
+      analogjs:
+        patterns:
+          - "@analogjs/vite*"
+
+      capacitor:
+        patterns:
+          - "@capacitor/*"
+          - "@capacitor-community/*"
+          - "*capacitor*"
+          - "capacitor-plugin-safe-area"
+          - "@capawesome/capacitor-app-update"
+          - "^@awesome-cordova-plugins/calendar$"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+
+      material-icons-libraries:
+        patterns:
+          - "^material-icons$"
+          - "^material-symbols$"
+        update-types:
+          - "major"
+          - "patch"
+          - "minor"
+
+      testing-libraries:
+        patterns:
+          - "^@testing-library/angular$"
+          - "^@testing-library/user-event$"
+        update-types:
+          - "major"
+          - "patch"
+          - "minor"
+
+      ungrouped-packages:
+        update-types:
+          - "patch"
+          - "minor"
+        patterns:
+          - "*"

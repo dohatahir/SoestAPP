@@ -1,0 +1,10 @@
+<urbo-cms-ui-table
+  [data]="waste"
+  [columns]="cols"
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [paginator]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  (pageChange)="onPage($event)"
+  (view)="showWasteDetails($event)"
+  (globalFilter)="onSearch($event)"></urbo-cms-ui-table>

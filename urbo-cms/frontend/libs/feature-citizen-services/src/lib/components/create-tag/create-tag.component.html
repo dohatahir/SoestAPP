@@ -1,0 +1,45 @@
+<p-dialog
+  header="{{ tagToEdit ? 'Tag aktualisieren' : 'Neuen Tag erstellen' }}"
+  [(visible)]="displayDialog"
+  [modal]="true"
+  [style]="{ width: '50vw' }">
+  <form #tagForm="ngForm" (ngSubmit)="createOrUpdateTag()">
+    <div class="field">
+      <label class="pr-2" for="new_tag_de">Name (deutsch)</label>
+      <input
+        id="new_tag_de"
+        name="new_tag_de"
+        type="text"
+        pInputText
+        [(ngModel)]="localizedNames.de"
+        (ngModelChange)="updateLocalizedNames('DE', $event)"
+        required
+        translate="no" />
+    </div>
+    <div class="field">
+      <label class="pr-2" for="new_tag_en">Name (englisch)</label>
+      <input
+        id="new_tag_en"
+        name="new_tag_en"
+        type="text"
+        pInputText
+        [(ngModel)]="localizedNames.en"
+        (ngModelChange)="updateLocalizedNames('EN', $event)"
+        required
+        translate="no" />
+    </div>
+    <div class="p-dialog-footer mt-4">
+      <p-button
+        severity="secondary"
+        label="Abbrechen"
+        icon="pi pi-times"
+        (onClick)="hideDialog()"></p-button>
+      <p-button
+        severity="primary"
+        label="Speichern"
+        icon="pi pi-check"
+        type="submit"
+        [disabled]="!tagForm.valid"></p-button>
+    </div>
+  </form>
+</p-dialog>

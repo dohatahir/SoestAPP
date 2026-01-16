@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-6 p-2">
+  <lib-media-picker
+    label="Logo (oben rechts)"
+    [media]="config.appearance.logoTopRight"
+    (upload)="logoTopRightSelected.emit($event)"
+    (remove)="logoTopRightCleared.emit()">
+  </lib-media-picker>
+
+  <lib-media-picker
+    label="Hintergrundbild"
+    [media]="config.appearance.backgroundImage"
+    (upload)="backgroundImageSelected.emit($event)"
+    (remove)="backgroundImageCleared.emit()">
+  </lib-media-picker>
+
+  <lib-media-list-picker
+    label="Sponsorenlogos"
+    [items]="config.appearance.sponsorLogos"
+    (add)="sponsorLogoSelected.emit($event)"
+    (remove)="sponsorLogoRemoved.emit($event)">
+  </lib-media-list-picker>
+</div>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/buildSrc" name="buildSrc">
+                <projects>
+                  <project path="$PROJECT_DIR$/buildSrc" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="gradleJvm" value="temurin-21" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/buildSrc" />
+            <option value="$PROJECT_DIR$/urbo-app" />
+            <option value="$PROJECT_DIR$/urbo-auth-adapter" />
+            <option value="$PROJECT_DIR$/urbo-catalog" />
+            <option value="$PROJECT_DIR$/urbo-command" />
+            <option value="$PROJECT_DIR$/urbo-command-api" />
+            <option value="$PROJECT_DIR$/urbo-common" />
+            <option value="$PROJECT_DIR$/urbo-core" />
+            <option value="$PROJECT_DIR$/urbo-core-api" />
+            <option value="$PROJECT_DIR$/urbo-core-starter" />
+            <option value="$PROJECT_DIR$/urbo-flyway" />
+            <option value="$PROJECT_DIR$/urbo-flyway-api" />
+            <option value="$PROJECT_DIR$/urbo-hypertegrity" />
+            <option value="$PROJECT_DIR$/urbo-hypertegrity-adapter" />
+            <option value="$PROJECT_DIR$/urbo-image-processing-client" />
+            <option value="$PROJECT_DIR$/urbo-keycloak-adapter" />
+            <option value="$PROJECT_DIR$/urbo-legal" />
+            <option value="$PROJECT_DIR$/urbo-meilisearch-api" />
+            <option value="$PROJECT_DIR$/urbo-notification-api" />
+            <option value="$PROJECT_DIR$/urbo-notification-sendinblue" />
+            <option value="$PROJECT_DIR$/urbo-notification-subscription" />
+            <option value="$PROJECT_DIR$/urbo-permission-adapter" />
+            <option value="$PROJECT_DIR$/urbo-platform" />
+            <option value="$PROJECT_DIR$/urbo-queue" />
+            <option value="$PROJECT_DIR$/urbo-s3" />
+            <option value="$PROJECT_DIR$/urbo-s3-api" />
+            <option value="$PROJECT_DIR$/urbo-s3-starter" />
+            <option value="$PROJECT_DIR$/urbo-search-index" />
+            <option value="$PROJECT_DIR$/urbo-search-index-starter" />
+            <option value="$PROJECT_DIR$/urbo-search-meilisearch" />
+            <option value="$PROJECT_DIR$/urbo-stele" />
+            <option value="$PROJECT_DIR$/urbo-test-support" />
+            <option value="$PROJECT_DIR$/urbo-user-management" />
+            <option value="$PROJECT_DIR$/urbo-weather" />
+            <option value="$PROJECT_DIR$/urbo-weather-client" />
+            <option value="$PROJECT_DIR$/urbo-web" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

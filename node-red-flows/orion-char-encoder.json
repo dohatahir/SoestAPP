@@ -1,0 +1,53 @@
+[
+    {
+        "id": "2fdf64184fb295f0",
+        "type": "subflow",
+        "name": "Orion char encoder",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 62,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 524,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "cc6d9c40fb680715",
+        "type": "function",
+        "z": "2fdf64184fb295f0",
+        "name": "escape string attributes",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\ncleanEntity(msg.payload);\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 306,
+        "y": 126,
+        "wires": [
+            []
+        ]
+    }
+]

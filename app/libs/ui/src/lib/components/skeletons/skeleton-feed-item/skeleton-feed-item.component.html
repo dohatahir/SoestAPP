@@ -1,0 +1,10 @@
+@if (show) {
+  @for (_ of [].constructor(10); track _; let i = $index) {
+    <div class="item-container">
+      <ion-skeleton-text
+        [animated]="true"
+        class="material-icons-outlined material-symbols-outlined"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" class="item-title"></ion-skeleton-text>
+    </div>
+  }
+}

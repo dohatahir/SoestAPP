@@ -1,0 +1,133 @@
+<div class="grid grid-cols-12 gap-4">
+  <div class="col-span-12">
+    @if (news) {
+      <p-card>
+        <table>
+          <thead>
+            <tr>
+              <th colspan="2" class="table-header">
+                <div class="d-flex justify-between items-center">
+                  <span>News: {{ news.title }}</span>
+                  <urbo-cms-ui-highlight-button
+                    class="ml-auto"
+                    [data]="news"
+                    [permission]="Permission.NewsHighlight"
+                    (highlight)="highlightNews($event)"></urbo-cms-ui-highlight-button>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bild:</td>
+              <td>
+                @if (news.image) {
+                  <img [src]="news.image | image: true" [alt]="altDescription" />
+                  @if (news.image.description) {
+                    <p class="m-0" [innerHTML]="news.image.description"></p>
+                  }
+                  @if (news.image.copyright) {
+                    <p class="m-0" [innerHTML]="news.image.copyright">&copy;</p>
+                  }
+                } @else {
+                  Nicht vorhanden
+                }
+              </td>
+            </tr>
+            <tr>
+              <td>Titel:</td>
+              <td>{{ news.title }}</td>
+            </tr>
+            <tr>
+              <td>Untertitel:</td>
+              <td>{{ news.subTitle ?? '-' }}</td>
+            </tr>
+            <tr>
+              <td>Artikeldatum:</td>
+              @if (news.date) {
+                <td>
+                  {{ news.date | date: 'dd.MM.yyyy HH:mm' }}
+                </td>
+              }
+              @if (!news.date) {
+                <td>-</td>
+              }
+            </tr>
+            <tr>
+              <td>Geändert am:</td>
+              @if (news.modified) {
+                <td>
+                  {{ news.modified | date: 'dd.MM.yyyy HH:mm' }}
+                </td>
+              }
+              @if (!news.modified) {
+                <td>-</td>
+              }
+            </tr>
+            <tr>
+              <td>Quelle:</td>
+              <td>{{ news.source }}</td>
+            </tr>
+            @if (news.authors && news.authors.length > 0) {
+              <tr>
+                <td>Autor(en):</td>
+                <td>
+                  <ul style="margin: 0; padding: 0; list-style: none">
+                    @for (author of news.authors; track author) {
+                      <li>{{ author }}</li>
+                    }
+                  </ul>
+                </td>
+              </tr>
+            }
+            <tr>
+              <td>Kategorien:</td>
+              <td>
+                <ul style="margin: 0; padding: 0; list-style: none">
+                  @for (category of news.categories; track category) {
+                    <li>{{ category }}</li>
+                  }
+                </ul>
+              </td>
+            </tr>
+            @if (news.excerpt) {
+              <tr>
+                <td>Zusammenfassung:</td>
+                <td>{{ news.excerpt }}</td>
+              </tr>
+            }
+            <tr>
+              <td>Beschreibung:</td>
+              <td [innerHTML]="news.content"></td>
+            </tr>
+            @if (news.link) {
+              <tr>
+                <td>Link:</td>
+                <td>
+                  <a [href]="news.link" target="_blank" rel="noopener noreferrer">
+                    {{ news.link }}
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <div class="p-4 d-flex justify-end">
+          @if (news.editable) {
+            <p-button
+              label="Bearbeiten"
+              icon="pi pi-pencil"
+              (onClick)="navigateToEdit()"></p-button>
+          }
+          @if (news.editable) {
+            <p-button
+              label="Löschen"
+              icon="pi pi-trash"
+              class="ml-2"
+              (onClick)="confirmDelete()"></p-button>
+          }
+        </div>
+      </p-card>
+    }
+  </div>
+</div>

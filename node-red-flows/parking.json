@@ -1,0 +1,868 @@
+[
+    {
+        "id": "6a16a7a2a721f7cf",
+        "type": "subflow",
+        "name": "HTTP Error catching",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 40,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 500,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "87f56a30a2dcf1a6",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "87f56a30a2dcf1a6",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch unsuccessful responses",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\nif (response.statusCode < 200 || response.statusCode >= 300) {\n    node.error(\"Unsuccessful response: \", msg);\n    throw new Error(JSON.stringify(response))\n}\n\nmsg.payload = response\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c3db24e71d923aa8",
+        "type": "catch",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Catch All Errors",
+        "scope": null,
+        "uncaught": false,
+        "x": 380,
+        "y": 20,
+        "wires": [
+            [
+                "c272e358e46a0354"
+            ]
+        ]
+    },
+    {
+        "id": "c272e358e46a0354",
+        "type": "function",
+        "z": "6a16a7a2a721f7cf",
+        "name": "Handle error",
+        "func": "let response = {\n    statusCode: msg.statusCode,\n    body: msg.payload.body,\n};\n\ntry {\n  const options = {\n    transports: [\n      new winstonLoki({\n        host: env.get(\"LOKI_HOST\"),\n        basicAuth: env.get(\"LOKI_AUTH_TOKEN\"),\n        labels: {\n          app: 'SoestApp Datenplattform',\n          version: '1.0.0'\n        },\n        replaceTimestamp: true,\n        onConnectionError: (err) => console.error(err)\n      }),\n    ],\n    onConnectionError: (err) => {\n      console.error(err);\n    },\n    batching: false,\n    gracefulShutdown: false\n  };\n  const logger = winston.createLogger(options);\n  logger.error(JSON.stringify(response));\n} catch(err) {\n  node.warn('Logging via Winston failed. Please check');\n  node.warn(err);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "winston",
+                "module": "winston"
+            },
+            {
+                "var": "winstonLoki",
+                "module": "winston-loki"
+            }
+        ],
+        "x": 570,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0fbf6070e695293e",
+        "type": "subflow",
+        "name": "With Orion Access Token",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 80,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0337b742de9e0e32"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1360,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "0a66938e47bebd96",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "USERNAME",
+                "type": "env",
+                "value": "SOEST_APP_USERNAME"
+            },
+            {
+                "name": "PASSWORD",
+                "type": "env",
+                "value": "SOEST_APP_PASSWORD"
+            },
+            {
+                "name": "CLIENT_SECRET",
+                "type": "env",
+                "value": "SOEST_APP_CLIENT_SECRET"
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5bdde36c05df7806",
+        "type": "http request",
+        "z": "0fbf6070e695293e",
+        "name": "POST Bearer token",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 630,
+        "y": 140,
+        "wires": [
+            [
+                "2ccdcc71214e611a"
+            ]
+        ]
+    },
+    {
+        "id": "2ccdcc71214e611a",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "extract bearer token",
+        "func": "const response = JSON.parse(msg.payload);\nconst orion_access_token = response.access_token;\n\nmsg.payload = { token: orion_access_token };\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 140,
+        "wires": [
+            [
+                "0a66938e47bebd96"
+            ]
+        ]
+    },
+    {
+        "id": "0a66938e47bebd96",
+        "type": "change",
+        "z": "0fbf6070e695293e",
+        "name": "Set Authorization Header",
+        "rules": [
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "headers.Authorization",
+                "pt": "msg",
+                "to": "\"Bearer \" & payload.token",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "originalPayload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0337b742de9e0e32",
+        "type": "function",
+        "z": "0fbf6070e695293e",
+        "name": "Prepare POST and Save Original Payload",
+        "func": "msg.originalPayload = msg.payload;\n\nmsg.payload = {\n    \"client_id\": \"api-access\",\n    \"grant_type\": \"password\",\n    \"scope\": \"api:read api:write api:delete\",\n    \"username\": env.get(\"SOEST_APP_USERNAME\"),\n    \"password\": env.get(\"SOEST_APP_PASSWORD\"),\n    \"client_secret\": env.get(\"SOEST_APP_CLIENT_SECRET\")\n};\n\nmsg.url = env.get(\"ORION_AUTH_URL\")\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 140,
+        "wires": [
+            [
+                "5bdde36c05df7806"
+            ]
+        ]
+    },
+    {
+        "id": "2fdf64184fb295f0",
+        "type": "subflow",
+        "name": "Orion char encoder",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 62,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 524,
+                "y": 126,
+                "wires": [
+                    {
+                        "id": "cc6d9c40fb680715",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "cc6d9c40fb680715",
+        "type": "function",
+        "z": "2fdf64184fb295f0",
+        "name": "escape string attributes",
+        "func": "function escapeInvalidCharacters(value) {\n    if (typeof value === 'string') {\n        return value\n            .replace(/</g, '\\\\u003C')\n            .replace(/>/g, '\\\\u003E')\n            .replace(/\"/g, '\\\\u0022')\n            .replace(/'/g, '\\\\u0027')\n            .replace(/=/g, '\\\\u003D')\n            .replace(/;/g, '\\\\u003B')\n            .replace(/\\(/g, '\\\\u0028')\n            .replace(/\\)/g, '\\\\u0029');\n    }\n    return value;\n}\nfunction cleanEntity(entity) {\n    for (const key in entity) {\n        const value = entity[key];\n        if (typeof value === 'string') {\n            entity[key] = escapeInvalidCharacters(value);\n        } else if (typeof value === 'object' && value !== null) {\n            cleanEntity(value);\n        }\n    }\n}\ncleanEntity(msg.payload);\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 306,
+        "y": 126,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e9998b74752b7cbb",
+        "type": "tab",
+        "label": "Soest App - Parking",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f0a924244be0c8cb",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "name": "Parking history",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "cb1c52054ae20939",
+            "5df4382624e40369"
+        ],
+        "x": 28,
+        "y": 413,
+        "w": 1304,
+        "h": 294
+    },
+    {
+        "id": "681fd1d735c5d73c",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "name": "Parking",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "91c7bf4716441bc5",
+            "9b4f58573cd05375"
+        ],
+        "x": 28,
+        "y": 33,
+        "w": 1384,
+        "h": 314
+    },
+    {
+        "id": "cb1c52054ae20939",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "g": "f0a924244be0c8cb",
+        "name": "Get data",
+        "style": {
+            "label": true,
+            "stroke": "#d0e7f9",
+            "fill": "#d0e7f9"
+        },
+        "nodes": [
+            "d5157dc62a85c099",
+            "84d7785ffbfaeaec",
+            "510c2efc0118fef5",
+            "287c783638942d23",
+            "c3f3fc734b617e17"
+        ],
+        "x": 54,
+        "y": 439,
+        "w": 592,
+        "h": 242
+    },
+    {
+        "id": "5df4382624e40369",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "g": "f0a924244be0c8cb",
+        "name": "Persist data",
+        "style": {
+            "label": true,
+            "stroke": "#b0d7b1",
+            "fill": "#b0d7b1"
+        },
+        "nodes": [
+            "dd1a6d264e8099c5",
+            "7c7b6f553193bae8",
+            "d2d5cd00aaa2b84a"
+        ],
+        "x": 694,
+        "y": 479,
+        "w": 612,
+        "h": 162
+    },
+    {
+        "id": "91c7bf4716441bc5",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "g": "681fd1d735c5d73c",
+        "name": "Get data",
+        "style": {
+            "label": true,
+            "stroke": "#d0e7f9",
+            "fill": "#d0e7f9"
+        },
+        "nodes": [
+            "e2f01dd4fd3ed219",
+            "eeb5b8c0cc450219",
+            "d1de888cecfbbf11",
+            "d57b413695533ccb",
+            "cfec484d22934cc8",
+            "a1c69220e01ff595"
+        ],
+        "x": 54,
+        "y": 79,
+        "w": 652,
+        "h": 242
+    },
+    {
+        "id": "9b4f58573cd05375",
+        "type": "group",
+        "z": "e9998b74752b7cbb",
+        "g": "681fd1d735c5d73c",
+        "name": "Persist data",
+        "style": {
+            "label": true,
+            "stroke": "#b0d7b1",
+            "fill": "#b0d7b1"
+        },
+        "nodes": [
+            "3e666282869999fb",
+            "e3f986c5b6c4006a",
+            "51b864a795be5505",
+            "d0aa83d87b6b742a",
+            "d97a13eac1776857"
+        ],
+        "x": 734,
+        "y": 59,
+        "w": 652,
+        "h": 262
+    },
+    {
+        "id": "e2f01dd4fd3ed219",
+        "type": "inject",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "Parking Capacity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 220,
+        "wires": [
+            [
+                "eeb5b8c0cc450219"
+            ]
+        ]
+    },
+    {
+        "id": "eeb5b8c0cc450219",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "FTP Client - pls.xml",
+        "func": "const client = new basicFtp.Client();\nclient.ftp.verbose = true;\ntry {\n    await client.access({\n        host: env.get(\"FTP_CLIENT_URL\"),\n        user: env.get(\"FTP_CLIENT_USERNAME\"),\n        password: env.get(\"FTP_CLIENT_PASSWORD\"),\n        secure: false\n    });\n    await client.downloadTo(\"pls.xml\", \"pls.xml\");\n}\ncatch (err) {\n    console.log(err);\n}\nfinally {\n    client.close();\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "basicFtp",
+                "module": "basic-ftp"
+            }
+        ],
+        "x": 310,
+        "y": 280,
+        "wires": [
+            [
+                "d1de888cecfbbf11"
+            ]
+        ]
+    },
+    {
+        "id": "d1de888cecfbbf11",
+        "type": "file in",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "Read pls.xml",
+        "filename": "pls.xml",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 290,
+        "y": 120,
+        "wires": [
+            [
+                "d57b413695533ccb"
+            ]
+        ]
+    },
+    {
+        "id": "d57b413695533ccb",
+        "type": "xml",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "Parse pls.xml",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 440,
+        "y": 180,
+        "wires": [
+            [
+                "cfec484d22934cc8"
+            ]
+        ]
+    },
+    {
+        "id": "cfec484d22934cc8",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "Transform to Entities",
+        "func": "const additionalParkingInfos = [\n    {\n        \"id\": \"1\",\n        \"displayName\": \"Leckgadum\",\n        \"parkingType\": \"GARAGE\",\n        \"coordinates\": {\n            \"lat\": 51.574535,\n            \"long\": 8.102893\n        },\n        \"description\": null,\n        \"maximumAllowedHeight\": 1.9,\n        \"streetAddress\": \"Dominikanerstraße\",\n        \"streetNr\": \"5\",\n        \"priceDescription\": {\n            \"DE\": \"Erste Stunde: 0,50€, danach jede Stunde: 1,00€\",\n            \"EN\": \"First hour: €0.50, then each hour: €1.00\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\"], \"opens\": \"08:00\", \"closes\": \"20:30\" },\n            { \"dayOfWeek\": [\"Sa\"], \"opens\": \"08:00\", \"closes\": \"18:30\" }\n        ]\n    },\n    {\n        \"id\": \"2\",\n        \"displayName\": \"Am Brüdertor\",\n        \"parkingType\": \"UNDERGROUND\",\n        \"coordinates\": {\n            \"lat\": 51.577056,\n            \"long\": 8.104741\n        },\n        \"description\": null,\n        \"maximumAllowedHeight\": 1.9,\n        \"streetAddress\": \"Brüder-Walburger-Wallstraße\",\n        \"streetNr\": \"5\",\n        \"priceDescription\": {\n            \"DE\": \"Erste Stunde: 0,50€, danach jede Stunde: 1,00€\",\n            \"EN\": \"First hour: €0.50, then each hour: €1.00\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\"], \"opens\": \"08:00\", \"closes\": \"20:30\" },\n            { \"dayOfWeek\": [\"Sa\"], \"opens\": \"08:00\", \"closes\": \"18:30\" }\n        ]\n    },\n    {\n        \"id\": \"3\",\n        \"displayName\": \"Isenacker\",\n        \"parkingType\": \"GARAGE\",\n        \"coordinates\": {\n            \"lat\": 51.57018152292907,\n            \"long\": 8.107496861962366\n        },\n        \"description\": null,\n        \"maximumAllowedHeight\": 2.0,\n        \"streetAddress\": \"Ulricherstraße\",\n        \"streetNr\": \"4\",\n        \"priceDescription\": {\n            \"DE\": \"Kostenlos\",\n            \"EN\": \"Free\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\"], \"opens\": \"06:30\", \"closes\": \"20:30\" }\n        ]\n    },\n    {\n        \"id\": \"4\",\n        \"displayName\": \"City Parkhaus\",\n        \"parkingType\": \"GARAGE\",\n        \"coordinates\": {\n            \"lat\": 51.570744,\n            \"long\": 8.104978\n        },\n        \"description\": null,\n        \"maximumAllowedHeight\": 2.08,\n        \"streetAddress\": \"Höggenstraße\",\n        \"streetNr\": \"8\",\n        \"priceDescription\": {\n            \"DE\": \"Ersten 30 Minuten: 0,50€, danach jede Stunde: 1,00€\",\n            \"EN\": \"First 30 minutes: €0.50, then each hour: €1.00\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\"], \"opens\": \"07:00\", \"closes\": \"20:00\" },\n            { \"dayOfWeek\": [\"Sa\"], \"opens\": \"08:00\", \"closes\": \"18:30\" }\n        ]\n    },\n    {\n        \"id\": \"5\",\n        \"displayName\": \"Grandweg\",\n        \"parkingType\": \"PARKING_SPOT\",\n        \"coordinates\": {\n            \"lat\": 51.569651,\n            \"long\": 8.11045\n        },\n        \"description\": {\n            \"DE\": \"Maximale Parkdauer: 3 Stunden\",\n            \"EN\": \"Maximum parking time: 3 hours\"\n        },\n        \"maximumAllowedHeight\": null,\n        \"streetAddress\": \"Grandweg\",\n        \"streetNr\": \"24-28\",\n        \"priceDescription\": {\n            \"DE\": \"30 Minuten: 0,30€ Eine Stunde: 1,00€, Drei Stunden: 3,00€\",\n            \"EN\": \"30 minutes: 0.30€ One hour: 1.00€, Three hours: 3.00€\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\", \"Su\"], \"opens\": \"00:00\", \"closes\": \"23:59\" }\n        ]\n    },\n    {\n        \"id\": \"6\",\n        \"displayName\": \"Isenacker 2\",\n        \"parkingType\": \"GARAGE\",\n        \"coordinates\": {\n            \"lat\": 51.57021560631836,\n            \"long\": 8.108344228236769\n        },\n        \"description\": null,\n        \"maximumAllowedHeight\": 2,\n        \"streetAddress\": \"Ulricherstraße\",\n        \"streetNr\": \"2-12\",\n        \"priceDescription\": {\n            \"DE\": \"Angefangene Stunde: 1,50€\",\n            \"EN\": \"Hour started: 1,50€\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\"], \"opens\": \"07:00\", \"closes\": \"20:00\" },\n            { \"dayOfWeek\": [\"Sa\"], \"opens\": \"08:00\", \"closes\": \"18:30\" }\n        ]\n    },\n    {\n        \"id\": \"7\",\n        \"displayName\": \"Am Kohlbrink\",\n        \"parkingType\": \"PARKING_SPOT\",\n        \"coordinates\": {\n            \"lat\": 51.574449,\n            \"long\": 8.107110\n        },\n        \"description\": {\n            \"DE\": \"Maximale Parkdauer: 3 Stunden\",\n            \"EN\": \"Maximum parking time: 3 hours\",\n        },\n        \"maximumAllowedHeight\": null,\n        \"streetAddress\": \"Kohlbrink\",\n        \"streetNr\": \"11\",\n        \"maximumParkingDuration\": \"PT3H\",\n        \"priceDescription\": {\n            \"DE\": \"Eine Stunde: 1,50€, zwei Stunden: 3,00€, drei Stunden: 4,50€\",\n            \"EN\": \"One hour: €1.50, two hours: €3.00, three hours: €4.50\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\", \"Su\"], \"opens\": \"00:00\", \"closes\": \"23:59\" }\n        ]\n    },\n    {\n        \"id\": \"8\",\n        \"displayName\": \"Am Großen Teich\",\n        \"parkingType\": \"PARKING_SPOT\",\n        \"coordinates\": {\n            \"lat\": 51.573039,\n            \"long\": 8.109894\n        },\n        \"description\": {\n            \"DE\": \"Maximale Parkdauer: 3 Stunden\",\n            \"EN\": \"Maximum parking time: 3 hours\",\n        },\n        \"maximumAllowedHeight\": null,\n        \"streetAddress\": \"Severinstraße\",\n        \"streetNr\": \"10\",\n        \"maximumParkingDuration\": \"PT3H\",\n        \"priceDescription\": {\n            \"DE\": \"Dreißig Minuten: 0,30€, eine Stunde: 1,00€, drei Stunden: 3,00€\",\n            \"EN\": \"Thirty minutes: €0.30, one hour: €1.00, three hours: €3.00\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\", \"Su\"], \"opens\": \"00:00\", \"closes\": \"23:59\" }\n        ]\n    },\n    {\n        \"id\": \"9\",\n        \"displayName\": \"Kress Modehaus\",\n        \"parkingType\": \"UNDERGROUND\",\n        \"coordinates\": {\n            \"lat\": 51.575009,\n            \"long\": 8.106170\n        },\n        \"description\": {\n            \"DE\": \"Bei städt.Sonderveranstaltungen auch Sonntags geöffnet\",\n            \"EN\": \"Also open on Sundays for special municipal events\",\n        },\n        \"maximumAllowedHeight\": null,\n        \"streetAddress\": \"Waisenhausstraße\",\n        \"streetNr\": \"11\",\n        \"priceDescription\": {\n            \"DE\": \"Angefangene Stunde: 1,50€\",\n            \"EN\": \"Per started hour: €1.50\"\n        },\n        \"openingHoursSpecification\": [\n            { \"dayOfWeek\": [\"Mo\", \"Tu\", \"We\", \"Th\", \"Fr\", \"Sa\"], \"opens\": \"08:00\", \"closes\": \"19:15\" },\n            { \"dayOfWeek\": [\"Su\"], \"opens\": \"00:00\", \"closes\": \"23:59\" }\n        ]\n    }\n];\n\nconst lastUpdatedAt = dateFns.parse(msg.payload['Daten']['Zeitstempel'][0], 'dd.MM.yyyy HH:mm:ss', new Date());\n\nconst parkingGarageCapacities =\n    msg.payload['Daten']['Parkhaus'].map((parkingGarage) => (\n        {\n            \"id\": parkingGarage['ID'][0],\n            \"type\": \"OffStreetParking\",\n            \"name\": parkingGarage['Name'][0],\n            \"allowedVehicleType\": [\n                \"car\"\n            ],\n            \"totalSpotNumber\": parseInt(parkingGarage['Gesamt'][0], 10),\n            \"availableSpotNumber\": parseInt(parkingGarage['Gesamt'][0], 10) - parseInt(parkingGarage['Aktuell'][0], 10),\n            \"occupiedSpotNumber\": parseInt(parkingGarage['Aktuell'][0], 10),\n            \"occupancyModified\": lastUpdatedAt.toISOString(),\n            \"address\": {\n                \"addressCounty\": \"Germany\",\n                \"addressLocality\": \"Soest\",\n                \"addressRegion\": \"North Rhine-Westphalia\",\n                \"postalCode\": \"59494\"\n            },\n            \"unclassifiedSlots\": {\n                \"totalSpotNumber\": parseInt(parkingGarage['Gesamt'][0], 10),\n                \"occupiedSpotNumber\": parseInt(parkingGarage['Aktuell'][0], 10),\n                \"availableSpotNumber\": parseInt(parkingGarage['Gesamt'][0], 10) - parseInt(parkingGarage['Aktuell'][0], 10),\n            },\n            \"status\": [parkingGarage['Status'][0] === \"Offen\" ? 'open' : (parkingGarage['Status'][0] === \"Stoerung\" ? 'disturbance' : 'closed')]\n        }\n    ));\n\nconst additionalInfoLookup = additionalParkingInfos.reduce((acc, info) => {\n    acc[info.id] = info;\n    return acc;\n}, {});\n\nconst mergedCapacities = parkingGarageCapacities.map(garage => {\n    const additionalInfo = additionalInfoLookup[garage.id];\n    if (additionalInfo) {\n        return {\n            displayName: additionalInfo.displayName,\n            parkingType: additionalInfo.parkingType,\n            description: additionalInfo.description ? additionalInfo.description : null,\n            maximumAllowedHeight: additionalInfo.maximumAllowedHeight ? `${additionalInfo.maximumAllowedHeight}m` : null,\n            priceDescription: {\n                DE: additionalInfo.priceDescription.DE,\n                EN: additionalInfo.priceDescription.EN\n            },\n            openingHoursSpecification: additionalInfo.openingHoursSpecification,\n            ...garage, \n            address: {\n                ...garage.address,\n                streetAddress: additionalInfo.streetAddress,\n                streetNr: additionalInfo.streetNr\n            },\n            location: {\n                type: \"Point\",\n                coordinates: [additionalInfo.coordinates.long, additionalInfo.coordinates.lat]\n            },\n            unclassifiedSlots: { ...garage.unclassifiedSlots }\n        };\n    }\n    return garage;\n});\n\nmsg.payload = mergedCapacities;\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "dateFns",
+                "module": "date-fns"
+            }
+        ],
+        "x": 540,
+        "y": 120,
+        "wires": [
+            [
+                "a1c69220e01ff595"
+            ]
+        ]
+    },
+    {
+        "id": "a1c69220e01ff595",
+        "type": "subflow:2fdf64184fb295f0",
+        "z": "e9998b74752b7cbb",
+        "g": "91c7bf4716441bc5",
+        "name": "",
+        "x": 590,
+        "y": 260,
+        "wires": [
+            [
+                "3e666282869999fb"
+            ]
+        ]
+    },
+    {
+        "id": "3e666282869999fb",
+        "type": "subflow:0fbf6070e695293e",
+        "z": "e9998b74752b7cbb",
+        "g": "9b4f58573cd05375",
+        "name": "",
+        "x": 870,
+        "y": 200,
+        "wires": [
+            [
+                "e3f986c5b6c4006a"
+            ]
+        ]
+    },
+    {
+        "id": "e3f986c5b6c4006a",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "9b4f58573cd05375",
+        "name": "Prepare Orion Request",
+        "func": "msg.payload = {\n    \"actionType\": \"append\",\n    \"entities\": msg.payload\n};\n\nmsg.url = env.get(\"SC_ORION_SERVER\") + \"/v2/op/update?options=keyValues\"\n\n\nmsg.headers = {\n    ...msg.headers,\n    'Content-Type': 'application/json',\n    'Fiware-Service': 'soest_dataspace',\n    'Fiware-ServicePath': '/parking',\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 280,
+        "wires": [
+            [
+                "51b864a795be5505"
+            ]
+        ]
+    },
+    {
+        "id": "51b864a795be5505",
+        "type": "http request",
+        "z": "e9998b74752b7cbb",
+        "g": "9b4f58573cd05375",
+        "name": "POST Parking",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 1020,
+        "y": 100,
+        "wires": [
+            [
+                "d0aa83d87b6b742a"
+            ]
+        ]
+    },
+    {
+        "id": "dd1a6d264e8099c5",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "5df4382624e40369",
+        "name": "FTP Client - Upload XML",
+        "func": "const sftp = new ssh2SftpClient();\n\nasync function uploadFile() {\n    try {\n        await sftp.connect({\n            host: env.get(\"PARKING_HISTORY_FTP_HOST\"),\n            username: env.get(\"PARKING_HISTORY_FTP_USERNAME\"),\n            password: env.get(\"PARKING_HISTORY_FTP_PASSWORD\"),\n        });\n\n        const localFilePath = 'pls.xml';\n        const remoteFilePath = msg.filename;\n\n        await sftp.put(localFilePath, remoteFilePath);\n        \n        await deleteOldFiles();\n\n        sftp.end();\n\n        node.log('SFTP Upload Successful');\n        return msg;\n    } catch (err) {\n        node.error('SFTP Upload Failed: ' + err.message, msg);\n    }\n}\n\nasync function deleteOldFiles() {\n    try {\n        const remoteDirPath = '/';\n        const files = await sftp.list(remoteDirPath);\n\n        const oneWeekAgo = moment().subtract(7, 'days');\n\n        for (const file of files) {\n            const fileDate = moment(file.modifyTime);\n            if (fileDate.isBefore(oneWeekAgo)) {\n                await sftp.delete(`${remoteDirPath}/${file.name}`);\n                node.log(`Deleted old file: ${file.name}`);\n            }\n        }\n    } catch (err) {\n        node.error('Failed to delete old files: ' + err.message, msg);\n    }\n}\n\nuploadFile();",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "basicFtp",
+                "module": "basic-ftp"
+            },
+            {
+                "var": "ssh2SftpClient",
+                "module": "ssh2-sftp-client"
+            },
+            {
+                "var": "moment",
+                "module": "moment"
+            }
+        ],
+        "x": 1170,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7c7b6f553193bae8",
+        "type": "file",
+        "z": "e9998b74752b7cbb",
+        "g": "5df4382624e40369",
+        "name": "Save XML with Timestamp",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1040,
+        "y": 520,
+        "wires": [
+            [
+                "dd1a6d264e8099c5"
+            ]
+        ]
+    },
+    {
+        "id": "d5157dc62a85c099",
+        "type": "inject",
+        "z": "e9998b74752b7cbb",
+        "g": "cb1c52054ae20939",
+        "name": "Parking History",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 480,
+        "wires": [
+            [
+                "c3f3fc734b617e17"
+            ]
+        ]
+    },
+    {
+        "id": "84d7785ffbfaeaec",
+        "type": "file in",
+        "z": "e9998b74752b7cbb",
+        "g": "cb1c52054ae20939",
+        "name": "Read pls.xml",
+        "filename": "pls.xml",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 210,
+        "y": 640,
+        "wires": [
+            [
+                "287c783638942d23"
+            ]
+        ]
+    },
+    {
+        "id": "510c2efc0118fef5",
+        "type": "xml",
+        "z": "e9998b74752b7cbb",
+        "g": "cb1c52054ae20939",
+        "name": "Parse pls.xml",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 540,
+        "y": 480,
+        "wires": [
+            [
+                "d2d5cd00aaa2b84a"
+            ]
+        ]
+    },
+    {
+        "id": "d2d5cd00aaa2b84a",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "5df4382624e40369",
+        "name": "Get Timestamp and Save XML",
+        "func": "const berlinTimezone = 'Europe/Berlin';\nconst moment = momentTimezone;\n\nconst lastUpdatedAt = moment.tz(msg.payload['Daten']['Zeitstempel'][0], 'DD.MM.YYYY HH:mm:ss', berlinTimezone);\nconst formattedTimestamp = lastUpdatedAt.format('YYYY-MM-DDTHH-mm-ssZ');\n\nmsg.filename = `${formattedTimestamp}.xml`;\nmsg.payload = msg.originalPayload;\n\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "dateFns",
+                "module": "date-fns"
+            },
+            {
+                "var": "momentTimezone",
+                "module": "moment-timezone"
+            }
+        ],
+        "x": 850,
+        "y": 600,
+        "wires": [
+            [
+                "7c7b6f553193bae8"
+            ]
+        ]
+    },
+    {
+        "id": "287c783638942d23",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "cb1c52054ae20939",
+        "name": "Store Original Payload",
+        "func": "msg.originalPayload = msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 560,
+        "wires": [
+            [
+                "510c2efc0118fef5"
+            ]
+        ]
+    },
+    {
+        "id": "d0aa83d87b6b742a",
+        "type": "subflow:6a16a7a2a721f7cf",
+        "z": "e9998b74752b7cbb",
+        "g": "9b4f58573cd05375",
+        "name": "",
+        "x": 1140,
+        "y": 180,
+        "wires": [
+            [
+                "d97a13eac1776857"
+            ]
+        ]
+    },
+    {
+        "id": "c3f3fc734b617e17",
+        "type": "function",
+        "z": "e9998b74752b7cbb",
+        "g": "cb1c52054ae20939",
+        "name": "FTP Client - pls.xml",
+        "func": "const client = new basicFtp.Client();\nclient.ftp.verbose = true;\ntry {\n    await client.access({\n        host: env.get(\"FTP_CLIENT_URL\"),\n        user: env.get(\"FTP_CLIENT_USERNAME\"),\n        password: env.get(\"FTP_CLIENT_PASSWORD\"),\n        secure: false\n    });\n    await client.downloadTo(\"pls.xml\", \"pls.xml\");\n}\ncatch (err) {\n    console.log(err);\n}\nfinally {\n    client.close();\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "basicFtp",
+                "module": "basic-ftp"
+            }
+        ],
+        "x": 210,
+        "y": 560,
+        "wires": [
+            [
+                "84d7785ffbfaeaec"
+            ]
+        ]
+    },
+    {
+        "id": "d97a13eac1776857",
+        "type": "debug",
+        "z": "e9998b74752b7cbb",
+        "g": "9b4f58573cd05375",
+        "name": "Parking orion response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1230,
+        "y": 240,
+        "wires": []
+    }
+]

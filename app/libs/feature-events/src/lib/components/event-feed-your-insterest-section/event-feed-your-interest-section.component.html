@@ -1,0 +1,31 @@
+<ion-row *transloco="let t" class="flex-list-feed-items">
+  <div class="content-title">
+    {{ t('feature_events.dashboard.your-interests.title') }}
+  </div>
+  @for (feedItem of feedItemsInterests; track feedItem; let first = $first) {
+    <ion-col [size]="12" aria-atomic="true" aria-live="polite">
+      @if (feedItem.cardComponent) {
+        <ng-container
+          *ngComponentOutlet="
+            feedItem.cardComponent;
+            inputs: { feedItem: feedItem, routerLink: './' + feedItem.id }
+          " />
+      }
+    </ion-col>
+  }
+  @if (!contentLoadingComplete) {
+    <ng-container class="ion-justify-content-center flex-list-feed-items">
+      @for (_ of [].constructor(7); track $index; let i = $index) {
+        <ion-col [size]="12" aria-busy="true" aria-live="polite">
+          <lib-skeleton-feed-card></lib-skeleton-feed-card>
+        </ion-col>
+      }
+      <lib-new-content-text></lib-new-content-text>
+    </ng-container>
+  }
+</ion-row>
+@if (feedItemsInterests.length > 0 && moreContentAvailable && contentLoadingComplete) {
+  <ion-infinite-scroll (ionInfinite)="loadMoreFeedItems($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+}

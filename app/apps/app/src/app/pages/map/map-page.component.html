@@ -1,0 +1,114 @@
+<ion-content
+  [fullscreen]="true"
+  [ngClass]="{
+    'modal-open': isModalOpen,
+    'modal-expanded': isModalExpanded,
+    'modal-collapsed': !isModalExpanded,
+  }"
+  class="ion-no-padding"
+  scroll-y="false">
+  <div class="map-container">
+    <mgl-map
+      class="mgl-map"
+      [attributionControl]="false"
+      [style]="mapStyle"
+      [zoom]="[config.map.zoom]"
+      [center]="[config.map.center[0], config.map.center[1]]"
+      (mapLoad)="onMapLoad($event)"
+      (mapClick)="onMapClick($event)"
+      (moveEnd)="onMapMoveEnd()">
+      @if (controllerPosition === 'bottom-right') {
+        <mgl-control
+          [showUserLocation]="true"
+          [trackUserLocation]="true"
+          position="bottom-right"
+          mglGeolocate></mgl-control>
+        <mgl-control mglNavigation position="bottom-right"></mgl-control>
+      } @else if (controllerPosition === 'top-right') {
+        <mgl-control
+          [showUserLocation]="true"
+          [trackUserLocation]="true"
+          position="top-right"
+          mglGeolocate></mgl-control>
+        <mgl-control mglNavigation position="top-right"></mgl-control>
+      }
+
+      @if (mode === 'normal') {
+        @for (groupCategory of groupedCategories; track groupCategory.group.id) {
+          <mgl-geojson-source
+            [id]="idForGroup(groupCategory.group.id, 'src')"
+            [cluster]="true"
+            [clusterRadius]="90"
+            [clusterMinPoints]="3"
+            [data]="getGroupData(groupCategory.group.id)">
+          </mgl-geojson-source>
+
+          <mgl-layer
+            [id]="idForGroup(groupCategory.group.id, 'lyr')"
+            [source]="idForGroup(groupCategory.group.id, 'src')"
+            type="symbol"
+            [layout]="{
+              'icon-image': [
+                'step',
+                ['zoom'],
+                [
+                  'case',
+                  ['==', ['slice', ['get', 'iconKey'], 0, 7], 'simple_'],
+                  ['get', 'iconKey'],
+                  ['concat', 'simple_', ['get', 'iconKey']],
+                ],
+                16,
+                [
+                  'case',
+                  ['==', ['slice', ['get', 'iconKey'], 0, 7], 'simple_'],
+                  ['slice', ['get', 'iconKey'], 7],
+                  ['get', 'iconKey'],
+                ],
+              ],
+              'icon-size': 1,
+              'icon-allow-overlap': true,
+              'icon-ignore-placement': true,
+              'icon-anchor': 'bottom',
+            }"
+            (layerClick)="onPoiClick($event)">
+          </mgl-layer>
+
+          <mgl-layer
+            [id]="idForGroup(groupCategory.group.id, 'cl')"
+            [source]="idForGroup(groupCategory.group.id, 'src')"
+            type="symbol"
+            [filter]="['has', 'point_count']"
+            [layout]="{
+              'icon-image': getGroupClusterIconKey(groupCategory.group.id),
+              'icon-allow-overlap': true,
+              'icon-size': 0.6,
+            }"
+            (layerClick)="onClusterClick(groupCategory.group.id, $event)">
+          </mgl-layer>
+        }
+      } @else if (mode === 'special') {
+        @for (component of specialComponents$ | async; track $index) {
+          <ng-container *ngComponentOutlet="component"></ng-container>
+        }
+      }
+    </mgl-map>
+
+    @if (!isConnected) {
+      <ion-row class="error-card-content">
+        <ion-col *transloco="let t">
+          <lib-connectivity-error-handling-card
+            [show]="true"
+            [title]="
+              t('map.connectivity-error.title_dashboard')
+            "></lib-connectivity-error-handling-card>
+        </ion-col>
+      </ion-row>
+    }
+
+    @if (showCenterButton) {
+      <div class="center-card">
+        <app-center-info-card (buttonClick)="onCenterButtonClick()"></app-center-info-card>
+      </div>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,20 @@
+{
+  "name": "@sw-code/urbo-feature-news",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "app/libs/feature-news"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": "catalog:",
+    "@angular/core": "catalog:",
+    "@angular/router": "catalog:",
+    "@ionic/angular": "catalog:",
+    "@jsverse/transloco": "catalog:",
+    "@sw-code/urbo-core": "workspace:",
+    "@sw-code/urbo-ui": "workspace:",
+    "rxjs": "catalog:"
+  }
+}

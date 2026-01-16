@@ -1,0 +1,77 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('for_you.main_title')"
+  [settingsPageRoute]="'./settings'"
+  [showBackButton]="false"
+  [lastUpdated]="lastUpdated"
+  class="ion-page">
+  <lib-refresher (ionRefresh)="refreshView($event)"></lib-refresher>
+  <app-priority-section
+    [displayConnectivityError]="displayConnectivityError"
+    [hasFeedItems$]="hasFeedItems$"
+    [priorityFeedItems]="priorityFeedItems"></app-priority-section>
+
+  <div class="content-spacing-medium-medium flex-list-feed-section" id="mainDashboard">
+    <app-highlighted-section
+      [highlightedFeedItems]="highlightedFeedItems"
+      [loadingFeedItems]="loadingNewsFeedItems"></app-highlighted-section>
+
+    @if (!displayConnectivityError) {
+      <app-your-day-section
+        [activityFeedItems]="activityFeedItems"
+        [loadingFeedItems]="loadingNewsFeedItems"></app-your-day-section>
+    }
+
+    @for (section of customSections$ | async; track $index) {
+      <ng-container *ngComponentOutlet="section.component"></ng-container>
+    }
+
+    @if (!displayConnectivityError) {
+      @if ((isNewsEnabled$ | async) || (isEventsEnabled$ | async)) {
+        <app-feed-navigation-section
+          iconName="campaign"
+          [feedCategory]="feedCategory.today"
+          [feedItemsInitialData]="feedItemsTodayInitialData"
+          [feedItems]="feedItemsToday"
+          [loadingFeedItems]="loadingTodayFeedItems"
+          [moreFeedItemsAvailable]="moreFeedItemsTodayAvailable"
+          [titleKey]="t('for_you.today_title')"></app-feed-navigation-section>
+      }
+
+      @if (isNewsEnabled$ | async) {
+        <app-feed-navigation-section
+          iconName="news"
+          [feedCategory]="feedCategory.news"
+          [feedItemsInitialData]="feedItemsNewInitialData"
+          [feedItems]="feedItemsNews"
+          [loadingFeedItems]="loadingNewsFeedItems"
+          [moreFeedItemsAvailable]="moreFeedItemsNewsAvailable"
+          [titleKey]="t('for_you.news_title')"></app-feed-navigation-section>
+      }
+
+      @if (isEventsEnabled$ | async) {
+        <app-feed-navigation-section
+          iconName="event"
+          [feedCategory]="feedCategory.upcomingEvents"
+          [feedItemsInitialData]="feedItemsUpcomingEventsInitialData"
+          [feedItems]="feedItemsUpcomingEvents"
+          [loadingFeedItems]="loadingUpcomingEventsFeedItems"
+          [moreFeedItemsAvailable]="moreFeedItemsUpcomingEventsAvailable"
+          [titleKey]="t('for_you.upcoming_events_title')"></app-feed-navigation-section>
+      }
+
+      @if (feedItemsOlder && feedItemsOlder.length > 0) {
+        <app-feed-infinite-section
+          [feedItemsInitialData]="feedItemsNewInitialData"
+          [feedItems]="feedItemsOlder"
+          [loadingFeedItems]="loadingOlderFeedItems"
+          [moreFeedItemsAvailable]="moreFeedItemsNewsAvailable"
+          [titleKey]="t('for_you.older_title')"></app-feed-infinite-section>
+
+        <lib-infinite-scroll
+          [visible]="shouldShowOlderInfiniteScroll"
+          (loadMore)="loadMoreOlderFeedItems($event)"></lib-infinite-scroll>
+      }
+    }
+  </div>
+</lib-condensed-header-layout>

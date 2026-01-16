@@ -1,0 +1,186 @@
+{
+  "esg": {
+    "banner": {
+      "powered_by": "Powered by"
+    },
+    "dashboard": {
+      "need_more_info_header": "Need more? <br>Get the \"Abfall-App Kreis Soest!\"",
+      "esg_info_card_header": "The above information is provided by Entsorgungswirtschaft Soest GmbH (ESG). For a full range of functionality, also download the <b>free \"Abfall-App Kreis Soest\" from ESG.<b>",
+      "esg_info_card_app": "It helps you to separate waste correctly, it can keep track of multiple addresses and much more.",
+      "waste_app_header": "Abfall-App Kreis Soest",
+      "waste_ESG_header": "More on ESG-Soest.de"
+    }
+  },
+  "tabs": {
+    "for_you": {
+      "title": "For You"
+    },
+    "search": {
+      "title": "Search"
+    },
+    "map": {
+      "title": "Map"
+    },
+    "menu": {
+      "title": "Menu"
+    },
+    "main_navigation": "Main Navigation"
+  },
+  "settings": {
+    "permissions": {
+      "main_title": "Permissions",
+      "items": {
+        "permissions": {
+          "label": "Permissions"
+        },
+        "mobile_data": {
+          "label": "Mobile Data"
+        },
+        "location": {
+          "label": "Location"
+        },
+        "calendar": {
+          "label": "Calendar"
+        }
+      }
+    },
+    "notifications": {
+      "main_title": "Notifications"
+    },
+    "sections": {
+      "for_you_header": "Your overview",
+      "customizeContent": "Customize your Interests",
+      "aboutApp": "About the App"
+    }
+  },
+  "search": {
+    "last_search_result": "Previously…",
+    "no_result_title": "Sorry, I haven't found anything on this. \n \n \n",
+    "no_result_sub_title": "Maybe I didn't quite understand what you mean. Please try again with a different term.",
+    "all_result_title": "All {{count}} results in '{{moduleName}}'",
+    "main_title": "Search",
+    "placeholder": "Events, Forms, Locations, …",
+    "main_title_with_term_and_module": "{{moduleName}} for \"{{searchTerm}}\"",
+    "placeholder_searchbar": "Search the {{app_name}}",
+    "connectivity-error": {
+      "title_dashboard": "I can't access the search results."
+    },
+    "poi_results_title": "Points of interest"
+  },
+  "not_found": {
+    "notification_title": "This content does not seem to exist.\nThere is nothing we can do to fix this.\n\nDo you have the right link? Or can the search function help you instead?",
+    "go_to_app": "Go to app",
+    "title": "Nothing found",
+    "to_search": "To search"
+  },
+  "map": {
+    "location_permission_card": {
+      "title": "Search nearby",
+      "content": "I would like to use your current location once for this.",
+      "open": "Open"
+    },
+    "chips": {
+      "overview": "Overview",
+      "explore_soest": "Explore Soest",
+      "soest": "Soest",
+      "special": "Special"
+    },
+    "search": {
+      "results": "Search result: {{count}} hits"
+    },
+    "details": {
+      "share_content": "Check out the place „{{title}}”: {{url}}”"
+    },
+    "informations": "Informations",
+    "accesbility": "Accessibility",
+    "address": "Address",
+    "contact": "Contact",
+    "last_updated": "Last updated {{time}}",
+    "poi_details": {
+      "results": "“{{term}}” locations nearby",
+      "results_center": "“{{term}}” locations nearby your map viewpoint",
+      "results_no_distance": "“{{term}}” locations",
+      "distance": ", {{distance}} away"
+    },
+    "navigate": "Navigate",
+    "website": "Website",
+    "show": "Show",
+    "share": "Share",
+    "navigate_map": "To the map",
+    "connectivity-error": {
+      "title_dashboard": "The Map can't be displayed."
+    },
+    "category_filter": {
+      "title": "Filter by category",
+      "category_header": "Categories"
+    },
+    "center_card": {
+      "title": "You are no longer in the area of the map.",
+      "button_text": "Center map"
+    }
+  },
+  "for_you": {
+    "main_title": "For You",
+    "highlighted": "Pinned messages",
+    "your_day": "Your Day",
+    "news_title": "News",
+    "today_title": "Today in Soest",
+    "upcoming_events_title": "Events",
+    "older_title": "Recently Published",
+    "other_title": "Other",
+    "other_content": "I've shown you everything from your interests. Now I can only show you content that doesn't quite match your interests.",
+    "for_you_menu_title": "Your \"For you\"",
+    "preferences": "All Settings",
+    "menu_tell_me_topics": "Here you can set how and what information you see.",
+    "good_morning": "Good morning!",
+    "good_afternoon": "Good afternoon!",
+    "good_evening": "Good evening!",
+    "welcome_card_sub_header": "Here is the latest content from Soest and the surrounding area, just for you.",
+    "updated": "Updated {{time}}.",
+    "settings": "Settings",
+    "top_content": "Your Top Content",
+    "your_content": "Your Content",
+    "menu_search": "Search",
+    "menu_notifications": "Notifications",
+    "menu_permissions": "Permissions",
+    "menu_for_you": "\"For You\"",
+    "menu_discover_app": "Discover the App",
+    "menu_feedback": "Give Feedback",
+    "menu_help": "Help"
+  },
+  "menu": {
+    "main_title": "Your City",
+    "recent": "Latest",
+    "sub_title": "Here you will find all the information about Soest at a glance.",
+    "information": "Information",
+    "on_the_way": "Out and about in Soest",
+    "your_city": "Your city",
+    "help": "Help",
+    "legal": "Legal"
+  },
+  "show-more-button": {
+    "show-more": "Show more"
+  },
+  "errors": {
+    "unable_to_load": "Unable to load {{item}}. Please check your connection and try again."
+  },
+  "items": {
+    "categories": "categories",
+    "pois": "Points of Interest"
+  },
+  "later": "Later",
+  "activate": "Activate",
+  "start": "Start",
+  "permissions": {
+    "location": {
+      "header": "Permission Error",
+      "message": "An error occurred while requesting location permissions. Please try again or check if your device's GPS is turned on.",
+      "confirm": "OK"
+    }
+  },
+  "external_poll": {
+    "title": "Survey about SoestApp",
+    "description": "This survey is a feedback collection about the design of the SoestApp. The app is to be revised in terms of user experience and general usability, and your opinion helps us to improve the app.",
+    "button": "Take the survey"
+  }
+}

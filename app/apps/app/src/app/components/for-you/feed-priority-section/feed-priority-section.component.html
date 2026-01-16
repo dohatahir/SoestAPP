@@ -1,0 +1,24 @@
+<div class="flex-list-feed-items">
+  @if (displayConnectivityError) {
+    <lib-connectivity-error-handling-card
+      [show]="displayConnectivityError"></lib-connectivity-error-handling-card>
+  } @else {
+    <lib-went-wrong-error-handling-card
+      [hasFeedItems$]="hasFeedItems$"></lib-went-wrong-error-handling-card>
+    @if (priorityFeedItems) {
+      @for (priorityFeedItem of priorityFeedItems; track priorityFeedItem) {
+        <ion-col [size]="12" aria-live="polite" aria-atomic="true" class="flex-list-feed-items">
+          @if (priorityFeedItem.forYouComponent) {
+            <ng-container
+              *ngComponentOutlet="
+                priorityFeedItem.forYouComponent;
+                inputs: { feedItem: priorityFeedItem }
+              " />
+          }
+        </ion-col>
+      }
+    }
+    <lib-update-notifier></lib-update-notifier>
+    <lib-install-as-app-card></lib-install-as-app-card>
+  }
+</div>

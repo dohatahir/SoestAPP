@@ -1,0 +1,119 @@
+<ion-col *transloco="let t" class="parking-times" style="text-align: right">
+  @if (!parking.smart) {
+    <div class="parking-state-content-main hint-bold">
+      {{ t('feature_parking.dashboard.no_guidance_system') }}
+      <lib-general-icon
+        [name]="'cancel'"
+        [isFilled]="true"
+        [size]="iconFontSize.smallMedium"
+        [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+    </div>
+  } @else if (status === BadgeStatus.Closed) {
+    <div class="parking-state-content-on-error hint-bold">
+      {{
+        t('feature_parking.dashboard.closed', {
+          spots: parking.parkingCapacityRemaining,
+        })
+      }}
+      <lib-general-icon
+        [name]="'do_not_disturb_on'"
+        [isFilled]="true"
+        [size]="iconFontSize.smallMedium"
+        [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+    </div>
+  } @else if (status === BadgeStatus.HighCapacityAvailable) {
+    @if (willCloseSoon(parking.currentDayOpeningHours.to)) {
+      <div class="parking-state-content-main hint-bold">
+        {{
+          t('feature_parking.dashboard.closes_soon_free_spots', {
+            spots: parking.parkingCapacityRemaining,
+          })
+        }}
+        <lib-general-icon
+          [name]="'check'"
+          [isFilled]="true"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    } @else {
+      <div class="parking-state-content-main hint-bold">
+        {{
+          t('feature_parking.dashboard.high_capacity_spots', {
+            spots: parking.parkingCapacityRemaining,
+          })
+        }}
+        <lib-general-icon
+          [name]="'check'"
+          [isFilled]="true"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    }
+  } @else if (status === BadgeStatus.Disturbance && parking.smart) {
+    <div class="parking-state-content-main hint-bold">
+      {{ t('feature_parking.dashboard.spots_unknown') }}
+      <lib-general-icon
+        [name]="'error'"
+        [isFilled]="true"
+        [size]="iconFontSize.smallMedium"
+        [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+    </div>
+  } @else if (parking.parkingCapacityRemaining === 0) {
+    @if (willCloseSoon(parking.currentDayOpeningHours.to)) {
+      <div class="parking-state-content-on-error hint-bold">
+        {{ t('feature_parking.dashboard.spots_occupied_closes_soon') }}
+        <lib-general-icon
+          [name]="'do_not_disturb_on'"
+          [isFilled]="true"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    } @else {
+      <div class="parking-state-content-on-error hint-bold">
+        @if (parking.openAllDay) {
+          {{ t('feature_parking.dashboard.open_allday') }},
+          {{ t('feature_parking.dashboard.spots_occupied') }}
+        } @else {
+          {{
+            t('feature_parking.dashboard.spots_occupied_with_time', {
+              time: parking.currentDayOpeningHours.to | timeFormat,
+            })
+          }}
+        }
+        <lib-general-icon
+          [name]="'do_not_disturb_on'"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    }
+  } @else if (status === BadgeStatus.LowCapacity) {
+    @if (willCloseSoon(parking.currentDayOpeningHours.to)) {
+      <div class="parking-state-content-on-error hint-bold">
+        {{ t('feature_parking.dashboard.low_capacity_closes_soon') }}
+        <lib-general-icon
+          [name]="'do_not_disturb_on'"
+          [isFilled]="true"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    } @else {
+      <div class="parking-state-content-on-error hint-bold">
+        @if (parking.openAllDay) {
+          {{ t('feature_parking.dashboard.open_allday') }},
+          {{ t('feature_parking.dashboard.low_capacity') }}
+        } @else {
+          {{
+            t('feature_parking.dashboard.low_capacity_time', {
+              time: parking.currentDayOpeningHours.to | timeFormat,
+            })
+          }}
+        }
+        <lib-general-icon
+          [name]="'do_not_disturb_on'"
+          [isFilled]="true"
+          [size]="iconFontSize.smallMedium"
+          [type]="iconType.materialSymbolsOutlined"></lib-general-icon>
+      </div>
+    }
+  }
+</ion-col>

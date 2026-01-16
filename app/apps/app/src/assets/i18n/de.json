@@ -1,0 +1,186 @@
+{
+  "esg": {
+    "banner": {
+      "powered_by": "Powered by"
+    },
+    "dashboard": {
+      "need_more_info_header": "Du brauchst mehr? <br>Hole dir die Abfall App!",
+      "esg_info_card_header": "Die obigen Informationen werden von der Entsorgungswirtschaft Soest GmbH (ESG) bereitgestellt. Für einen vollen Funktionsumfang lade dir zusätzlich die <b>kostenlose Abfall App von der ESG.<b>",
+      "esg_info_card_app": "Sie hilft dir bei der Mülltrennung, kann mehrere Adressen im Überblick zu behalten, und noch viel mehr.",
+      "waste_app_header": "Abfall-App Kreis Soest",
+      "waste_ESG_header": "Mehr auf ESG-Soest.de"
+    }
+  },
+  "tabs": {
+    "for_you": {
+      "title": "Für Dich"
+    },
+    "search": {
+      "title": "Suche"
+    },
+    "map": {
+      "title": "Karte"
+    },
+    "menu": {
+      "title": "Menü"
+    },
+    "main_navigation": "Hauptnavigation"
+  },
+  "settings": {
+    "permissions": {
+      "main_title": "Berechtigungen",
+      "items": {
+        "permissions": {
+          "label": "Berechtigungen"
+        },
+        "mobile_data": {
+          "label": "Mobile Daten"
+        },
+        "location": {
+          "label": "Standort"
+        },
+        "calendar": {
+          "label": "Kalender"
+        }
+      }
+    },
+    "notifications": {
+      "main_title": "Benachrichtungen"
+    },
+    "sections": {
+      "for_you_header": "Deine Übersicht",
+      "customizeContent": "Deine Interessen",
+      "aboutApp": "Über die App"
+    }
+  },
+  "search": {
+    "last_search_result": "Zuvor…",
+    "no_result_title": "Tut mir leid, dazu habe ich nichts gefunden. \n \n \n",
+    "no_result_sub_title": "Vielleicht habe ich nicht genau verstanden, was du meinst. Bitte versuche es mit einem anderen Begriff noch einmal.",
+    "all_result_title": "Alle {{count}} Ergebnisse in '{{moduleName}}'",
+    "main_title": "Suche",
+    "placeholder": "Veranstaltungen, Anträge, Orte, …",
+    "main_title_with_term_and_module": "{{moduleName}} zu \"{{searchTerm}}\"",
+    "placeholder_searchbar": "Durchsuche die {{appName}}",
+    "connectivity-error": {
+      "title_dashboard": "Ich komme nicht an die Suchergebnisse."
+    },
+    "poi_results_title": "Orte"
+  },
+  "not_found": {
+    "notification_title": "Dieser Inhalt scheint nicht zu existiern.\nEs gibt nichts, was wir tun können, um das zu beheben.",
+    "go_to_app": "Weiter zur App",
+    "title": "Nichts gefunden",
+    "to_search": "Zur Suche"
+  },
+  "map": {
+    "location_permission_card": {
+      "title": "In der Nähe suchen",
+      "content": "Ich möchte dafür einmalig deinen aktuellen Standort nutzen.",
+      "open": "Öffnen"
+    },
+    "chips": {
+      "overview": "Übersicht",
+      "explore_soest": "Erkunde Soest",
+      "soest": "Soest",
+      "special": "Special"
+    },
+    "search": {
+      "results": "Suchergebnis: {{count}} Treffer"
+    },
+    "details": {
+      "share_content": "Schau dir den Ort an „{{title}}”: {{url}}"
+    },
+    "informations": "Informationen",
+    "accesbility": "Barrierefreiheit",
+    "address": "Adresse",
+    "contact": "Kontakt",
+    "last_updated": "Zuletzt aktualisiert {{time}}",
+    "navigate_map": "Zur Karte",
+    "poi_details": {
+      "results": "“{{term}}” Orte in der Nähe",
+      "results_center": "“{{term}}” Orte in der Nähe deiner Kartenansicht",
+      "results_no_distance": "“{{term}}” Orte",
+      "distance": ", {{distance}} entfernt"
+    },
+    "navigate": "Navigieren",
+    "website": "Webseite",
+    "show": "Anzeigen",
+    "share": "Teilen",
+    "connectivity-error": {
+      "title_dashboard": "Die Map kann nicht angezeigt werden."
+    },
+    "category_filter": {
+      "title": "Orte filtern",
+      "category_header": "Kategorien"
+    },
+    "center_card": {
+      "title": "Du befindest dich nicht mehr im Bereich der Karte.",
+      "button_text": "Karte zentrieren"
+    }
+  },
+  "for_you": {
+    "main_title": "Für Dich",
+    "highlighted": "Angepinnte Meldungen",
+    "your_day": "Heute im Mittelpunkt",
+    "news_title": "Neuigkeiten",
+    "today_title": "Heute in Soest",
+    "upcoming_events_title": "Veranstaltungen",
+    "older_title": "vor kurzem veröffentlicht",
+    "other_title": "Anderes",
+    "other_content": "Ich hab dir alles aus deinen Interessen gezeigt. Jetzt kann ich dir nur noch Inhalte zeigen, die nicht ganz deinen Interessen entsprechen.",
+    "for_you_menu_title": "Dein \"Für Dich\"",
+    "preferences": "Alle Einstellungen",
+    "menu_tell_me_topics": "Hier kannst du einstellen wie und welche Informationen du siehst.",
+    "good_morning": "Guten Morgen!",
+    "good_afternoon": "Guten Mittag!",
+    "good_evening": "Guten Abend!",
+    "welcome_card_sub_header": "Hier sind die aktuellsten Inhalte aus Soest und Umgebung, extra für dich.",
+    "updated": "Aktualisiert {{time}}.",
+    "settings": "Einstellungen",
+    "top_content": "Deine Top Inhalte",
+    "your_content": "Deine Inhalte",
+    "menu_search": "Suchen",
+    "menu_notifications": "Benachrichtigungen",
+    "menu_permissions": "Berechtigungen",
+    "menu_for_you": "\"Für Dich\"",
+    "menu_discover_app": "Entdecke die App",
+    "menu_feedback": "Feedback geben",
+    "menu_help": "Hilfe"
+  },
+  "menu": {
+    "main_title": "Deine Stadt",
+    "recent": "Aktuelles",
+    "sub_title": "Hier findest du alle Informationen aus Soest auf einen Blick.",
+    "information": "Informationen",
+    "on_the_way": "Unterwegs in Soest",
+    "your_city": "Deine Stadt",
+    "help": "Hilfe",
+    "legal": "Rechtliches"
+  },
+  "show-more-button": {
+    "show-more": "Mehr"
+  },
+  "errors": {
+    "unable_to_load": "{{item}} konnten nicht geladen werden. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "items": {
+    "categories": "Kategorien",
+    "pois": "Sehenswürdigkeiten"
+  },
+  "later": "Später",
+  "activate": "Aktivieren",
+  "start": "Starten",
+  "permissions": {
+    "location": {
+      "header": "Berechtigungsfehler",
+      "message": "Bei der Abfrage der Standortberechtigungen ist ein Fehler aufgetreten. Bitte versuche es erneut oder überprüfe, ob dein GPS aktiviert ist.",
+      "confirm": "OK"
+    }
+  },
+  "external_poll": {
+    "title": "Umfrage zur SoestApp",
+    "description": "Bei dieser Umfrage handelt es sich um eine Feedback-Erhebung zum Design der SoestApp. Die App soll hinsichtlich des Nutzererlebnisses und der generellen Bedienbarkeit (User Experience/UX) überarbeitet werden und Ihre Meinung hilft uns dabei, die App zu verbessern.",
+    "button": "An der Umfrage teilnehmen"
+  }
+}

@@ -1,0 +1,28 @@
+<button class="filter-button-container" (click)="toggleSelection.emit()">
+  <lib-general-icon
+    class="check-icon"
+    [size]="iconFontSize.smallMedium"
+    [type]="iconType.materialIconsOutlined"
+    [isFilled]="selected"
+    [name]="selected ? 'check_circle' : 'circle'"></lib-general-icon>
+
+  <div class="content-frame">
+    <div class="icon-frame">
+      @if (isBlobUrl(iconConfig.icon)) {
+        <span
+          class="category-icon svg-mask"
+          [ngStyle]="getMaskedSvgStyle(iconConfig.icon)"
+          aria-hidden="true">
+        </span>
+      } @else {
+        <lib-general-icon
+          class="category-icon"
+          [size]="iconFontSize.xLarge"
+          [type]="iconType.materialIconsOutlined"
+          [name]="iconConfig.icon"
+          [style.color]="'var(--category-icon-effective-color)'"></lib-general-icon>
+      }
+    </div>
+    <div class="text-frame">{{ title }}</div>
+  </div>
+</button>

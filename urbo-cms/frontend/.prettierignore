@@ -1,0 +1,16 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx/cache
+/.nx/workspace-data
+.angular
+libs/auth-api/src/lib/generated
+libs/search-api/src/lib/generated
+libs/queue-api/src/lib/generated
+libs/stele-api/src/lib/generated
+libs/stele-search-api/src/lib/generated
+libs/backend-api/src/lib/generated
+libs/file-api/src/lib/generated
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+kubernetes

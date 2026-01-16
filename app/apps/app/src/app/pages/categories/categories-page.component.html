@@ -1,0 +1,10 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('menu.main_title')"
+  [showBackButton]="false"
+  class="ion-page">
+  <div class="title">{{ t('menu.sub_title') }}</div>
+  <div class="content-spacing-medium-medium">
+    <lib-tile-grid [menuItemGroups]="menuItemGroups"></lib-tile-grid>
+  </div>
+</lib-condensed-header-layout>

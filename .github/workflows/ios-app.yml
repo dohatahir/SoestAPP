@@ -1,0 +1,183 @@
+name: URBO iOS Build and Deploy
+
+on:
+  push:
+    branches: [ main ]
+    tags-ignore: [ '**' ]
+    paths:
+      - 'app/**'
+      - '.github/workflows/ios-app.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'app/**'
+      - '.github/workflows/ios-app.yml'
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+
+    env:
+      APP_NAME: urbo-ios-app
+      WORKING_DIRECTORY: app
+      ARCHIVE_SCHEME: "App"
+      BUNDLE_ID: "de.urbo.soest.app"
+      FRONTEND_WORKING_DIRECTORY: app
+      IOS_WORKING_DIRECTORY: app/apps/app/ios
+      APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+      APPLE_PROFILE_BASE64: ${{ secrets.APPLE_PROFILE_BASE64 }}
+      APPSTORE_API_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+      APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+      LANG: en_US.UTF-8
+      LANGUAGE: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install GitVersion
+        uses: gittools/actions/gitversion/setup@v3.1.1
+        with:
+          versionSpec: '6.0.0'
+
+      - name: Execute GitVersion
+        uses: GitTools/actions/gitversion/execute@v3.0.0
+        id: gitversion
+        with:
+          useConfigFile: true
+
+      - name: Setup
+        uses: ./.github/actions/step-setup
+
+      - name: Replace appVersion in about.json
+        uses: tnikFi/json-file-transform@v1
+        with:
+          files: '${{ env.WORKING_DIRECTORY }}/libs/core/src/lib/assets/config/dynamic/about.json'
+          key-value-pairs: |
+            appVersion=${{ steps.gitversion.outputs.InformationalVersion }}
+
+      - name: Install Dependencies & Build App
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm nx build app --prod
+          pnpm run sync:ios
+        working-directory: ${{ env.WORKING_DIRECTORY }}
+
+      - name: Install Apple Certificate
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "$APPLE_CERTIFICATE_BASE64" | base64 --decode > certificate.p12
+          security create-keychain -p "" build.keychain
+          security import certificate.p12 -k build.keychain -P "" -A -t cert -f pkcs12
+          security list-keychains -s build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "" build.keychain
+          security set-key-partition-list -S apple-tool:,apple:,codesign -s -k "" build.keychain
+          rm certificate.p12
+        env:
+          APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          working-directory: ${{ env.IOS_WORKING_DIRECTORY }}
+
+      - name: Install Provisioning Profile
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "$APPLE_PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/soestapp.mobileprovision
+        env:
+          APPLE_PROFILE_BASE64: ${{ secrets.APPLE_PROFILE_BASE64 }}
+          working-directory: ${{ env.IOS_WORKING_DIRECTORY }}
+
+      - name: Bump Build Version
+        if: github.ref == 'refs/heads/main'
+        run: |
+          VERSION="${{ steps.gitversion.outputs.major }}.${{ steps.gitversion.outputs.minor }}.${{ steps.gitversion.outputs.patch }}-${{ steps.gitversion.outputs.commitsSinceVersionSource }}"
+          NUMERIC_VERSION=$(echo "$VERSION" | grep -o -E "[0-9]+$")
+          xcrun agvtool new-version -all "$NUMERIC_VERSION"
+        working-directory: ${{ env.IOS_WORKING_DIRECTORY }}/App
+
+      - name: Create exportOptions.plist
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p app/apps/app/ios/App
+          cat <<EOF > $GITHUB_WORKSPACE/app/apps/app/ios/App/exportOptions.plist
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store</string>
+            <key>teamID</key>
+            <string>8WSK5R7KW7</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>de.soest.urbo.app</key>
+              <string>SoestApp</string>
+            </dict>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <true/>
+            <key>associatedDomains</key>
+            <array>
+              <string>applinks:soestapp.de</string>
+            </array>
+          </dict>
+          </plist>
+          EOF
+
+      - name: Install CocoaPods dependencies
+        if: github.ref == 'refs/heads/main'
+        working-directory: ${{ env.IOS_WORKING_DIRECTORY }}/app
+        run: |
+          pod install
+
+      - name: Archive iOS Project
+        if: github.ref == 'refs/heads/main'
+        working-directory: ${{ env.IOS_WORKING_DIRECTORY }}/app
+        run: |
+          xcodebuild -workspace App.xcworkspace \
+          -scheme App \
+          -configuration Release \
+          -sdk iphoneos \
+          -archivePath $PWD/build/App.xcarchive \
+          archive \
+          CODE_SIGN_IDENTITY="Apple Distribution" \
+          PROVISIONING_PROFILE_SPECIFIER="b03f8f66-9bf2-4fd0-84f7-f00fff88bfe6" \
+          DEVELOPMENT_TEAM="8WSK5R7KW7" \
+          CODE_SIGN_STYLE=Manual
+
+      - name: Export Archive
+        if: github.ref == 'refs/heads/main'
+        working-directory: ${{ env.IOS_WORKING_DIRECTORY }}/app
+        run: |
+          xcodebuild -exportArchive \
+          -archivePath build/App.xcarchive \
+          -exportOptionsPlist $GITHUB_WORKSPACE/app/apps/app/ios/App/exportOptions.plist \
+          -exportPath build
+
+      - name: Upload to TestFlight
+        if: github.ref == 'refs/heads/main'
+        uses: apple-actions/upload-testflight-build@v1
+        with:
+          app-path: '${{ env.IOS_WORKING_DIRECTORY }}/App/build/App.ipa'
+          issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}

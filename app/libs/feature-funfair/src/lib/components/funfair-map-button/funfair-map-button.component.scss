@@ -1,0 +1,52 @@
+.change-mode-button {
+  display: flex;
+  width: 8.625rem;
+  height: 5.0625rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  border-radius: var(--card-corner-radius, 1.25rem);
+  border: 2px solid var(--Tabbar-Highlight-Fill, #be0000);
+  padding: 0;
+  overflow: hidden;
+
+  box-shadow:
+    0 2px 2px 0 rgba(0, 0, 0, 0.05),
+    0 4px 6px 0 rgba(16, 25, 32, 0.05),
+    0 8px 32px 0 rgba(18, 66, 92, 0.1);
+
+  background: url('/assets/feature-funfair/images/kirmes_preview.png') center center / cover
+    no-repeat;
+
+  .button-state {
+    display: flex;
+    height: 1.8125rem;
+    padding: var(--spacing-small, 0.3125rem) var(--spacing-minor-min, 0.625rem) 0.5rem
+      var(--spacing-small, 0.3125rem);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+    align-self: stretch;
+    background: rgba(178, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+
+    .button-state-text {
+      display: flex;
+      min-height: 1.8125rem;
+      align-items: center;
+
+      color: #fff;
+
+      font-family: var(--Map-Font);
+      font-size: 1.0625rem;
+      font-style: normal;
+      font-weight: 453;
+      line-height: 140%;
+      letter-spacing: 0.01381rem;
+    }
+  }
+}

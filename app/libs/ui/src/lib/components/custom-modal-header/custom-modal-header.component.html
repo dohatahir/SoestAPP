@@ -1,0 +1,73 @@
+<div
+  class="custom-modal-header"
+  *transloco="let t"
+  [ngClass]="[
+    backgroundColor,
+    filterPage ? 'is-filter' : '',
+    showBackButton ? 'has-back-button' : 'no-back-button',
+  ]"
+  [class.is-filter]="filterPage"
+  data-testid="modal-header">
+  @if (showBackButton) {
+    <lib-custom-horizontal-button
+      (click)="onBackNavigationClick()"
+      [attr.aria-label]="t('ui.custom-modal-header.discover')"
+      [buttonType]="customButtonType.button"
+      [startIcon]="'chevron_left'"
+      [title]="t('ui.custom-modal-header.discover')"
+      [noPadding]="false"
+      class="back-button"
+      colorScheme="strong">
+    </lib-custom-horizontal-button>
+  } @else if (filterPage) {
+    @if (focusSearchOnInit) {
+      <ion-searchbar
+        #searchbar
+        mode="md"
+        type="search"
+        enterkeyhint="search"
+        inputmode="search"
+        (ionInput)="onSearchInput($event)"
+        (ionClear)="onSearchCleared()"
+        [value]="searchTerm"
+        [placeholder]="t('ui.custom-modal-header.placeholder_search')"
+        [attr.data-cy]="'searchbar'">
+      </ion-searchbar>
+      @if (searchValue() === '') {
+        <button class="hack-close" (click)="closeSearchbar()">
+          <lib-general-icon name="close"></lib-general-icon>
+        </button>
+      }
+    } @else {
+      <button
+        (click)="openSearchbar()"
+        libOnDrag
+        (dragStart)="disableSearch()"
+        (dragEnd)="enableSearchDelayed($event)">
+        <ion-searchbar
+          mode="md"
+          style="pointer-events: none"
+          [value]="searchTerm"
+          [placeholder]="t('ui.custom-modal-header.placeholder_search')"></ion-searchbar>
+      </button>
+    }
+  } @else {
+    <div class="custom-modal-title" role="heading" aria-level="1" data-testid="modal-title">
+      <span>{{ title }}</span>
+    </div>
+  }
+
+  <lib-rounded-icon-button
+    class="close-button"
+    (click)="changeBreakpoint()"
+    [attr.aria-label]="
+      modalBreakpointService.isOpen()
+        ? t('ui.custom-modal-header.expand')
+        : t('ui.custom-modal-header.collapse')
+    "
+    [buttonType]="customButtonType.button"
+    [colorScheme]="customButtonColorScheme.strong"
+    [startIcon]="!modalBreakpointService.isOpen() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'"
+    data-testid="horizontal-button">
+  </lib-rounded-icon-button>
+</div>

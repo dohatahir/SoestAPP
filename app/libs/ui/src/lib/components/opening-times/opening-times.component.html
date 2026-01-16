@@ -1,0 +1,248 @@
+<div class="opening-times" *transloco="let t">
+  @if (!openAllWeek) {
+    <div class="regular-opening-times">
+      @for (dayInfo of openingTimesWithSpecials; track $index) {
+        <div
+          class="opening-times-col"
+          [ngClass]="{
+            'highlighted-opening-times': dayInfo.day === getCurrentDayOfWeek(),
+            'opening-times-col-special': dayInfo.special,
+          }">
+          <div class="special-opening-times-row">
+            <div
+              class="secondary-foreground-text"
+              [ngClass]="{
+                'changed-regular-opening-time-highlighted':
+                  !dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                'changed-regular-opening-time-highlighted-with-special':
+                  dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                'changed-regular-opening-time-non-highlighted day-regular':
+                  dayInfo.special && dayInfo.day !== getCurrentDayOfWeek(),
+              }">
+              {{ t('ui.opening-times.' + dayInfo.day.toLowerCase()) }}
+            </div>
+            <div class="secondary-foreground-text">
+              @if (isValidHours(dayInfo.regularHours)) {
+                @if (dayInfo.special) {
+                  <del
+                    [ngClass]="{
+                      'highlighted-foreground-text':
+                        dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                    }">
+                    @if (
+                      dayInfo.regularHours.from === '00:00:00' &&
+                      dayInfo.regularHours.to === '23:59:00'
+                    ) {
+                      {{ t('ui.opening-times.all_day') }}
+                    } @else {
+                      {{ dayInfo.regularHours.from | timeFormat }} –
+                      @if (dayInfo.regularHours.to !== '23:59:00') {
+                        {{
+                          t('ui.opening-times.to_time', {
+                            time: dayInfo.regularHours.to | timeFormat,
+                          })
+                        }}
+                      } @else {
+                        {{ dayInfo.regularHours.to | timeFormat }}
+                      }
+                    }
+                  </del>
+                } @else {
+                  @if (
+                    dayInfo.regularHours.from === '00:00:00' &&
+                    dayInfo.regularHours.to === '23:59:00'
+                  ) {
+                    <span
+                      [ngClass]="{
+                        'changed-regular-opening-time-highlighted':
+                          !dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                      }"
+                      >{{ t('ui.opening-times.all_day') }}</span
+                    >
+                  } @else {
+                    <div
+                      [ngClass]="{
+                        'changed-regular-opening-time-highlighted':
+                          !dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                      }">
+                      {{ dayInfo.regularHours.from | timeFormat }} –
+                      @if (dayInfo.regularHours.to !== '23:59:00') {
+                        {{
+                          t('ui.opening-times.to_time', {
+                            time: dayInfo.regularHours.to | timeFormat,
+                          })
+                        }}
+                      } @else {
+                        {{ dayInfo.regularHours.to | timeFormat }}
+                      }
+                    </div>
+                  }
+                }
+              } @else {
+                @if (dayInfo.special) {
+                  <del
+                    [ngClass]="{
+                      'highlighted-foreground-text':
+                        dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                    }">
+                    {{ t('ui.opening-times.closed') }}
+                  </del>
+                } @else {
+                  {{ t('ui.opening-times.closed') }}
+                }
+              }
+            </div>
+          </div>
+
+          @if (dayInfo.special) {
+            <div class="special-opening-times-row">
+              <div class="secondary-foreground-text">
+                <span
+                  [ngClass]="{
+                    'changed-regular-opening-time-highlighted-with-special':
+                      dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                    'changed-regular-opening-time-non-highlighted day-description':
+                      dayInfo.special && dayInfo.day !== getCurrentDayOfWeek(),
+                  }">
+                  {{
+                    t('ui.opening-times.at', {
+                      date: formatDateWithoutYear(dayInfo.date),
+                    })
+                  }}
+                </span>
+                <span class="changed-regular-opening-time-non-highlighted day-description">
+                  {{ getSpecialDescription(dayInfo.special.descriptions) }}
+                </span>
+              </div>
+              <div
+                class="time"
+                [ngClass]="{
+                  'changed-regular-opening-time-highlighted-with-special':
+                    dayInfo.special && dayInfo.day === getCurrentDayOfWeek(),
+                  'changed-regular-opening-time-non-highlighted day-regular':
+                    dayInfo.special && dayInfo.day !== getCurrentDayOfWeek(),
+                }">
+                @if (dayInfo.special.from === '00:00:00' && dayInfo.special.to === '23:59:00') {
+                  {{ t('ui.opening-times.all_day') }}
+                } @else {
+                  @if (isValidHours(dayInfo.special)) {
+                    {{ dayInfo.special.from | timeFormat }} –
+                    @if (dayInfo.special.to !== '23:59:00') {
+                      {{
+                        t('ui.opening-times.to_time', {
+                          time: dayInfo.special.to | timeFormat,
+                        })
+                      }}
+                    } @else {
+                      {{ dayInfo.special.to | timeFormat }}
+                    }
+                  } @else {
+                    {{ t('ui.opening-times.closed') }}
+                  }
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+      <!-- end @for dayInfo -->
+    </div>
+  } @else {
+    <div class="closed-block">
+      <div class="text">{{ t('ui.opening-times.opened_all_day') }}</div>
+    </div>
+  }
+  @if (futureSpecialOpeningTimes.length > 0) {
+    <div class="special-opening-times">
+      <div class="header">
+        {{ t('ui.opening-times.next_special_opening_times') }}
+      </div>
+      @for (
+        special of futureSpecialOpeningTimes
+          | slice: 0 : (showAllSpecialTimes ? futureSpecialOpeningTimes.length : 2);
+        track $index
+      ) {
+        <div class="opening-times-col">
+          <div class="special-opening-times-row">
+            <div class="main-foreground-text">
+              {{ special.date | date: 'dd.MM.yyyy' }}
+            </div>
+            <div class="time">
+              @if (
+                getRegularHoursForDate(special.date).from && getRegularHoursForDate(special.date).to
+              ) {
+                <del class="main-foreground-text">
+                  @if (
+                    getRegularHoursForDate(special.date).from === '00:00:00' &&
+                    getRegularHoursForDate(special.date).to === '23:59:00'
+                  ) {
+                    {{ t('ui.opening-times.all_day') }}
+                  } @else {
+                    {{ getRegularHoursForDate(special.date).from | timeFormat }}
+                    –
+                    @if (getRegularHoursForDate(special.date).to !== '23:59:00') {
+                      {{
+                        t('ui.opening-times.to_time', {
+                          time: getRegularHoursForDate(special.date).to | timeFormat,
+                        })
+                      }}
+                    } @else {
+                      {{ getRegularHoursForDate(special.date).to | timeFormat }}
+                    }
+                  }
+                </del>
+              } @else {
+                <del class="main-foreground-text">{{ t('ui.opening-times.closed') }}</del>
+              }
+            </div>
+          </div>
+
+          <div class="special-opening-times-row">
+            <div class="description">
+              {{ getSpecialDescription(special.descriptions) }}
+            </div>
+            <div class="main-foreground-text">
+              @if (special.from === '00:00:00' && special.to === '23:59:00') {
+                {{ t('ui.opening-times.all_day') }}
+              } @else {
+                @if (isValidHours(special)) {
+                  {{ special.from | timeFormat }} –
+                  @if (special.to !== '23:59:00') {
+                    {{
+                      t('ui.opening-times.to_time', {
+                        time: special.to | timeFormat,
+                      })
+                    }}
+                  } @else {
+                    {{ special.to | timeFormat }}
+                  }
+                } @else {
+                  {{ t('ui.opening-times.closed') }}
+                }
+              }
+            </div>
+          </div>
+        </div>
+      }
+      @if (!showAllSpecialTimes && futureSpecialOpeningTimes.length > 2) {
+        <div class="special-opening-button-wrapper">
+          <lib-custom-horizontal-button
+            (buttonClick)="showAllSpecialTimes = true"
+            [buttonType]="customButtonType.button"
+            [colorScheme]="customButtonColorScheme.strong"
+            [title]="t('ui.opening-times.show_more')"></lib-custom-horizontal-button>
+        </div>
+      }
+
+      @if (showAllSpecialTimes && futureSpecialOpeningTimes.length > 2) {
+        <div class="special-opening-button-wrapper">
+          <lib-custom-horizontal-button
+            (buttonClick)="showAllSpecialTimes = false"
+            [buttonType]="customButtonType.button"
+            [colorScheme]="customButtonColorScheme.strong"
+            [title]="t('ui.opening-times.show_less')"></lib-custom-horizontal-button>
+        </div>
+      }
+    </div>
+  }
+</div>

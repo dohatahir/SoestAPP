@@ -1,0 +1,154 @@
+openapi: 3.0.3
+info:
+  title: Notification Subscription API
+  description: API for managing notification subscribers
+  version: 1.0.0
+
+paths:
+  /v1/notification-opt-outs:
+    post:
+      summary: Create a notification opt-out
+      description: Opts out a user from receiving a specific type of notification
+      operationId: createOptOut
+      tags:
+        - Notification Opt-Outs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationOptOutRequestDto'
+      responses:
+        '201':
+          description: Notification opt-out created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationOptOutResponseDto'
+        default:
+          $ref: '#/components/responses/ProblemDetailResponse'
+    get:
+      summary: Get notification opt-outs
+      description: Retrieves notification opt-outs with optional filtering by user IDs
+      operationId: getUserOptOuts
+      tags:
+        - Notification Opt-Outs
+      parameters:
+        - name: filterUserIds
+          in: query
+          description: List of user IDs to filter by
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+      responses:
+        '200':
+          description: List of notification opt-outs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationOptOutResponseDto'
+        default:
+          $ref: '#/components/responses/ProblemDetailResponse'
+
+  /v1/notification-opt-outs/{id}:
+    delete:
+      summary: Delete a notification opt-out
+      description: Deletes a notification opt-out by its ID
+      operationId: deleteOptOut
+      tags:
+        - Notification Opt-Outs
+      parameters:
+        - name: id
+          in: path
+          description: ID of the notification opt-out to delete
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Notification opt-out deleted successfully
+        default:
+          $ref: '#/components/responses/ProblemDetailResponse'
+
+components:
+  responses:
+    ProblemDetailResponse:
+      description: "Error"
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+  schemas:
+    NotificationOptOutRequestDto:
+      type: object
+      required:
+        - userId
+        - notificationType
+      properties:
+        userId:
+          type: string
+          format: uuid
+          description: ID of the user to opt out
+        notificationType:
+          $ref: '#/components/schemas/NotificationType'
+          description: Type of notification to opt out from
+
+    NotificationOptOutResponseDto:
+      type: object
+      required:
+        - id
+        - userId
+        - notificationType
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: ID of the notification opt-out
+        userId:
+          type: string
+          format: uuid
+          description: ID of the opted-out user
+        notificationType:
+          $ref: '#/components/schemas/NotificationType'
+          description: Type of notification opted out from
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the opt-out was created
+
+    NotificationType:
+      type: string
+      enum:
+        - ACCESSIBILITY_FEEDBACK
+      description: Types of notifications that can be sent
+
+    ProblemDetail:
+      type: object
+      properties:
+        title:
+          type: string
+        invalidParams:
+          type: array
+          items:
+            type: object
+            properties:
+              cause:
+                type: string
+              attribute:
+                type: string
+          nullable: true
+        type:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string

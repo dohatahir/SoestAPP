@@ -1,0 +1,48 @@
+<ion-card *transloco="let t" class="default-card subtle-elevation">
+  <a>
+    <ion-grid>
+      <ion-row class="header">
+        <ion-card-title
+          [ngClass]="{
+            'ion-card-title-adjusted': useAdjustedHeaderTopClasses,
+          }">
+          {{ recyclingPoi.poi.name }}
+        </ion-card-title>
+
+        @if (recyclingPoi.distance) {
+          <ion-card-subtitle
+            [ngClass]="{
+              'ion-card-subtitle-adjusted': useAdjustedHeaderTopClasses,
+            }">
+            {{
+              t(recyclingPoi.distance | unitTranslation, {
+                value: recyclingPoi.distance | distanceFormat,
+              })
+            }}
+          </ion-card-subtitle>
+        }
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="recycling-details">
+          <div class="recycling-info">
+            <span class="recycling-display-name">
+              {{ recyclingPoi.poi.location.street }}
+            </span>
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="recycling-row-actions">
+        <ion-col class="recycling-actions">
+          <lib-custom-selectable-icon-text-button
+            (selectedChange)="openNavigation($event)"
+            [applySelectionStyle]="true"
+            [selected]="false"
+            [text]="t('feature_parking.dashboard.navigate')"
+            icon="directions"></lib-custom-selectable-icon-text-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </a>
+</ion-card>

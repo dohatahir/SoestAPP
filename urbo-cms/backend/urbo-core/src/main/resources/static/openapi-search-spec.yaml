@@ -1,0 +1,364 @@
+openapi: 3.0.3
+info:
+  title: OpenAPI definition
+  version: v1.0.0
+servers:
+  - url: 'http://localhost:7700'
+    description: meilisearch url
+
+paths:
+
+  '/indexes/waste-collection-locations/search':
+    post:
+      security:
+        - BearerAuth: [ ]
+      tags:
+        - Waste collections
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/WasteLocationDto'
+  '/indexes/grouped-feed-events/search':
+    post:
+      tags:
+        - Grouped feed events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/EventFeedDto'
+
+  '/indexes/news/search':
+    post:
+      tags:
+        - News
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/NewsDto'
+
+  '/indexes/pois/search':
+    post:
+      tags:
+        - Pois
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/PoiDto'
+
+  '/indexes/citizen-services/search':
+    post:
+      tags:
+        - CitizenServices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CitizenServiceDto'
+
+  '/indexes/feed/search':
+    post:
+      tags:
+        - Feed
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequestDto'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SearchResponseDto'
+                  - type: object
+                    properties:
+                      hits:
+                        type: array
+                        items:
+                          oneOf:
+                            - $ref: '#/components/schemas/EventFeed'
+                            - $ref: '#/components/schemas/NewsFeed'
+
+components:
+  schemas:
+    NewsDto:
+      $ref: './openapi-spec.yaml/#/components/schemas/NewsResponseDto'
+    EventFeedDto:
+      type: object
+      required:
+        - id
+        - eventOccurrenceId
+        - title
+        - startAt
+        - startAtUnix
+        - endAt
+        - endAtUnix
+        - dateCreated
+        - location
+        - status
+        - categoryIds
+        - apiSource
+      properties:
+        id:
+          type: string
+          format: uuid
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        eventOccurrenceId:
+          type: string
+          format: uuid
+        title:
+          type: string
+        status:
+          $ref: './openapi-spec.yaml/#/components/schemas/EventStatus'
+        startAt:
+          type: string
+          format: date-time
+        startAtUnix:
+          type: integer
+        endAtUnix:
+          type: integer
+        endAt:
+          type: string
+          format: date-time
+        dateCreated:
+          type: string
+          format: date-time
+        image:
+          $ref: './openapi-spec.yaml/#/components/schemas/ImageDto'
+        location:
+          $ref: './openapi-spec.yaml/#/components/schemas/EventLocationDto'
+        subTitle:
+          type: string
+        description:
+          type: string
+        offer:
+          $ref: './openapi-spec.yaml/#/components/schemas/EventOfferResponseDto'
+        apiSource:
+          type: string
+
+    WasteLocationDto:
+      $ref: './openapi-spec.yaml/#/components/schemas/WasteResponseDto'
+    PoiDto:
+      $ref: './openapi-spec.yaml/#/components/schemas/PoiResponseDto'
+    CitizenServiceDto:
+      $ref: './openapi-spec.yaml/#/components/schemas/CitizenServiceResponseDto'
+    EventFeed:
+      type: object
+      required:
+        - id
+        - categoryIds
+        - source
+        - type
+        - title
+        - publishedDate
+        - startAt
+        - startAtUnix
+        - eventOccurrenceId
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        startAtUnix:
+          type: integer
+        description:
+          nullable: true
+          type: string
+        source:
+          type: string
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        type:
+          type: string
+          enum:
+            - EVENTS
+        title:
+          type: string
+        status:
+          $ref: './openapi-spec.yaml/#/components/schemas/EventStatus'
+        publishedDate:
+          type: string
+          format: date-time
+        startAt:
+          type: string
+          format: date-time
+        eventOccurrenceId:
+          type: string
+          format: uuid
+        image:
+          $ref: './openapi-spec.yaml/#/components/schemas/ImageDto'
+        offer:
+          $ref: './openapi-spec.yaml/#/components/schemas/EventOfferResponseDto'
+
+    NewsFeed:
+      type: object
+      required:
+        - id
+        - categoryIds
+        - source
+        - type
+        - title
+        - publishedDate
+        - publishedDateUnix
+        - description
+      properties:
+        id:
+          type: string
+          format: uuid
+        publishedDateUnix:
+          type: integer
+        description:
+          nullable: true
+          type: string
+        categoryIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        source:
+          type: string
+        type:
+          type: string
+          enum:
+            - NEWS
+        title:
+          type: string
+        publishedDate:
+          type: string
+          format: date-time
+        image:
+          $ref: './openapi-spec.yaml/#/components/schemas/ImageDto'
+
+    SearchResponseDto:
+      type: object
+      properties:
+        query:
+          type: string
+        hitsPerPage:
+          type: number
+        page:
+          type: number
+        totalPages:
+          type: number
+        totalHits:
+          type: number
+
+    SearchRequestDto:
+      type: object
+      properties:
+        q:
+          type: string
+          description: "Search keyword"
+        hitsPerPage:
+          type: number
+        page:
+          type: number
+          description: "Page number, one-based"
+        matchingStrategy:
+          type: "string"
+          enum:
+            - all
+            - last
+        filter:
+          type: string
+        sort:
+          type: array
+          items:
+            type: string
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+security:
+  - BearerAuth: [ ]

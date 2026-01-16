@@ -1,0 +1,123 @@
+.custom-button {
+  padding: var(--card-text-padding-vertical, 0.625rem)
+    var(--card-text-padding-horizontal, 0.9375rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: inherit;
+  background: inherit;
+  pointer-events: auto;
+  flex-wrap: wrap;
+  width: 2.4375rem;
+  height: 2.4375rem;
+  border-radius: 50%;
+
+  min-width: 0;
+  padding: 0;
+}
+
+.iconStart {
+  color: inherit;
+}
+
+.custom-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  filter: brightness(0);
+  margin-right: 0.1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-icon {
+    filter: brightness(0) invert(1);
+  }
+}
+
+.iconEnd,
+.iconStart {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.start-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.button-strong {
+  background: var(--layer4, #000);
+  color: var(--Main-Foreground);
+}
+
+.button-hint {
+  background: var(--Hint-Foreground, rgba(0, 0, 0, 0.05));
+  color: var(--Main-Foreground);
+}
+
+.button-hint-secondary {
+  background: var(--Hint-Background, #b3e8ff);
+  color: var(--Hint-Background-2, #1e4f5a);
+}
+
+.button-outlined {
+  background: var(--layer3, #3d4e4b);
+  color: var(--Main-Foreground);
+}
+
+.button-transparent {
+  background: transparent;
+  color: var(--Main-Foreground);
+}
+
+.button-info {
+  background: var(--color-hint);
+  color: var(--Main-Foreground);
+}
+
+.button-highlight {
+  background: var(--Color-Button-Highlight-Normal);
+  color: #ffffff;
+}
+
+.button-accent-red {
+  background: var(--color-accent-red);
+  color: #ffffff;
+}
+
+.button-hint-border {
+  border: 2px solid var(--Hint-Foreground, rgba(0, 0, 0, 0.05));
+}
+
+.button-transparent-border {
+  border: none;
+}
+
+.icon-color-default {
+  color: inherit;
+}
+
+.icon-color-red {
+  color: var(--color-accent-red);
+}
+
+.icon-color-orange {
+  color: var(--color-accent-orange);
+}
+
+.icon-color-green {
+  color: var(--color-accent-green);
+}
+
+.icon-color-main {
+  color: var(--Main-Foreground);
+}

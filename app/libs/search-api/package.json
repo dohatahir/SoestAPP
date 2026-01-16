@@ -1,0 +1,11 @@
+{
+  "name": "@sw-code/urbo-search-api",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sw-code/urbo.git",
+    "directory": "app/libs/search-api"
+  },
+  "sideEffects": false,
+  "peerDependencies": {}
+}

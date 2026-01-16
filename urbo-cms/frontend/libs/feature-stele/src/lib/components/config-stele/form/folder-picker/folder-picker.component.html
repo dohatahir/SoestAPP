@@ -1,0 +1,62 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '800px', maxWidth: '95vw' }"
+  [dismissableMask]="true"
+  (onHide)="close()"
+  header="Ordner auswählen">
+  <div class="flex flex-col gap-3">
+    @if (availableFolders.length === 0) {
+      <div class="p-4 border rounded-md">
+        <div class="font-medium mb-1">Keine Ordner vorhanden</div>
+        <div class="text-sm text-gray-600 mb-3">
+          Es wurden noch keine Ordner im Slides-Modul angelegt.
+        </div>
+        <button
+          pButton
+          pRipple
+          type="button"
+          (click)="router.navigate(['stele/slides/folders'])"
+          class="p-button-sm">
+          Zum Slides-Modul
+        </button>
+      </div>
+    }
+
+    @if (availableFolders.length > 0) {
+      <urbo-cms-ui-table
+        [data]="pickableFolders"
+        [columns]="columns"
+        [paginator]="paginator"
+        [rows]="rows"
+        [lazy]="lazy"
+        [visibleSearch]="visibleSearch"
+        [filterOptions]="[]"
+        [totalRecords]="pickableFolders.length"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [customActionTemplate]="actionTpl">
+      </urbo-cms-ui-table>
+
+      @if (pickableFolders.length === 0) {
+        <div class="p-4 border rounded-md mt-3">
+          <div class="font-medium mb-1">Keine auswählbaren Ordner</div>
+          <div class="text-sm text-gray-600">
+            Entweder sind alle Ordner bereits ausgewählt oder es gibt keine Treffer für die Suche.
+          </div>
+        </div>
+      }
+    }
+
+    <div class="flex justify-end gap-2 mt-3">
+      <button pButton pRipple type="button" class="p-button-text" (click)="close()">
+        Schließen
+      </button>
+    </div>
+  </div>
+
+  <ng-template #actionTpl let-row>
+    <div class="flex justify-end">
+      <button pButton pRipple type="button" (click)="add(row)">Hinzufügen</button>
+    </div>
+  </ng-template>
+</p-dialog>

@@ -1,0 +1,69 @@
+<div class="card grid grid-cols-1 gap-3" [formGroup]="citizenServiceForm">
+  <div>
+    <label for="title" class="block font-medium">Titel</label>
+    <input
+      id="title"
+      type="text"
+      pInputText
+      formControlName="title"
+      class="w-full p-2 border rounded" />
+    @if (citizenServiceForm.get('title')?.invalid && citizenServiceForm.get('title')?.touched) {
+      <div class="text-red-500 text-sm mt-1">Titel ist erforderlich.</div>
+    }
+  </div>
+
+  <div>
+    <label for="description" class="block font-medium">Beschreibung</label>
+    <textarea
+      pTextarea
+      id="description"
+      formControlName="description"
+      class="w-full p-2 border rounded"></textarea>
+    @if (
+      citizenServiceForm.get('description')?.invalid &&
+      citizenServiceForm.get('description')?.touched
+    ) {
+      <div class="text-red-500 text-sm mt-1">Beschreibung ist erforderlich.</div>
+    }
+  </div>
+
+  <div>
+    <label for="url" class="block font-medium">URL</label>
+    <input
+      id="url"
+      type="text"
+      pInputText
+      formControlName="url"
+      class="w-full p-2 border rounded" />
+    @if (citizenServiceForm.get('url')?.invalid && citizenServiceForm.get('url')?.touched) {
+      <div class="text-red-500 text-sm mt-1">
+        @if (citizenServiceForm.get('url')?.errors?.['required']) {
+          <div>URL ist erforderlich.</div>
+        }
+        @if (citizenServiceForm.get('url')?.errors?.['pattern']) {
+          <div>Bitte geben Sie eine gültige URL ein.</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="flex items-center">
+    <p-checkbox id="visible" formControlName="visible" binary="true"></p-checkbox>
+    <label for="visible" class="ml-2">Sichtbar</label>
+  </div>
+
+  <div class="flex items-center">
+    <p-checkbox id="favorite" formControlName="favorite" binary="true"></p-checkbox>
+    <label for="favorite" class="ml-2">Favorit</label>
+  </div>
+
+  <div class="flex gap-4">
+    <div class="flex-1">
+      <p-button
+        label="Bestätigen"
+        (onClick)="onSubmit()"
+        [disabled]="citizenServiceForm.invalid"
+        fluid="true"></p-button>
+    </div>
+  </div>
+</div>

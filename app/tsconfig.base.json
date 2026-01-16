@@ -1,0 +1,57 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "declaration": false,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "lib": ["es2022", "dom"],
+    "module": "esnext",
+    "moduleResolution": "node",
+    "strict": true,
+    "paths": {
+      "@sw-code/test-setup": ["base-test-setup.ts"],
+      "@sw-code/urbo-backend-api": ["libs/backend-api/src/index.ts"],
+      "@sw-code/urbo-core": ["libs/core/src/index.ts"],
+      "@sw-code/urbo-core-adapter": ["libs/core-adapter/src/index.ts"],
+      "@sw-code/urbo-feature-app-feedback": ["libs/feature-app-feedback/src/index.ts"],
+      "@sw-code/urbo-feature-app-feedback-adapter": [
+        "libs/feature-app-feedback-adapter/src/index.ts"
+      ],
+      "@sw-code/urbo-feature-citizen-participation": [
+        "libs/feature-citizen-participation/src/index.ts"
+      ],
+      "@sw-code/urbo-feature-citizen-services": ["libs/feature-citizen-services/src/index.ts"],
+      "@sw-code/urbo-feature-citizen-services-adapter": [
+        "libs/feature-citizen-services-adapter/src/index.ts"
+      ],
+      "@sw-code/urbo-feature-events": ["libs/feature-events/src/index.ts"],
+      "@sw-code/urbo-feature-events-adapter": ["libs/feature-events-adapter/src/index.ts"],
+      "@sw-code/urbo-feature-funfair": ["libs/feature-funfair/src/index.ts"],
+      "@sw-code/urbo-feature-help": ["libs/feature-help/src/index.ts"],
+      "@sw-code/urbo-feature-legal": ["libs/feature-legal/src/index.ts"],
+      "@sw-code/urbo-feature-legal-adapter": ["libs/feature-legal-adapter/src/index.ts"],
+      "@sw-code/urbo-feature-link-list": ["libs/feature-link-list/src/index.ts"],
+      "@sw-code/urbo-feature-news": ["libs/feature-news/src/index.ts"],
+      "@sw-code/urbo-feature-news-adapter": ["libs/feature-news-adapter/src/index.ts"],
+      "@sw-code/urbo-feature-onboarding": ["libs/feature-onboarding/src/index.ts"],
+      "@sw-code/urbo-feature-parking": ["libs/feature-parking/src/index.ts"],
+      "@sw-code/urbo-feature-parking-adapter": ["libs/feature-parking-adapter/src/index.ts"],
+      "@sw-code/urbo-feature-waste": ["libs/feature-waste/src/index.ts"],
+      "@sw-code/urbo-feature-waste-adapter": ["libs/feature-waste-adapter/src/index.ts"],
+      "@sw-code/urbo-file-api": ["libs/file-api/src/index.ts"],
+      "@sw-code/urbo-legal-api": ["libs/legal-api/src/index.ts"],
+      "@sw-code/urbo-search-api": ["libs/search-api/src/index.ts"],
+      "@sw-code/urbo-ui": ["libs/ui/src/index.ts"]
+    },
+    "resolveJsonModule": true,
+    "rootDir": ".",
+    "skipDefaultLibCheck": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "target": "es2022"
+  },
+  "exclude": ["node_modules", "tmp"]
+}

@@ -1,0 +1,143 @@
+.custom-button {
+  padding: var(--card-text-padding-vertical, 0.625rem)
+    var(--card-text-padding-horizontal, 0.9375rem);
+  border-radius: var(--card-corner-radius, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  color: inherit;
+  background: inherit;
+  margin: var(--button-margin, 0);
+  pointer-events: auto;
+  height: auto;
+  flex-wrap: wrap;
+  min-height: 2.5rem;
+  border: none;
+  min-width: 0;
+
+  &.no-padding {
+    padding: 0;
+  }
+
+  &.full-width {
+    width: var(--button-width, 100%);
+  }
+
+  &:not(.full-width) {
+    width: auto;
+
+    .iconEnd {
+      padding-left: 3px;
+    }
+  }
+}
+
+.custom-button-text {
+  text-transform: none;
+  white-space: normal;
+  overflow: hidden;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  align-self: stretch;
+  hyphens: auto;
+}
+
+.iconStart {
+  color: inherit;
+}
+
+.custom-icon {
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-icon {
+    filter: brightness(0) invert(1);
+  }
+}
+
+.iconEnd,
+.iconStart {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+}
+
+.start-button {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0; /* Allow contents to shrink */
+}
+
+.button-strong {
+  background: var(--layer4, #000);
+  color: var(--Main-Foreground);
+}
+
+.button-hint {
+  background: var(--Hint-Foreground, rgba(0, 0, 0, 0.05));
+  color: var(--Main-Foreground);
+}
+
+.button-hint-secondary {
+  background: var(--Hint-Background, #b3e8ff);
+  color: var(--Hint-Background-2, #1e4f5a);
+}
+
+.button-transparent {
+  background: transparent;
+  color: var(--Main-Foreground);
+}
+
+.button-info {
+  background: var(--color-hint);
+  color: var(--Main-Foreground);
+}
+
+.button-highlight {
+  background: var(--Color-Button-Highlight-Normal);
+  color: #ffffff;
+}
+
+.button-accent-red {
+  background: var(--color-accent-red);
+  color: #ffffff;
+}
+
+.icon-color-default {
+  color: inherit;
+}
+
+.icon-color-red {
+  color: var(--color-accent-red);
+}
+
+.icon-color-orange {
+  color: var(--color-accent-orange);
+}
+
+.icon-color-green {
+  color: var(--color-accent-green);
+}
+
+.icon-color-blue {
+  color: var(--color-accent-blue);
+}
+
+.icon-color-main {
+  color: var(--Main-Foreground);
+}
+
+.svg-mask {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+  margin-right: var(--spacing-minor-min);
+}

@@ -1,0 +1,23 @@
+<lib-condensed-header-layout
+  *transloco="let t"
+  [pageTitle]="t('feature_funfair.events.title')"
+  [showBackButton]="true"
+  class="ion-page">
+  <div class="flex-list-medium">
+    <p class="hint-regular">{{ t('feature_funfair.events.description') }}</p>
+
+    <div class="flex-list-feed-items">
+      @for (event of events; track event) {
+        <lib-content-card
+          [title]="t(event.key + '.title')"
+          [subtitle]="
+            event.timeKeys.length > 1
+              ? t('feature_funfair.events.multiple_appointments')
+              : t(event.timeKeys[0] + '.day') + ' ' + t(event.timeKeys[0] + '.time')
+          "
+          [contentId]="'funfair-event-' + event.key"
+          [route]="['/categories', baseRoutingPath, 'events', event.id]"></lib-content-card>
+      }
+    </div>
+  </div>
+</lib-condensed-header-layout>

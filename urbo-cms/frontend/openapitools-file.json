@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@openapitools/openapi-generator-cli/config.schema.json",
+  "spaces": 2,
+  "generator-cli": {
+    "version": "7.10.0",
+    "generators": {
+      "v1.0": {
+        "output": "./libs/file-api/src/lib/generated",
+        "inputSpec": "../backend/urbo-s3-starter/src/main/resources/openapi/file-controller-openapi.yaml",
+        "generatorName": "typescript-angular",
+        "additionalProperties": {
+          "withInterfaces": true,
+          "apiModulePrefix": "File",
+          "modelFileSuffix": ".model",
+          "providedIn": "none",
+          "serviceSuffix": "FileApiClient",
+          "serviceFileSuffix": ".apiClient",
+          "configurationPrefix": "FileApi"
+        }
+      }
+    }
+  }
+}

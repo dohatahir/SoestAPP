@@ -1,0 +1,83 @@
+.custom-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-minor-min);
+  padding: var(--spacing-minor-min, 0.625rem) var(--spacing-minor, 0.9375rem);
+  background: var(--layer1-2, #fff);
+  color: var(--Main-Foreground, #fff);
+
+  &.no-back-button {
+    padding: var(--spacing-minor-min, 0.625rem) var(--spacing-minor, 0.9375rem);
+  }
+
+  > lib-custom-horizontal-button.back-button {
+    flex: 0 0 auto;
+  }
+
+  > .header-main,
+  > ion-searchbar.header-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  > lib-rounded-icon-button.close-button {
+    flex: 0 0 auto;
+    align-self: center;
+    box-shadow: var(--default-shadow);
+    border-radius: 1000px;
+  }
+}
+
+.custom-modal-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.close-button {
+  --card-corner-radius: 2.1875rem;
+}
+
+ion-searchbar {
+  --border-radius: var(--pill-border-radius);
+  --height: 2rem;
+  padding: var(--spacing-small) var(--spacing-small) var(--spacing-small) var(--spacing-small);
+  --background: var(--layer4, #000);
+  --placeholder-color: var(--Main-Foreground);
+  --placeholder-opacity: 0.4;
+  --icon-color: var(--Main-Foreground);
+  --placeholder-font-weight: var(--text-weight-regular);
+  overflow: visible;
+  font-family: var(--Map-Font);
+  --box-shadow: var(--default-shadow);
+}
+
+ion-searchbar::part(search-icon) {
+  order: 2 !important;
+  margin-left: auto !important;
+  margin-right: 0.5rem !important;
+}
+
+ion-searchbar::part(input) {
+  text-align: left !important;
+  padding-right: 2rem !important;
+}
+
+::ng-deep lib-custom-horizontal-button .custom-button-text {
+  font-family: var(--Map-Font);
+}
+
+button {
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.hack-close {
+  position: absolute;
+  right: 72px;
+  width: 30px;
+  height: 30px;
+  align-self: center;
+  color: var(--color);
+}
