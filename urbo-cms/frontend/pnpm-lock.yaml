@@ -7,11 +7,8 @@ settings:
 catalogs:
   default:
     '@analogjs/vite-plugin-angular':
-      specifier: 2.1.2
-      version: 2.1.2
-    '@analogjs/vitest-angular':
-      specifier: 2.1.2
-      version: 2.1.2
+      specifier: 2.2.3
+      version: 2.2.3
     '@angular-devkit/build-angular':
       specifier: 20.3.13
       version: 20.3.13
@@ -294,10 +291,10 @@ importers:
     devDependencies:
       '@analogjs/vite-plugin-angular':
         specifier: 'catalog:'
-        version: 2.1.2(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))
+        version: 2.2.3(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))
       '@analogjs/vitest-angular':
-        specifier: 'catalog:'
-        version: 2.1.2(@analogjs/vite-plugin-angular@2.1.2(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0)))(@angular-devkit/architect@0.2100.1(chokidar@4.0.3))(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0)(less@4.4.2)(lightningcss@1.30.2)(sass-embedded@1.93.3)(sass@1.94.2)(stylus@0.64.0)(terser@5.43.1)(yaml@2.8.1))
+        specifier: 2.2.3
+        version: 2.2.3(@analogjs/vite-plugin-angular@2.2.3(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0)))(@angular-devkit/architect@0.2100.1(chokidar@4.0.3))(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0)(less@4.4.2)(lightningcss@1.30.2)(sass-embedded@1.93.3)(sass@1.94.2)(stylus@0.64.0)(terser@5.43.1)(yaml@2.8.1))
       '@angular-devkit/build-angular':
         specifier: 'catalog:'
         version: 20.3.13(5760b651bfe83d48f4b04ce77b1e91db)
@@ -500,8 +497,8 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@analogjs/vite-plugin-angular@2.1.2':
-    resolution: {integrity: sha512-eRDDwrvTc3syfTHiubEkptHCn+FaG9neU0CikAY/ue7FaHd37D2TxlzYR/uKeofbYPjD23LXA2CG9k/B/5ENHg==}
+  '@analogjs/vite-plugin-angular@2.2.3':
+    resolution: {integrity: sha512-OqVfiJsaHdHMxzvK0heVvp8MenSXh+xib6/p+v3d44kJ3J7ooD4gRx/jKC350zkgRKwcZc3a0ybGUnG6LEF7mg==}
     peerDependencies:
       '@angular-devkit/build-angular': ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
       '@angular/build': ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
@@ -511,8 +508,8 @@ packages:
       '@angular/build':
         optional: true
 
-  '@analogjs/vitest-angular@2.1.2':
-    resolution: {integrity: sha512-iVz8jP2yHai8YFp7VPVSvW9CHpGJcclGLTiVgZFpzRr0aJwCtxuH4crFC1+MM/OI96/+C7Huk4p1+bZ2DqDohQ==}
+  '@analogjs/vitest-angular@2.2.3':
+    resolution: {integrity: sha512-514A8RqT4sQnWj/3pHnoGrvDLYjcUTWL3d00GCQ4MVRUpisUg2R8tC/PZ/3ZARK5SskIwy5LwPEg4RFX0iOSug==}
     peerDependencies:
       '@analogjs/vite-plugin-angular': '*'
       '@angular-devkit/architect': '>=0.1500.0 < 0.2200.0'
@@ -2819,6 +2816,7 @@ packages:
 
   '@primeng/themes@20.4.0':
     resolution: {integrity: sha512-bh1yIRbCDAo+OLhQ+bm8sgwlZFRphwlR3/GXOdshJVurm5/Up+CWzoRqsZw/Q2RSrq0x3rDNA2pOTIYpcwgXbA==}
+    deprecated: 'Deprecated. This package is no longer maintained. Please migrate to @primeuix/themes: https://www.npmjs.com/package/@primeuix/themes'
 
   '@primeuix/styled@0.7.4':
     resolution: {integrity: sha512-QSO/NpOQg8e9BONWRBx9y8VGMCMYz0J/uKfNJEya/RGEu7ARx0oYW0ugI1N3/KB1AAvyGxzKBzGImbwg0KUiOQ==}
@@ -7244,6 +7242,10 @@ packages:
   sax@1.4.3:
     resolution: {integrity: sha512-yqYn1JhPczigF94DMS+shiDMjDowYO6y9+wB/4WgO0Y19jWYk0lQ4tuG5KI7kj4FTp1wxPj5IFfcrz/s1c3jjQ==}
 
+  sax@1.4.4:
+    resolution: {integrity: sha512-1n3r/tGXO6b6VXMdFT54SHzT9ytu9yr7TaELowdYpMqY/Ao7EnlQGmAQ1+RatX7Tkkdm6hONI2owqNx2aZj5Sw==}
+    engines: {node: '>=11.0.0'}
+
   saxes@6.0.0:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
@@ -7592,10 +7594,12 @@ packages:
   tar@6.2.1:
     resolution: {integrity: sha512-DZ4yORTwrbTj/7MZYq2w+/ZFdI6OZ/f9SFHR+71gIVUZhOQPHzVCLpvRnPgyaMpfWxxk/4ONva3GQSyNIKRv6A==}
     engines: {node: '>=10'}
+    deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exhorbitant rates) by contacting i@izs.me
 
   tar@7.5.2:
     resolution: {integrity: sha512-7NyxrTE4Anh8km8iEy7o0QYPs+0JKBTj5ZaqHg6B39erLg0qYXN3BijtShwbsNSvQ+LN75+KV+C4QR/f6Gwnpg==}
     engines: {node: '>=18'}
+    deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exhorbitant rates) by contacting i@izs.me
 
   terser-webpack-plugin@5.3.14:
     resolution: {integrity: sha512-vkZjpUjb6OMS7dhV+tILUW6BhpDR7P2L/aQSAv+Uwk+m8KATX9EccViHTJR2qDtACKPIYndLGCyl3FMo+r2LMw==}
@@ -8119,10 +8123,12 @@ packages:
   whatwg-encoding@2.0.0:
     resolution: {integrity: sha512-p41ogyeMUrw3jWclHWTQg1k05DSVXPLcVxRTYsXUk+ZooOCZLcoYgPZ/HL/D/N+uQPOtcp1me1WhBEaX02mhWg==}
     engines: {node: '>=12'}
+    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
   whatwg-encoding@3.1.1:
     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
     engines: {node: '>=18'}
+    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 
   whatwg-mimetype@4.0.0:
     resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
@@ -8378,16 +8384,16 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@analogjs/vite-plugin-angular@2.1.2(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))':
+  '@analogjs/vite-plugin-angular@2.2.3(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))':
     dependencies:
       ts-morph: 21.0.1
     optionalDependencies:
       '@angular-devkit/build-angular': 20.3.13(5760b651bfe83d48f4b04ce77b1e91db)
       '@angular/build': 20.3.13(fa8578da968d405e8e02b12f8a9227a0)
 
-  '@analogjs/vitest-angular@2.1.2(@analogjs/vite-plugin-angular@2.1.2(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0)))(@angular-devkit/architect@0.2100.1(chokidar@4.0.3))(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0)(less@4.4.2)(lightningcss@1.30.2)(sass-embedded@1.93.3)(sass@1.94.2)(stylus@0.64.0)(terser@5.43.1)(yaml@2.8.1))':
+  '@analogjs/vitest-angular@2.2.3(@analogjs/vite-plugin-angular@2.2.3(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0)))(@angular-devkit/architect@0.2100.1(chokidar@4.0.3))(vitest@3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0)(less@4.4.2)(lightningcss@1.30.2)(sass-embedded@1.93.3)(sass@1.94.2)(stylus@0.64.0)(terser@5.43.1)(yaml@2.8.1))':
     dependencies:
-      '@analogjs/vite-plugin-angular': 2.1.2(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))
+      '@analogjs/vite-plugin-angular': 2.2.3(@angular-devkit/build-angular@20.3.13(5760b651bfe83d48f4b04ce77b1e91db))(@angular/build@20.3.13(fa8578da968d405e8e02b12f8a9227a0))
       '@angular-devkit/architect': 0.2100.1(chokidar@4.0.3)
       vitest: 3.2.4(@types/node@20.19.25)(jiti@2.6.1)(jsdom@27.2.0)(less@4.4.2)(lightningcss@1.30.2)(sass-embedded@1.93.3)(sass@1.94.2)(stylus@0.64.0)(terser@5.43.1)(yaml@2.8.1)
 
@@ -16513,6 +16519,9 @@ snapshots:
   sax@1.4.3:
     optional: true
 
+  sax@1.4.4:
+    optional: true
+
   saxes@6.0.0:
     dependencies:
       xmlchars: 2.2.0
@@ -16873,7 +16882,7 @@ snapshots:
       '@adobe/css-tools': 4.3.3
       debug: 4.4.3
       glob: 13.0.0
-      sax: 1.4.3
+      sax: 1.4.4
       source-map: 0.7.6
     transitivePeerDependencies:
       - supports-color
