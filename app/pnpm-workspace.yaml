@@ -1,9 +1,9 @@
 catalog:
   '@analogjs/vite-plugin-angular': 2.1.2
   '@analogjs/vitest-angular': 2.1.2
-  '@angular-devkit/build-angular': 20.3.13
-  '@angular-devkit/core': 20.3.13
-  '@angular-devkit/schematics': 20.3.13
+  '@angular-devkit/build-angular': 20.3.22
+  '@angular-devkit/core': 20.3.22
+  '@angular-devkit/schematics': 20.3.22
   '@angular/animations': 20.3.15
   '@angular/cdk': 20.2.14
   '@angular/cli': 20.3.13
@@ -40,11 +40,11 @@ catalog:
   '@capacitor/share': ^7.0.2
   '@capawesome/capacitor-app-update': ^7.2.0
   '@eslint/js': 9.39.1
-  '@ionic/angular': 8.7.11
+  '@ionic/angular': 8.8.3
   '@ionic/angular-toolkit': ^12.3.0
   '@ionic/cli': ^7.2.1
-  '@jsverse/transloco': 8.2.0
-  '@jsverse/transloco-messageformat': 8.2.0
+  '@jsverse/transloco': 8.2.1
+  '@jsverse/transloco-messageformat': 8.2.1
   '@maplibre/ngx-maplibre-gl': ^20.0.0
   '@nx/angular': 22.1.3
   '@nx/cypress': 22.1.3
@@ -56,63 +56,63 @@ catalog:
   '@nx/web': 22.1.3
   '@nx/workspace': 22.1.3
   '@nxext/capacitor': ^21.0.0
-  '@openapitools/openapi-generator-cli': 2.25.2
-  '@schematics/angular': 20.3.13
+  '@openapitools/openapi-generator-cli': 2.31.0
+  '@schematics/angular': 20.3.22
   '@swc-node/register': ~1.11.1
   '@swc/core': 1.15.3
   '@swc/helpers': ~0.5.17
   '@testing-library/angular': 18.1.1
   '@testing-library/user-event': ^14.6.1
-  '@turf/turf': 7.3.1
+  '@turf/turf': 7.3.4
   '@types/geojson': ^7946.0.16
   '@types/html-to-text': ^9.0.4
   '@types/node': 20.19.25
-  '@typescript-eslint/utils': 8.48.1
+  '@typescript-eslint/utils': 8.58.0
   '@vitest/coverage-v8': 3.2.4
   '@vitest/ui': 3.2.4
-  angular-eslint: 21.0.1
-  autoprefixer: 10.4.22
+  angular-eslint: 21.3.1
+  autoprefixer: 10.4.27
   capacitor-native-settings: ^7.0.2
   capacitor-plugin-safe-area: 4.0.3
   cordova-plugin-calendar: ^5.1.6
   cypress: 14.5.4
-  cypress-fail-on-console-error: ^5.1.1
+  cypress-fail-on-console-error: ^5.1.3
   date-fns: ^4.1.0
   date-fns-tz: ^3.2.0
-  dompurify: ^3.3.0
+  dompurify: ^3.3.3
   eslint: 9.39.1
   eslint-config-prettier: ^10.1.8
   eslint-plugin-cypress: ^5.2.0
   eslint-ts-no-unnecessary-optional-chaining-and-coalesce: ^7.0.0
-  geolib: ^3.3.4
+  geolib: ^3.3.14
   html-entities: ^2.6.0
   html-to-text: ^9.0.5
-  ical-generator: ^10.0.0
+  ical-generator: ^10.1.0
   jest-date-mock: ^1.0.10
   jiti: 2.6.1
   jsdom: 27.2.0
   jsonc-eslint-parser: ^2.4.1
-  libphonenumber-js: 1.12.31
+  libphonenumber-js: 1.12.41
   linkify-html: ^4.3.2
-  maplibre-gl: 5.12.0
+  maplibre-gl: 5.22.0
   material-icons: ^1.13.14
-  material-symbols: 0.40.1
+  material-symbols: 0.44.0
   ng-packagr: 20.3.2
   ngx-matomo-client: 8.0.0
   nx: 22.1.3
   photoswipe: ^5.4.4
-  postcss: ^8.5.6
+  postcss: ^8.5.8
   postcss-url: ~10.1.3
-  prettier: 3.7.4
+  prettier: 3.8.1
   rxjs: 7.8.2
-  swiper: ^12.0.3
+  swiper: ^12.1.3
   tslib: ^2.8.1
   typescript: 5.9.3
-  typescript-eslint: 8.48.1
-  verdaccio: 6.2.4
+  typescript-eslint: 8.58.0
+  verdaccio: 6.3.2
   vite: 7.2.6
   vitest: 3.2.4
-  zone.js: 0.16.0
+  zone.js: 0.16.1
 onlyBuiltDependencies:
   - '@nestjs/core'
   - '@openapitools/openapi-generator-cli'
